@@ -1,6 +1,8 @@
-# Nullnote
+# Hush
 
 Messages from the void. Send it. Burn it. Forget it.
+
+Formerly Nullnote. Links sealed before the rename still open, because the protocol strings and payload versions were left untouched.
 
 Your message is sealed in the browser (PBKDF2-SHA-256, 600k rounds, then AES-256-GCM), shared as a link, and the passphrase travels separately. Nothing is sent to a server.
 
