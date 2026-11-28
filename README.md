@@ -1,0 +1,37 @@
+# Nullnote
+
+Messages from the void. Send it. Burn it. Forget it.
+
+Your message is sealed in the browser (PBKDF2-SHA-256, 600k rounds, then AES-256-GCM), shared as a link, and the passphrase travels separately. Nothing is sent to a server.
+
+Every message expires 12 hours after sealing. The expiry is bound into the encryption, so a link can't be edited to extend it. Links made by VOIDPOST v1 and v2 still open, but they have no expiry.
+
+**Honest limit:** there is no server, so Nullnote cannot delete a link that someone has already copied. The 12-hour rule and burn are enforced by the app.
+
+## Run
+
+Open `index.html` in a current browser, or serve the folder over https (GitHub Pages works as-is).
+
+## Layout
+
+- `index.html`: markup, CSP, inlined Solar icon symbols and the goo filter
+- `css/styles.css`: Paper & Ash tokens, gooey Send/Receive control, animations
+- `js/crypto.js`: crypto core (v3 with expiry; v1 and v2 still open)
+- `js/app.js`: UI controller (routing, composer, reader, expiry, timers)
+
+## Features
+
+- 5-word minimum passphrase, with a generator that copies to the clipboard
+- 12-hour expiry with a live countdown in the reader
+- Burn after opening, timed sessions, hidden preview
+- Clears the open message if the tab is in the background for a minute
+- Clear draft, copy message, share link, Esc to close, Ctrl/Cmd+Enter to seal
+- Remembers delivery settings and dark/light theme
+
+## Icons and components
+
+Solar (linear) icons from `@iconify-json/solar`, inlined as SVG symbols. Material 3 Expressive web components (`@m3e/web` 2.13.7) from unpkg.
+
+## Checks
+
+Crypto: round trip, tamper detection (edited expiry or burn flag fails), v1/v2 compatibility, 12-hour expiry. UI in headless Chromium: send, seal, open, wrong passphrase, burn, hidden preview, Esc, theme, generate, clear draft, 5-word rule, expiry countdown, expired link refused.
