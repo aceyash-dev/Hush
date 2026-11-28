@@ -1,21 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-er5rM69YoQd9Qt9f1bY1YAyK/KkhwVMV7dTp8FjsfzA=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="application-name" content="Nullnote">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nullnote">
 <meta name="theme-color" content="#FAF8F5">
-<meta name="description" content="Nullnote is a client-side encrypted dead-drop. Messages expire 12 hours after sealing. Your message is sealed in your browser, shared as a link, and the passphrase travels separately.">
-<title>Nullnote. Messages from the void.</title>
-<link rel="icon" href="data:,">
+<title>Nullnote — Messages from the void.</title>
+<meta name="description" content="Nullnote is a client-side encrypted dead-drop. Your message is sealed in your browser, shared as a link, and the passphrase travels separately.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 
-<!-- M3E web components (@m3e/web 2.13.7) and their module graph -->
+<!-- Material 3 Expressive web components (@m3e/web) and their module graph, from CDN -->
 <script type="importmap">
 {
   "imports": {
@@ -44,322 +47,1789 @@
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/theme.min.js"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/button.min.js"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/icon-button.min.js"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/form-field.min.js"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/switch.min.js"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/card.min.js"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/callout.min.js"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/chips.min.js"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/snackbar.min.js"></script>
+<!-- Solar icon set (7,000+ icons) as a zero-config web component -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js"></script>
+
+<style>
+/* ---------- brand typography over the M3 type scale ---------- */
+m3e-theme{
+  --md-sys-typescale-display-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-display-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-display-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-headline-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-headline-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-headline-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-title-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-title-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-title-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-body-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-body-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-body-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-label-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-label-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-label-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-display-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-display-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-display-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-headline-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-headline-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-headline-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-title-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-title-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-title-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-body-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-body-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-body-small-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-label-large-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-label-medium-font:"Figtree",system-ui,sans-serif;
+  --md-sys-typescale-emphasized-label-small-font:"Figtree",system-ui,sans-serif;
+  /* Paper & Ash */
+  --md-sys-color-background:#FAF8F5;
+  --md-sys-color-surface:#FAF8F5;
+  --md-sys-color-surface-dim:#EFEAE2;
+  --md-sys-color-surface-bright:#FFFDFA;
+  --md-sys-color-surface-container-lowest:#FFFDFA;
+  --md-sys-color-surface-container-low:#F6F2EC;
+  --md-sys-color-surface-container:#F1ECE4;
+  --md-sys-color-surface-container-high:#EAE4DA;
+  --md-sys-color-surface-container-highest:#E3DCD1;
+  --md-sys-color-on-surface:#3B3A36;
+  --md-sys-color-on-surface-variant:#8A8682;
+  --md-sys-color-outline:#B5B0A8;
+  --md-sys-color-outline-variant:#E4DFD5;
+  --md-sys-color-primary:#3B3A36;
+  --md-sys-color-on-primary:#FAF8F5;
+  --md-sys-color-primary-container:#EAE4DA;
+  --md-sys-color-on-primary-container:#3B3A36;
+  --md-sys-color-secondary:#5F5B55;
+  --md-sys-color-on-secondary:#FAF8F5;
+  --md-sys-color-tertiary:#4A4640;
+  --md-sys-color-on-tertiary:#FAF8F5;
+  --md-sys-color-tertiary-container:#EDE7DD;
+  --md-sys-color-on-tertiary-container:#3B3A36;
+  --md-sys-color-error:#8C3A2A;
+  --md-sys-color-on-error:#FAF8F5;
+  --md-sys-color-error-container:#F3E3DA;
+  --md-sys-color-on-error-container:#5C2A1D;
+  display:block;
+  min-height:100dvh;
+}
+m3e-theme[scheme="dark"]{
+  --md-sys-color-background:#171614;
+  --md-sys-color-surface:#171614;
+  --md-sys-color-surface-dim:#121110;
+  --md-sys-color-surface-container-lowest:#121110;
+  --md-sys-color-surface-container-low:#1D1B18;
+  --md-sys-color-surface-container:#232019;
+  --md-sys-color-surface-container-high:#2C2823;
+  --md-sys-color-surface-container-highest:#35302A;
+  --md-sys-color-on-surface:#F2EEE7;
+  --md-sys-color-on-surface-variant:#A39E96;
+  --md-sys-color-outline:#5C574F;
+  --md-sys-color-outline-variant:#332F2A;
+  --md-sys-color-primary:#EDE8DF;
+  --md-sys-color-on-primary:#1A1917;
+  --md-sys-color-primary-container:#2E2B26;
+  --md-sys-color-on-primary-container:#F2EEE7;
+  --md-sys-color-secondary:#C7C1B6;
+  --md-sys-color-on-secondary:#1A1917;
+  --md-sys-color-tertiary:#D8D2C6;
+  --md-sys-color-on-tertiary:#1A1917;
+  --md-sys-color-tertiary-container:#2B2823;
+  --md-sys-color-on-tertiary-container:#F2EEE7;
+  --md-sys-color-error:#E7A695;
+  --md-sys-color-on-error:#2A1512;
+  --md-sys-color-error-container:#3A2420;
+  --md-sys-color-on-error-container:#F3DCD4;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Figtree",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)}
+::selection{background:#3B3A36;color:#FAF8F5}
+h1,h2,h3,h4,p{margin:0}
+img,svg{display:block}
+iconify-icon{display:inline-block;vertical-align:middle;flex:none}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--md-sys-color-primary);outline-offset:3px;border-radius:12px}
+m3e-form-field :where(input,textarea,select):focus-visible{outline:none}
+#optDuration{font-family:inherit;font-size:1rem;background:transparent;border:0;color:inherit;width:100%;padding:4px 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:50%;top:-64px;transform:translateX(-50%);z-index:200;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);padding:10px 18px;border-radius:0 0 14px 14px;font-size:.84rem;font-weight:600;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:0}
+
+/* ---------- shell ---------- */
+.shell{min-height:100dvh;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 clamp(16px,4.4vw,28px)}
+
+/* gooey nav: a floating pill that condenses as you scroll */
+.topbar{position:sticky;top:0;z-index:60;padding:calc(10px + env(safe-area-inset-top)) clamp(12px,4vw,22px) 6px;pointer-events:none}
+.nav-shell{
+  pointer-events:auto;
+  display:flex;align-items:center;gap:10px;
+  width:100%;max-width:720px;margin:0 auto;
+  padding:9px 14px;border-radius:20px;
+  background:color-mix(in srgb,var(--md-sys-color-surface) 72%,transparent);
+  border:1px solid var(--md-sys-color-outline-variant);
+  backdrop-filter:blur(16px) saturate(1.05);
+  -webkit-backdrop-filter:blur(16px) saturate(1.05);
+  transition:max-width .6s cubic-bezier(.2,.9,.2,1), padding .5s cubic-bezier(.2,.9,.2,1),
+             border-radius .6s cubic-bezier(.2,.9,.2,1), box-shadow .5s cubic-bezier(.2,.9,.2,1),
+             background .5s cubic-bezier(.2,.9,.2,1), transform .5s cubic-bezier(.2,.9,.2,1);
+}
+.topbar.is-condensed .nav-shell{
+  max-width:336px;padding:7px 13px;border-radius:999px;
+  transform:translateY(2px);
+  background:color-mix(in srgb,var(--md-sys-color-surface) 97%,transparent);
+  box-shadow:0 14px 34px -22px rgba(59,58,54,.7), 0 2px 10px -8px rgba(59,58,54,.35);
+}
+.nav-spacer{flex:1}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--md-sys-color-on-surface);flex:none}
+.brand-mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.brand-name{font-weight:650;letter-spacing:.02em;font-size:.95rem;transition:opacity .4s cubic-bezier(.2,.9,.2,1)}
+.topbar.is-condensed .brand-mark{transform:scale(.92)}
+.privacy-pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--md-sys-color-on-surface-variant);border:1px solid var(--md-sys-color-outline-variant);white-space:nowrap;overflow:hidden;transition:padding .4s cubic-bezier(.2,.9,.2,1)}
+.privacy-pill .dot{width:6px;height:6px;border-radius:99px;background:var(--md-sys-color-primary);flex:none;animation:softPulse 3s ease-in-out infinite}
+.privacy-pill.is-bad{border-color:var(--md-sys-color-error);color:var(--md-sys-color-error)}
+.privacy-pill.is-bad .dot{background:var(--md-sys-color-error)}
+.topbar.is-condensed .privacy-pill .label{display:none}
+.topbar.is-condensed .privacy-pill{padding:0 9px}
+@media (max-width:560px){.privacy-pill .label{display:none}.privacy-pill{padding:0 9px}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(10px,3vw,26px) 0 clamp(20px,3.4vw,28px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);margin-bottom:14px}
+.eyebrow iconify-icon{color:var(--md-sys-color-primary)}
+h1{font-size:clamp(2.05rem,7.6vw,3.4rem);line-height:1.03;letter-spacing:-.035em;font-weight:600;text-wrap:balance;margin-bottom:14px;color:var(--md-sys-color-on-surface)}
+h1 em{font-style:italic;font-weight:500;color:var(--md-sys-color-on-surface-variant)}
+.lede{font-size:clamp(1.05rem,2.9vw,1.18rem);color:var(--md-sys-color-on-surface);max-width:34ch;text-wrap:pretty;letter-spacing:-.01em}
+.lede--small{font-size:.95rem;color:var(--md-sys-color-on-surface-variant);max-width:52ch;margin-top:12px;letter-spacing:0}
+.lede strong{color:var(--md-sys-color-on-surface);font-weight:600}
+
+/* ---------- cards & blocks ---------- */
+/* floating tab dock */
+.dock{
+  position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;z-index:80;
+  padding:0;pointer-events:none;
+}
+.dock > *{pointer-events:auto}
+.tabbar{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  padding:5px;border-radius:999px;
+  background:color-mix(in srgb,var(--md-sys-color-surface) 88%,transparent);
+  border:1px solid var(--md-sys-color-outline-variant);
+  backdrop-filter:blur(18px) saturate(1.1);
+  -webkit-backdrop-filter:blur(18px) saturate(1.1);
+  box-shadow:0 18px 40px -26px rgba(59,58,54,.75), 0 2px 10px -8px rgba(59,58,54,.4);
+}
+.tab-ind{
+  position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);
+  border-radius:999px;background:var(--md-sys-color-primary);
+  transition:transform .5s cubic-bezier(.2,.9,.2,1);
+}
+.tabbar[data-active="receive"] .tab-ind{transform:translateX(100%)}
+.tab{
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:46px;min-width:104px;padding:0 18px;
+  border:0;background:none;border-radius:999px;
+  font-family:inherit;font-size:.92rem;font-weight:600;letter-spacing:-.005em;
+  color:var(--md-sys-color-on-surface-variant);cursor:pointer;
+  transition:color .35s cubic-bezier(.2,.9,.2,1);
+}
+.tab[aria-selected="true"]{color:var(--md-sys-color-on-primary)}
+.tab iconify-icon{transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.tab[aria-selected="true"] iconify-icon{transform:scale(1.1)}
+.theme-fab{
+  width:48px;height:48px;flex:none;display:grid;place-items:center;
+  border-radius:999px;cursor:pointer;
+  border:1px solid var(--md-sys-color-outline-variant);
+  background:color-mix(in srgb,var(--md-sys-color-surface) 92%,transparent);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  color:var(--md-sys-color-on-surface);
+  box-shadow:0 14px 30px -22px rgba(59,58,54,.8);
+  transition:transform .35s cubic-bezier(.2,.9,.2,1), background .3s;
+}
+.theme-fab:hover{background:var(--md-sys-color-surface-container)}
+.theme-fab:active{transform:scale(.94)}
+.theme-fab iconify-icon{transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+main{padding-bottom:104px}
+.panel[hidden]{display:none}
+.panel{animation:panelIn .4s cubic-bezier(.2,.85,.25,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.receive-card{max-width:600px;margin:0 auto}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.stack>*{min-width:0;max-width:100%}
+m3e-card,m3e-callout,m3e-form-field,m3e-chip-set{max-width:100%;min-width:0}
+m3e-card{display:block}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.card-head .seal{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.card-head h2{font-size:1.02rem;font-weight:600;letter-spacing:-.015em;color:var(--md-sys-color-on-surface);text-wrap:pretty}
+.section-label{margin:0 0 4px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
+.card-head p{font-size:.84rem;color:var(--md-sys-color-on-surface-variant);margin-top:2px}
+
+m3e-form-field{width:100%;display:block}
+m3e-form-field + m3e-form-field{margin-top:16px}
+.field-gap{margin-top:16px}
+#message{width:100%;max-width:100%;min-height:150px;resize:vertical;font-family:inherit;font-size:1rem;line-height:1.6}
+.counter{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.76rem;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums}
+.counter .left{display:inline-flex;align-items:center;gap:6px}
+.counter .left iconify-icon{color:var(--md-sys-color-primary)}
+.counter.is-near #countText{color:var(--md-sys-color-tertiary);font-weight:600}
+.counter.is-max #countText{color:var(--md-sys-color-error);font-weight:700}
+
+/* settings */
+.settings{margin-top:22px}
+.settings-title{font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);margin:18px 0 4px}
+.setting-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--md-sys-color-outline-variant);cursor:pointer}
+.setting-row:last-of-type{border-bottom:0}
+.setting-text{flex:1;min-width:0}
+.setting-text b{display:block;font-size:.93rem;font-weight:600;color:var(--md-sys-color-on-surface)}
+.setting-text span{display:block;font-size:.8rem;color:var(--md-sys-color-on-surface-variant);margin-top:2px;text-wrap:pretty}
+.setting-row m3e-switch{flex:none;margin-top:2px}
+.duration-block{margin:6px 0 10px;display:none}
+.duration-block.show{display:block;animation:viewIn .3s both}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.actions m3e-button{width:100%}
+@media (min-width:560px){.actions{flex-direction:row;align-items:center}.actions m3e-button{width:auto}.actions .grow{flex:1}}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+m3e-button[hidden]{display:none}
+.trust{margin-top:16px}
+m3e-chip-set{display:block}
+m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
+
+/* ---------- success ---------- */
+.success-hero{text-align:center;padding:clamp(8px,3vw,20px) 0 4px}
+.badge-ok{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;margin:0 auto 16px;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);animation:pop .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pop{0%{transform:scale(.82);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.success-hero h1{font-size:clamp(1.6rem,5.4vw,2.1rem);letter-spacing:-.03em;margin-bottom:8px}
+.success-hero p{color:var(--md-sys-color-on-surface-variant);font-size:.94rem;max-width:46ch;margin:0 auto;text-wrap:pretty}
+.link-row{margin-top:6px}
+.link-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* ---------- reader ---------- */
+.reader-card{max-width:580px;margin:0 auto}
+.reader-head{text-align:center;padding:6px 0 2px}
+.reader-head .seal{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin:0 auto 14px;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.reader-head h1{font-size:clamp(1.4rem,4.8vw,1.8rem);letter-spacing:-.025em;margin-bottom:6px}
+.reader-head p{color:var(--md-sys-color-on-surface-variant);font-size:.9rem;text-wrap:pretty}
+.reader-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.text-link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;color:var(--md-sys-color-on-surface-variant);font-family:inherit;font-size:.83rem;font-weight:600;cursor:pointer}
+.text-link:hover{color:var(--md-sys-color-on-surface)}
+.fingerprint{font-size:.74rem;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums}
+
+/* ---------- reading ---------- */
+.reading{max-width:660px;margin:0 auto}
+.reading-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.status-chip,.timer-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;font-size:.76rem;font-weight:650}
+.status-chip{background:color-mix(in srgb,var(--md-sys-color-primary) 20%,var(--md-sys-color-surface));color:var(--md-sys-color-on-surface)}
+.timer-chip{background:color-mix(in srgb,var(--md-sys-color-tertiary) 26%,var(--md-sys-color-surface));color:var(--md-sys-color-on-surface);font-variant-numeric:tabular-nums;display:none}
+.timer-chip.show{display:inline-flex}
+.reading-bar .spacer{flex:1}
+.ring{width:16px;height:16px;transform:rotate(-90deg);flex:none}
+.ring circle{fill:none;stroke-width:2.6}
+.ring-track{stroke:color-mix(in srgb,currentColor 26%,transparent)}
+.ring-value{stroke:currentColor;stroke-linecap:round;stroke-dasharray:56.5;stroke-dashoffset:0;transition:stroke-dashoffset .3s linear}
+.paper{position:relative}
+.paper-body{position:relative}
+.paper-meta{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--md-sys-color-on-surface-variant);margin-bottom:14px}
+.message-body{font-size:clamp(1rem,2.8vw,1.08rem);line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--md-sys-color-on-surface);max-height:56vh;overflow:auto;padding:2px 0}
+.paper-body.is-locked{min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.reveal-overlay{position:absolute;inset:0;display:none;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--md-sys-color-surface-container-high) 88%,transparent)}
+.reveal-overlay.show{display:grid}
+.reveal-overlay .inner{text-align:center;padding:20px;max-width:290px}
+.reveal-overlay p{font-size:.85rem;color:var(--md-sys-color-on-surface-variant);margin-bottom:14px}
+.paper-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.paper-note{font-size:.78rem;color:var(--md-sys-color-on-surface-variant);max-width:36ch;line-height:1.5}
+
+/* ---------- burned / broken ---------- */
+.center-card{max-width:540px;margin:0 auto;text-align:center}
+.center-card .seal{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;margin:0 auto 16px;background:var(--md-sys-color-error-container);color:var(--md-sys-color-on-error-container)}
+.center-card h1{font-size:clamp(1.35rem,4.8vw,1.7rem);letter-spacing:-.025em;margin-bottom:8px}
+.center-card p{color:var(--md-sys-color-on-surface-variant);font-size:.92rem;text-wrap:pretty}
+.error-code{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);word-break:break-all;max-width:100%}
+
+/* ---------- footer ---------- */
+.site-footer{padding:24px 0 calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--md-sys-color-outline-variant);margin-top:clamp(26px,6vw,48px)}
+.footer-rule{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);margin-bottom:14px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;justify-content:space-between}
+.footer-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-inner p{font-size:.77rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;max-width:46ch}
+.build{font-size:.7rem;color:var(--md-sys-color-on-surface-variant);opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
+m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;margin:0 auto;max-width:min(94vw,520px);display:block}
+</style>
 </head>
 <body>
-<a class="sr-only" href="#message">Skip to composer</a>
-
-<!-- Solar icon set (@iconify-json/solar, linear), inlined so nothing is fetched at runtime. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="goo" color-interpolation-filters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
-      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
-      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
-    </filter>
-  </defs>
-  <symbol id="i-hourglass" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 12L9.0423 14.9289C6.11981 17.823 4.65857 19.27 5.06765 20.5185C5.10282 20.6258 5.14649 20.7302 5.19825 20.8307C5.80046 22 7.86697 22 12 22C16.133 22 18.1995 22 18.8017 20.8307C18.8535 20.7302 18.8972 20.6258 18.9323 20.5185C19.3414 19.27 17.8802 17.823 14.9577 14.9289L12 12ZM12 12L14.9577 9.07107C17.8802 6.177 19.3414 4.72997 18.9323 3.48149C18.8972 3.37417 18.8535 3.26977 18.8017 3.16926C18.1995 2 16.133 2 12 2C7.86697 2 5.80046 2 5.19825 3.16926C5.14649 3.26977 5.10282 3.37417 5.06765 3.48149C4.65857 4.72997 6.11981 6.177 9.0423 9.07107L12 12Z"/></symbol>
-  <symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path d="M12 2V3"/><path d="M12 21V22"/><path d="M22 12L21 12"/><path d="M3 12L2 12"/><path d="M19.0703 4.9292L18.6775 5.32204"/><path d="M5.32227 18.6782L4.92943 19.0711"/><path d="M19.0703 19.0708L18.6775 18.678"/><path d="M5.32227 5.32178L4.92943 4.92894"/></g></symbol>
-  <symbol id="i-danger-triangle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M11.6363 21H12.3637C17.7864 21 20.4978 21 21.5937 19.428C22.6897 17.856 21.4771 15.7061 19.0519 11.4063L18.6883 10.7615C15.7699 5.58716 14.3107 3 12 3C9.68925 3 8.23007 5.58716 5.31171 10.7615L4.94805 11.4063C2.52291 15.7061 1.31034 17.856 2.40626 19.428C3.50217 21 6.21356 21 11.6363 21Z"/><path d="M12 8V13"/><path stroke-linejoin="round" d="M12 16H12.0001"/></g></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 4C7.81811 4 4.97196 6.49956 3.27489 8.70433C2.42496 9.80853 2 10.3606 2 12C2 13.6394 2.42496 14.1915 3.27489 15.2957C4.97196 17.5004 7.81811 20 12 20C16.1819 20 19.028 17.5004 20.7251 15.2957C21.575 14.1915 22 13.6394 22 12C22 10.3606 21.575 9.80853 20.7251 8.70433C19.028 6.49956 16.1819 4 12 4Z"/><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"/></g></symbol>
-  <symbol id="i-eye-closed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5"/></symbol>
-  <symbol id="i-lock-keyhole" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M8 22H16C18.8284 22 20.2426 22 21.1213 21.1213C22 20.2426 22 18.8284 22 16C22 13.1716 22 11.7574 21.1213 10.8787C20.2426 10 18.8284 10 16 10H8C5.17157 10 3.75736 10 2.87868 10.8787C2 11.7574 2 13.1716 2 16C2 18.8284 2 20.2426 2.87868 21.1213C3.75736 22 5.17157 22 8 22Z"/><circle cx="12" cy="16" r="2"/><path d="M6 10V8C6 4.68629 8.68629 2 12 2C15.3137 2 18 4.68629 18 8V10"/></g></symbol>
-  <symbol id="i-stars" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.5" d="M7.9745 9.78384L7.43361 9.90622C5.34288 10.3793 4.29751 10.6158 4.04881 11.4156C3.8001 12.2153 4.51276 13.0487 5.93808 14.7154L6.30683 15.1466C6.71186 15.6203 6.91438 15.8571 7.00548 16.1501C7.09659 16.443 7.06597 16.759 7.00474 17.3909L6.94899 17.9662C6.7335 20.19 6.62575 21.3019 7.27688 21.7962C7.928 22.2905 8.90677 21.8398 10.8643 20.9385L11.3708 20.7053C11.927 20.4492 12.2052 20.3211 12.5 20.3211C12.7948 20.3211 13.073 20.4492 13.6292 20.7053L14.1357 20.9385C16.0932 21.8398 17.072 22.2905 17.7231 21.7962C18.3742 21.3019 18.2665 20.19 18.051 17.9662L17.9953 17.3909C17.934 16.759 17.9034 16.443 17.9945 16.1501C18.0856 15.8571 18.2881 15.6203 18.6932 15.1466L19.0619 14.7154C20.4872 13.0487 21.1999 12.2153 20.9512 11.4156C20.7025 10.6158 19.6571 10.3793 17.5664 9.90622L17.0255 9.78384C16.4314 9.64942 16.1343 9.5822 15.8958 9.40114C15.6573 9.22007 15.5043 8.94564 15.1984 8.3968L14.9198 7.89712C13.8432 5.96571 13.3048 5 12.5 5C11.6952 5 11.1568 5.96571 10.0802 7.89712L9.80165 8.3968C9.4957 8.94565 9.34272 9.22007 9.1042 9.40114C8.86568 9.5822 8.56862 9.64942 7.9745 9.78384Z"/><path stroke-linejoin="round" d="M4.98987 2C4.98987 2 5.2778 3.45771 5.90909 4.08475C6.54037 4.71179 8 4.98987 8 4.98987C8 4.98987 6.54229 5.2778 5.91525 5.90909C5.28821 6.54037 5.01013 8 5.01013 8C5.01013 8 4.7222 6.54229 4.09091 5.91525C3.45963 5.28821 2 5.01013 2 5.01013C2 5.01013 3.45771 4.7222 4.08475 4.09091C4.71179 3.45963 4.98987 2 4.98987 2Z"/><path stroke-width="1.5" d="M18 5H19M19 5H20M19 5V6M19 5L19 4"/></g></symbol>
-  <symbol id="i-key-minimalistic" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M8.85996 19.3261L7.61956 20.5665C7.30164 20.8844 6.85645 21.0406 6.4096 20.9909L4.32101 20.7589C4.09834 20.7341 3.89072 20.6343 3.73229 20.4759L3.52408 20.2677C3.36566 20.1093 3.26587 19.9017 3.24113 19.679L3.00906 17.5904C2.95941 17.1435 3.11558 16.6984 3.43349 16.3804L7.14558 12.6684C7.41492 12.399 7.49906 12 7.40432 11.6311C6.8169 9.34366 7.41866 6.81385 9.20961 5.02291C11.9068 2.3257 16.2799 2.3257 18.9771 5.02291C21.6743 7.72013 21.6743 12.0932 18.9771 14.7904C17.1861 16.5813 14.6563 17.1831 12.3689 16.5957C12 16.5009 11.6013 16.5848 11.3319 16.8541L8.85996 19.3261ZM8.85996 19.3261L7.11091 17.5962M12.5858 8.58579C13.3668 7.80474 14.6332 7.80474 15.4142 8.58579C16.1953 9.36683 16.1953 10.6332 15.4142 11.4142C14.6332 12.1953 13.3668 12.1953 12.5858 11.4142C11.8047 10.6332 11.8047 9.36683 12.5858 8.58579Z"/></symbol>
-  <symbol id="i-letter-unread" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 10C22.0185 10.7271 22 11.0542 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H13"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908"/><circle cx="19" cy="5" r="3"/></g></symbol>
-  <symbol id="i-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M16 4.00174C18.175 4.01385 19.3529 4.1103 20.1213 4.87868C21 5.75736 21 7.17157 21 10V16C21 18.8284 21 20.2426 20.1213 21.1213C19.2426 22 17.8284 22 15 22H9C6.17157 22 4.75736 22 3.87868 21.1213C3 20.2426 3 18.8284 3 16V10C3 7.17157 3 5.75736 3.87868 4.87868C4.64706 4.1103 5.82497 4.01385 8 4.00174"/><path d="M8 14H16"/><path d="M7 10.5H17"/><path d="M9 17.5H15"/><path d="M9.5 6H14.5C15.3284 6 16 5.32843 16 4.5V3.5C16 2.67157 15.3284 2 14.5 2H9.5C8.67157 2 8 2.67157 8 3.5V4.5C8 5.32843 8.67157 6 9.5 6Z"/></g></symbol>
-  <symbol id="i-document-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V10C21 6.22876 21 4.34315 19.8284 3.17157C18.6569 2 16.7712 2 13 2H11C7.22876 2 5.34315 2 4.17157 3.17157C3 4.34315 3 6.22876 3 10V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22Z"/><path d="M8 12H16"/><path d="M8 8H16"/><path d="M8 16H13"/></g></symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M15.3588 21.751C17.3819 21.1214 20 19.2545 20 15C20 10.3781 14.9439 5.41388 11.5727 2.84582C11.0161 2.42178 10.2157 2.72711 9.95605 3.37691C8.31029 7.49481 4 11.8535 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.107 8.69077 20.674C8.20479 19.7206 7.73333 18.4892 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1385 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2078 11.1063 15.5975C11.2872 15.8262 11.6241 15.8059 11.7828 15.5613C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2162 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0114C14.6438 21.3823 14.9274 21.8852 15.3588 21.751Z"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 12H4M10 18L4 12L10 6"/></symbol>
-  <symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z"/><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"/></g></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.5 5.5C19.5 6.88071 18.3807 8 17 8C15.6193 8 14.5 6.88071 14.5 5.5C14.5 4.11929 15.6193 3 17 3C18.3807 3 19.5 4.11929 19.5 5.5Z"/><path d="M14.5 18.5C14.5 17.1193 15.6193 16 17 16C18.3807 16 19.5 17.1193 19.5 18.5C19.5 19.8807 18.3807 21 17 21C15.6193 21 14.5 19.8807 14.5 18.5Z"/><path d="M4.5 12C4.5 10.6193 5.61929 9.5 7 9.5C8.38071 9.5 9.5 10.6193 9.5 12C9.5 13.3807 8.38071 14.5 7 14.5C5.61929 14.5 4.5 13.3807 4.5 12Z"/><path d="M9.09668 13.3628L14.9038 17.1374"/><path d="M9.09668 10.6372L14.9039 6.86258"/></g></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20.5001 6H3.5"/><path d="M18.8332 8.5L18.3732 15.3991C18.1962 18.054 18.1077 19.3815 17.2427 20.1907C16.3777 21 15.0473 21 12.3865 21H11.6132C8.95235 21 7.62195 21 6.75694 20.1907C5.89194 19.3815 5.80344 18.054 5.62644 15.3991L5.1665 8.5"/><path d="M9.5 11L10 16"/><path d="M14.5 11L14 16"/><path d="M6.5 6C6.55588 6 6.58382 6 6.60915 5.99936C7.43259 5.97849 8.15902 5.45491 8.43922 4.68032C8.44784 4.65649 8.45667 4.62999 8.47434 4.57697L8.57143 4.28571L8.57143 4.2857C8.65431 4.03708 8.69575 3.91275 8.75071 3.8072C8.97001 3.38607 9.37574 3.09364 9.84461 3.01877C9.96213 3 10.0932 3 10.3553 3H13.6447C13.9068 3 14.0379 3 14.1554 3.01877C14.6243 3.09364 15.03 3.38607 15.2493 3.8072C15.3043 3.91276 15.3457 4.03708 15.4286 4.28571L15.5257 4.57697L15.5258 4.57733C15.5433 4.63004 15.5522 4.65656 15.5608 4.68032C15.841 5.45491 16.5674 5.97849 17.3909 5.99936C17.4162 6 17.4441 6 17.5 6"/></g></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.67981 13L3.67981 11.3333C3.67981 6.73096 7.4402 3 12.0789 3C15.1178 3 17.7799 4.60136 19.2545 7M2 11.3333L3.67981 13L5.35962 11.3333"/><path d="M20.3139 11V12.6667C20.3139 17.269 16.5391 21 11.8827 21C8.83213 21 6.15995 19.3986 4.67969 17M22.0001 12.6667L20.3139 11L18.6277 12.6667"/></g></symbol>
-  <symbol id="i-clock-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626"/><path d="M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373"/></g></symbol>
-</svg>
+<a class="skip-link" href="#message">Skip to composer</a>
 
 <m3e-theme id="appTheme" color="#3B3A36" variant="neutral" scheme="light" motion="expressive" strong-focus>
+  <div class="shell">
+    <header class="topbar" id="topbar">
+      <nav class="nav-shell" id="navShell" aria-label="Nullnote">
+        <a class="brand" href="#" id="brandLink" aria-label="Nullnote home">
+          <span class="brand-mark"><iconify-icon icon="solar:planet-linear" width="18" height="18" aria-hidden="true"></iconify-icon></span>
+          <span class="brand-name">Nullnote</span>
+        </a>
+        <span class="nav-spacer"></span>
+        <span class="privacy-pill" id="privacyPill" role="img" aria-label="Encryption runs in this browser, client-side only" title="Encryption runs in this browser, client-side only">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="label">Private by design</span>
+        </span>
+      </nav>
+    </header>
 
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#/" id="home" aria-label="Nullnote, home">
-      <svg class="i brand-mark" aria-hidden="true"><use href="#i-hourglass"/></svg>
-      <span class="wordmark">nullnote</span>
-    </a>
-    <div class="top-actions">
-      <span class="pill" id="privacyPill" title="Encryption runs in this browser only">
-        <svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>
-        <span class="pill-label">Client-side only</span>
-      </span>
-      <m3e-icon-button id="themeBtn" size="small" aria-label="Use dark theme">
-        <svg class="i" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
-      </m3e-icon-button>
-    </div>
-  </div>
-</header>
+    <main class="wrap" id="main">
 
-<main class="wrap">
-
-  <!-- ============ HOME: send / receive ============ -->
-  <section class="view" id="viewHome">
-    <div class="hero">
-      <h1>Messages from<br><em>the void.</em></h1>
-      <p class="sub">Send it. Burn it. Forget it. Gone in 12 hours.</p>
-    </div>
-
-    <m3e-callout id="cryptoBanner" variant="error" hidden>
-      <svg slot="icon" class="i" aria-hidden="true"><use href="#i-danger-triangle"/></svg>
-      This browser can’t encrypt. Use a current browser over https.
-    </m3e-callout>
-
-    <div class="seg" id="seg" data-mode="send" role="radiogroup" aria-label="Send or receive">
-      <div class="seg-goo" aria-hidden="true">
-        <span class="seg-drip" id="segDrip"></span>
-        <span class="seg-blob" id="segBlob"></span>
-      </div>
-      <button class="seg-btn" id="segSend" type="button" role="radio" aria-checked="true">Send</button>
-      <button class="seg-btn" id="segReceive" type="button" role="radio" aria-checked="false">Receive</button>
-    </div>
-
-    <!-- ---- SEND ---- -->
-    <div class="panel" id="panelSend">
-      <form class="card" id="composer" novalidate>
-        <p class="eyebrow" id="msgLabel">Your sealed message</p>
-        <textarea id="message" rows="6" maxlength="4000" placeholder="Some things are better left unsaid publicly." aria-labelledby="msgLabel" spellcheck="true"></textarea>
-        <div class="row-meta"><span>Encrypted in this tab before it becomes a link.</span><span id="countText">0 / 4000</span></div>
-        <p class="err" id="msgErr" hidden>Write something before sealing.</p>
-
-        <label class="field" for="passphrase">
-          <span class="lbl-plain">Passphrase</span>
-          <span class="inp">
-            <input id="passphrase" type="password" autocomplete="new-password" spellcheck="false" placeholder="Five words only your recipient knows" aria-describedby="passHint">
-            <m3e-icon-button id="revealPass" size="small" aria-label="Show passphrase"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></m3e-icon-button>
-          </span>
-          <small id="passHint">At least 5 words.</small>
-        </label>
-        <p class="err" id="passErr" hidden>Use at least 5 words.</p>
-        <div class="inline-actions">
-          <m3e-button id="genBtn" variant="text" type="button">
-            <svg slot="icon" class="i" aria-hidden="true"><use href="#i-stars"/></svg>
-            Generate one
-          </m3e-button>
-          <m3e-button id="clearBtn" variant="text" type="button">
-            <svg slot="icon" class="i" aria-hidden="true"><use href="#i-trash"/></svg>
-            Clear draft
-          </m3e-button>
+      <!-- ================= HOME ================= -->
+      <section class="view" id="viewHome" aria-labelledby="homeHeading">
+        <div class="hero">
+          <h1 id="homeHeading">Messages from<br><em>the void.</em></h1>
+          <p class="lede">Leave a message. Let it disappear.</p>
+          <p class="lede lede--small">Sealed in this tab with AES-256-GCM before it ever becomes a link — <strong>no server, no account, no copy of your words.</strong></p>
         </div>
 
-        <label class="field" for="confirm">
-          <span class="lbl-plain">Confirm passphrase</span>
-          <input id="confirm" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type it once more">
-          <small>Typos can’t be recovered. There is no reset.</small>
-        </label>
-        <p class="err" id="confirmErr" hidden>These don’t match yet.</p>
+        
 
-        <div class="opts">
-          <h3>Delivery</h3>
-          <div class="opt" data-for="optBurn">
-            <div><b>Burn after opening</b><span class="d">Clears itself 45 seconds after the message is read.</span></div>
-            <m3e-switch id="optBurn" icons="both" aria-label="Burn after opening"></m3e-switch>
-          </div>
-          <div class="opt" data-for="optTimed">
-            <div><b>Timed session</b><span class="d">The message closes after a set time, even if untouched.</span></div>
-            <m3e-switch id="optTimed" icons="both" aria-label="Timed session"></m3e-switch>
-          </div>
-          <div class="dur" id="durBlock">
-            <label class="field" for="optDuration" style="margin-top:0">
-              <span class="lbl-plain">Session length</span>
-              <select id="optDuration">
-                <option value="30">30 seconds</option>
-                <option value="60" selected>1 minute</option>
-                <option value="120">2 minutes</option>
-                <option value="300">5 minutes</option>
-              </select>
-            </label>
-          </div>
-          <div class="opt" data-for="optHide">
-            <div><b>Hide preview</b><span class="d">Stays hidden until your recipient chooses to reveal it.</span></div>
-            <m3e-switch id="optHide" icons="both" aria-label="Hide preview"></m3e-switch>
-          </div>
-        </div>
+        <div class="panel" id="panelSend">
+        <div class="stack">
+          <m3e-callout id="cryptoBanner" variant="error" hidden>
+            <iconify-icon slot="icon" icon="solar:danger-triangle-linear" width="20" height="20"></iconify-icon>
+            <span slot="label">This browser can’t encrypt</span>
+            Nullnote needs the Web Crypto API over a secure connection (https or localhost). Encryption is disabled here — try a current version of Chrome, Safari, Firefox or Edge.
+          </m3e-callout>
 
-        <div class="chips-row">
-          <m3e-assist-chip><svg slot="icon" class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>AES-256-GCM</m3e-assist-chip>
-          <m3e-assist-chip><svg slot="icon" class="i" aria-hidden="true"><use href="#i-key-minimalistic"/></svg>PBKDF2 · 600k</m3e-assist-chip>
-        </div>
+          <m3e-card variant="outlined">
+            <form slot="content" id="composer" novalidate>
+              <div class="card-head">
+                <span class="seal"><iconify-icon icon="solar:lock-keyhole-linear" width="22" height="22" aria-hidden="true"></iconify-icon></span>
+                <div>
+                  <p class="section-label">Your sealed message</p>
+                  <h2>Some things are better left unsaid publicly.</h2>
+                </div>
+              </div>
 
-        <m3e-button class="btn" id="sealBtn" variant="filled" type="button">
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-lock-keyhole"/></svg>
-          <span id="sealLabel">Seal message</span>
-        </m3e-button>
-        <p class="foot-note">The passphrase never touches the link. Send it another way. Ctrl/Cmd + Enter seals.</p>
-      </form>
-    </div>
+              <m3e-form-field variant="outlined" id="messageField">
+                <label slot="label" for="message">Your message</label>
+                <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Write what you can’t say out loud…" spellcheck="true"></textarea>
+                <div slot="hint" class="counter" id="counter">
+                  <span class="left"><iconify-icon icon="solar:shield-check-linear" width="14" height="14" aria-hidden="true"></iconify-icon>AES-256-GCM, in this tab</span>
+                  <span id="countText">0 / 4000</span>
+                </div>
+                <span slot="error" id="messageError">Write something before encrypting.</span>
+              </m3e-form-field>
 
-    <!-- ---- RECEIVE ---- -->
-    <div class="panel" id="panelReceive" hidden>
+              <m3e-form-field variant="outlined" class="field-gap" id="passField">
+                <label slot="label" for="passphrase">Passphrase</label>
+                <input id="passphrase" name="passphrase" type="password" autocomplete="new-password" spellcheck="false" placeholder="A phrase only your recipient knows">
+                <m3e-icon-button slot="suffix" id="revealPass" size="small" aria-label="Show passphrase">
+                  <iconify-icon icon="solar:eye-linear" width="18" height="18"></iconify-icon>
+                </m3e-icon-button>
+                <span slot="hint" id="passHint">At least 5 characters — none yet.</span>
+                <span slot="error" id="passError">Use at least 5 characters.</span>
+              </m3e-form-field>
 
-      <section class="card" id="recvIdle">
-        <div class="center">
-          <div class="seal"><svg class="i" aria-hidden="true"><use href="#i-letter-unread"/></svg></div>
-          <h2 class="title">An incoming message.</h2>
-          <p class="lede">Paste the link you were sent, then the passphrase that came with it. Both are used in this tab only.</p>
-        </div>
+              <m3e-form-field variant="outlined" class="field-gap" id="confirmField">
+                <label slot="label" for="confirm">Confirm passphrase</label>
+                <input id="confirm" name="confirm" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type it once more">
+                <span slot="hint">Typos here can’t be recovered — there is no reset.</span>
+                <span slot="error" id="confirmError">These don’t match yet.</span>
+              </m3e-form-field>
 
-        <label class="field" for="linkInput">
-          <span class="lbl-plain">Encrypted link</span>
-          <span class="inp">
-            <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/#vp2.…">
-            <m3e-icon-button id="pasteBtn" size="small" aria-label="Paste from clipboard"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></m3e-icon-button>
-          </span>
-          <small>Opened a link already? It is filled in for you.</small>
-        </label>
-        <p class="err" id="linkErr" hidden>That doesn’t look like a Nullnote link.</p>
+              <div class="settings">
+                <h3 class="settings-title" id="settingsTitle">Delivery options</h3>
 
-        <label class="field" for="unlockPass">
-          <span class="lbl-plain">Passphrase</span>
-          <span class="inp">
-            <input id="unlockPass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The phrase you were given">
-            <m3e-icon-button id="revealUnlock" size="small" aria-label="Show passphrase"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></m3e-icon-button>
-          </span>
-        </label>
-        <p class="err" id="unlockErr" hidden>That passphrase doesn’t open this message.</p>
+                <div class="setting-row" data-switch="optBurn">
+                  <span class="setting-text">
+                    <b>Burn after opening</b>
+                    <span>The reading view starts a 45-second countdown and clears itself.</span>
+                  </span>
+                  <m3e-switch id="optBurn" icons="both" aria-label="Burn after opening"></m3e-switch>
+                </div>
 
-        <m3e-callout id="readerMeta" variant="surface" class="field-gap" hidden>
-          <span id="readerMetaText"></span>
-        </m3e-callout>
+                <div class="setting-row" data-switch="optTimed">
+                  <span class="setting-text">
+                    <b>Timed reader session</b>
+                    <span>The message closes itself after a set time, even if untouched.</span>
+                  </span>
+                  <m3e-switch id="optTimed" icons="both" aria-label="Timed reader session"></m3e-switch>
+                </div>
 
-        <m3e-button class="btn" id="openBtn" variant="filled" type="button">
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-lock-keyhole"/></svg>
-          <span id="openLabel">Open message</span>
-        </m3e-button>
-        <div class="center" style="margin-top:12px"><span class="pill" id="fingerprint"></span></div>
-      </section>
+                <div class="duration-block" id="durationBlock">
+                  <m3e-form-field variant="outlined" id="durationField">
+                    <label slot="label" for="optDuration">Session length</label>
+                    <select id="optDuration" name="optDuration">
+                      <option value="30">30 seconds</option>
+                      <option value="60" selected>1 minute</option>
+                      <option value="120">2 minutes</option>
+                      <option value="300">5 minutes</option>
+                    </select>
+                  </m3e-form-field>
+                </div>
 
-      <!-- reading -->
-      <section id="readingView" hidden>
-        <div class="expiry-row">
-          <span class="pill" id="expiryPill" hidden>
-            <svg class="i" aria-hidden="true"><use href="#i-clock-circle"/></svg>
-            <span id="expiryText"></span>
-          </span>
-        </div>
-        <div class="timer" id="timerRow" hidden>
-          <span id="timerText">0:00</span>
-          <span class="timer-track"><span class="timer-bar" id="timerBar"></span></span>
-        </div>
-        <article class="paper">
-          <p class="paper-meta" id="paperMeta">Read locally · nothing was uploaded</p>
-          <div class="msg" id="messageBody" tabindex="0"></div>
-          <div class="cover" id="cover" hidden>
-            <div>
-              <p>The sender hid the preview. Reveal it only when nobody is looking over your shoulder.</p>
-              <m3e-button variant="filled" id="revealBtn" type="button">
-                <svg slot="icon" class="i" aria-hidden="true"><use href="#i-eye"/></svg>
-                Reveal message
-              </m3e-button>
+                <div class="setting-row" data-switch="optHide">
+                  <span class="setting-text">
+                    <b>Hide preview</b>
+                    <span>The message stays hidden until your recipient taps reveal.</span>
+                  </span>
+                  <m3e-switch id="optHide" icons="both" aria-label="Hide preview"></m3e-switch>
+                </div>
+              </div>
+
+              <div class="actions">
+                <m3e-button class="grow" variant="filled" id="encryptBtn" type="button">
+                  <iconify-icon slot="icon" icon="solar:lock-keyhole-linear" width="20" height="20"></iconify-icon>
+                  <span id="encryptLabel">Seal message</span>
+                  <iconify-icon slot="trailing-icon" icon="solar:arrow-right-linear" width="18" height="18"></iconify-icon>
+                </m3e-button>
+              </div>
+
+              <div class="trust">
+                <m3e-chip-set>
+                  <m3e-assist-chip><iconify-icon slot="icon" icon="solar:shield-check-linear" width="16" height="16"></iconify-icon>AES-256-GCM</m3e-assist-chip>
+                  <m3e-assist-chip><iconify-icon slot="icon" icon="solar:key-minimalistic-linear" width="16" height="16"></iconify-icon>PBKDF2 · 600k</m3e-assist-chip>
+                  <m3e-assist-chip><iconify-icon slot="icon" icon="solar:planet-linear" width="16" height="16"></iconify-icon>No server</m3e-assist-chip>
+                </m3e-chip-set>
+              </div>
+
+              <m3e-callout variant="secondary" class="field-gap">
+                <iconify-icon slot="icon" icon="solar:key-minimalistic-linear" width="20" height="20"></iconify-icon>
+                <span slot="label">How the passphrase travels</span>
+                It is never added to the link and never leaves this page. Send it to your recipient another way — in person, over a call, or through a different app than the one carrying the link.
+              </m3e-callout>
+            </form>
+          </m3e-card>
+
+          <m3e-card variant="filled">
+            <div slot="content">
+              <h2 style="font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);font-weight:700;margin-bottom:12px">Three quiet steps</h2>
+              <div class="steps">
+                <div class="step">
+                  <span class="step-num">1</span>
+                  <b>Sealed in your browser</b>
+                  <p>Your passphrase is stretched with 600,000 PBKDF2 rounds and the message is locked with AES-256-GCM before any link exists.</p>
+                </div>
+                <div class="step">
+                  <span class="step-num">2</span>
+                  <b>One link, no key inside</b>
+                  <p>The ciphertext rides in the link fragment, which browsers never send to a web server. The key isn’t in there at all.</p>
+                </div>
+                <div class="step">
+                  <span class="step-num">3</span>
+                  <b>Opened, then gone</b>
+                  <p>Your recipient types the passphrase and reads locally. Burning wipes this tab’s copy of the text.</p>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="paper-foot">
-            <small id="readingNote">Clearing this view removes the text from this tab.</small>
-            <div class="actions">
-              <m3e-button variant="text" id="copyMsgBtn" type="button">
-                <svg slot="icon" class="i" aria-hidden="true"><use href="#i-document-text"/></svg>
-                Copy
-              </m3e-button>
-              <m3e-button variant="outlined" id="burnBtn" type="button">
-                <svg slot="icon" class="i" aria-hidden="true"><use href="#i-flame"/></svg>
-                Burn message
-              </m3e-button>
+          </m3e-card>
+        </div>
+        </div><!-- /panelSend -->
+
+        <div class="panel" id="panelReceive" hidden>
+
+          <!-- unlock: paste the link, type the passphrase -->
+          <m3e-card variant="outlined" class="receive-card" id="receiveCard">
+            <div slot="content">
+              <div class="reader-head">
+                <span class="seal"><iconify-icon icon="solar:letter-unread-linear" width="26" height="26" aria-hidden="true"></iconify-icon></span>
+                <h2 id="readerHeading">An incoming message.</h2>
+                <p>Paste the link you were sent, then the passphrase that came with it. Both are used here, in this tab, and nowhere else.</p>
+              </div>
+
+              <m3e-callout variant="surface" id="readerMeta" class="field-gap" hidden>
+                <iconify-icon slot="icon" icon="solar:info-circle-linear" width="20" height="20"></iconify-icon>
+                <span id="readerMetaText"></span>
+              </m3e-callout>
+
+              <form id="receiveForm" novalidate>
+                <m3e-form-field variant="outlined" class="field-gap" id="linkInputField">
+                  <label slot="label" for="linkInput">Encrypted link</label>
+                  <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/#vp2.…">
+                  <m3e-icon-button slot="suffix" id="pasteBtn" size="small" aria-label="Paste from clipboard">
+                    <iconify-icon icon="solar:clipboard-linear" width="18" height="18"></iconify-icon>
+                  </m3e-icon-button>
+                  <span slot="hint">Opened a link already? It is filled in for you.</span>
+                  <span slot="error" id="linkError">That doesn’t look like a Nullnote link.</span>
+                </m3e-form-field>
+
+                <m3e-form-field variant="outlined" class="field-gap" id="unlockField">
+                  <label slot="label" for="unlockPass">Passphrase</label>
+                  <input id="unlockPass" name="unlockPass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The phrase you were given">
+                  <m3e-icon-button slot="suffix" id="revealUnlock" size="small" aria-label="Show passphrase">
+                    <iconify-icon icon="solar:eye-linear" width="18" height="18"></iconify-icon>
+                  </m3e-icon-button>
+                  <span slot="error" id="unlockError">That passphrase doesn’t open this message.</span>
+                </m3e-form-field>
+
+                <div class="actions">
+                  <m3e-button class="grow" variant="filled" id="unlockBtn" type="button">
+                    <iconify-icon slot="icon" icon="solar:lock-keyhole-linear" width="20" height="20"></iconify-icon>
+                    <span id="unlockLabel">Open message</span>
+                    <iconify-icon slot="trailing-icon" icon="solar:arrow-right-linear" width="18" height="18"></iconify-icon>
+                  </m3e-button>
+                </div>
+              </form>
+
+              <div class="reader-foot">
+                <button class="text-link" id="readerBack" type="button">
+                  <iconify-icon icon="solar:arrow-left-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+                  Send my own message
+                </button>
+                <span class="fingerprint" id="readerFingerprint"></span>
+              </div>
             </div>
+          </m3e-card>
+
+          <!-- the message itself -->
+          <div id="receiveReading" hidden>
+            <div class="reading-bar">
+              <span class="status-chip"><iconify-icon icon="solar:check-circle-linear" width="15" height="15" aria-hidden="true"></iconify-icon><span id="statusText">Decrypted here</span></span>
+              <span class="timer-chip" id="timerChip" role="timer">
+                <svg class="ring" viewBox="0 0 22 22" aria-hidden="true">
+                  <circle class="ring-track" cx="11" cy="11" r="9"></circle>
+                  <circle class="ring-value" id="ringValue" cx="11" cy="11" r="9"></circle>
+                </svg>
+                <span id="timerText">0:30</span>
+              </span>
+              <span class="spacer"></span>
+              <button class="text-link" id="readingNew" type="button">
+                <iconify-icon icon="solar:close-circle-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+                Close
+              </button>
+            </div>
+
+            <m3e-card variant="elevated" class="paper">
+              <div slot="content">
+                <h2 class="sr-only" id="readingHeading">Decrypted message</h2>
+                <div class="paper-meta">
+                  <iconify-icon icon="solar:shield-check-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+                  <span id="paperMeta">Read locally · nothing was uploaded</span>
+                </div>
+
+                <div class="paper-body" id="paperBody">
+                  <div class="message-body" id="messageBody" tabindex="0" aria-describedby="paperMeta"></div>
+                  <div class="reveal-overlay" id="revealOverlay">
+                    <div class="inner">
+                      <p>The sender hid the preview. Reveal it only when nobody is looking over your shoulder.</p>
+                      <m3e-button variant="filled" id="revealMessageBtn" type="button">
+                        <iconify-icon slot="icon" icon="solar:eye-linear" width="18" height="18"></iconify-icon>
+                        Reveal message
+                      </m3e-button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="paper-foot">
+                  <p class="paper-note" id="paperNote">Clearing this view removes the text from this tab.</p>
+                  <m3e-button variant="outlined" id="burnBtn" type="button">
+                    <iconify-icon slot="icon" icon="solar:flame-linear" width="18" height="18"></iconify-icon>
+                    Burn message
+                  </m3e-button>
+                </div>
+              </div>
+            </m3e-card>
+
+            <m3e-callout variant="surface" class="field-gap">
+              <iconify-icon slot="icon" icon="solar:danger-triangle-linear" width="20" height="20"></iconify-icon>
+              <span slot="label">Honest limits</span>
+              Nullnote runs entirely in your browser, so “burn” only clears this tab. A link you already copied, a screenshot, your browser history and any download are beyond its reach — and anyone with the link and the passphrase can decrypt the message again.
+            </m3e-callout>
           </div>
-        </article>
-        <p class="honest"><b>Honest limits.</b> Nullnote runs entirely in your browser, with no server. So “burn” and the 12-hour expiry only clear this app: they cannot delete a link someone has already copied, a screenshot, browser history or a download. Esc closes the message, and the view clears itself if the tab sits in the background for a minute.</p>
+
+          <!-- burned -->
+          <m3e-card variant="outlined" class="center-card" id="receiveBurned" hidden>
+            <div slot="content">
+              <div class="seal"><iconify-icon icon="solar:flame-linear" width="28" height="28" aria-hidden="true"></iconify-icon></div>
+              <h2 id="burnedHeading">Back to the void.</h2>
+              <p id="burnedText">The decrypted text has been cleared from this tab.</p>
+              <m3e-callout variant="error" class="field-gap" style="text-align:left">
+                <iconify-icon slot="icon" icon="solar:danger-triangle-linear" width="20" height="20"></iconify-icon>
+                <span slot="label">What this did</span>
+                The message was wiped from this page’s memory. A copied link, a screenshot, browser history and downloaded files were never reachable from here, and this link still opens for anyone who has it and the passphrase.
+              </m3e-callout>
+              <div class="actions" style="justify-content:center">
+                <m3e-button variant="filled" id="burnedNew" type="button">
+                  <iconify-icon slot="icon" icon="solar:letter-unread-linear" width="20" height="20"></iconify-icon>
+                  Open another link
+                </m3e-button>
+              </div>
+            </div>
+          </m3e-card>
+
+          <!-- broken link -->
+          <m3e-card variant="outlined" class="center-card" id="receiveBroken" hidden>
+            <div slot="content">
+              <div class="seal"><iconify-icon icon="solar:danger-triangle-linear" width="28" height="28" aria-hidden="true"></iconify-icon></div>
+              <h2 id="brokenHeading">This link can’t be opened.</h2>
+              <p id="brokenText">The part of the address after the # isn’t a Nullnote payload.</p>
+              <p class="error-code" id="brokenCode" hidden></p>
+              <div class="actions" style="justify-content:center">
+                <m3e-button variant="filled" id="brokenBack" type="button">
+                  <iconify-icon slot="icon" icon="solar:arrow-left-linear" width="18" height="18"></iconify-icon>
+                  Try another link
+                </m3e-button>
+              </div>
+            </div>
+          </m3e-card>
+
+        </div><!-- /panelReceive -->
+
       </section>
 
-      <!-- burned -->
-      <section class="card center" id="burnedView" hidden>
-        <div class="seal"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg></div>
-        <h2 class="title">Back to the void.</h2>
-        <p class="lede" id="burnedText">The decrypted text has been cleared from this tab.</p>
-        <div class="note" style="text-align:left">A copied link, a screenshot, browser history and downloaded files were never reachable from here, and this link still opens for anyone who has it and the passphrase.</div>
-        <m3e-button class="btn" id="burnedNew" variant="filled" type="button">
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-letter-unread"/></svg>
-          Open another link
-        </m3e-button>
+      <!-- ================= SUCCESS ================= -->
+      <section class="view" id="viewSuccess" hidden aria-labelledby="successHeading">
+        <div class="success-hero">
+          <div class="badge-ok"><iconify-icon icon="solar:check-circle-linear" width="30" height="30" aria-hidden="true"></iconify-icon></div>
+          <h1 id="successHeading">Sealed and ready.</h1>
+          <p>Your message is encrypted. Share the link below, and send the passphrase separately.</p>
+        </div>
+
+        <div class="stack" style="margin-top:22px">
+          <m3e-card variant="outlined">
+            <div slot="content">
+              <div class="link-row">
+                <m3e-form-field variant="filled" id="linkField">
+                  <label slot="label" for="linkOutput">Encrypted link</label>
+                  <input id="linkOutput" type="text" readonly aria-describedby="linkLength">
+                  <m3e-icon-button slot="suffix" id="copyLinkBtn" size="small" aria-label="Copy encrypted link">
+                    <iconify-icon icon="solar:copy-linear" width="18" height="18"></iconify-icon>
+                  </m3e-icon-button>
+                  <span slot="hint" id="linkLength"></span>
+                </m3e-form-field>
+              </div>
+              <div class="link-meta">
+                <m3e-chip-set id="successMeta"></m3e-chip-set>
+              </div>
+
+              <m3e-callout variant="secondary" class="field-gap">
+                <iconify-icon slot="icon" icon="solar:key-minimalistic-linear" width="20" height="20"></iconify-icon>
+                <span slot="label">Send the passphrase separately</span>
+                The link alone opens nothing. Anyone holding both the link and the passphrase can read the message, so keep them apart.
+              </m3e-callout>
+
+              <m3e-callout variant="error" class="field-gap">
+                <iconify-icon slot="icon" icon="solar:flame-linear" width="20" height="20"></iconify-icon>
+                <span slot="label">Not a guarantee</span>
+                Burning is a browser gesture: clearing the view cannot reach a link that was already copied, a screenshot, your browser history or anything downloaded. Treat the message as permanent once it leaves your hands.
+              </m3e-callout>
+
+              <div class="actions">
+                <m3e-button class="grow" variant="filled" id="copyLinkBtn2" type="button">
+                  <iconify-icon slot="icon" icon="solar:copy-linear" width="20" height="20"></iconify-icon>
+                  <span id="copyLabel2">Copy encrypted link</span>
+                </m3e-button>
+                <m3e-button variant="outlined" id="newMessageBtn" type="button">
+                  <iconify-icon slot="icon" icon="solar:refresh-linear" width="20" height="20"></iconify-icon>
+                  New message
+                </m3e-button>
+              </div>
+            </div>
+          </m3e-card>
+        </div>
       </section>
 
-      <!-- broken -->
-      <section class="card center" id="brokenView" hidden>
-        <div class="seal err-seal"><svg class="i" aria-hidden="true"><use href="#i-danger-triangle"/></svg></div>
-        <h2 class="title">This link can’t be opened.</h2>
-        <p class="lede" id="brokenText"></p>
-        <p class="chip" id="brokenCode" style="margin-top:14px;word-break:break-all" hidden></p>
-        <m3e-button class="btn" id="brokenBack" variant="filled" type="button">
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>
-          Try another link
-        </m3e-button>
-      </section>
-    </div>
-  </section>
+    </main>
 
-  <!-- ============ SEALED ============ -->
-  <section class="view" id="viewSuccess" hidden>
-    <div class="hero center" style="padding-bottom:18px">
-      <div class="seal-wrap">
-        <div class="goo-burst" id="burst" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="seal"><svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-rule">Private by design · Temporary by nature</p>
+        <div class="footer-inner">
+          <p>Nullnote encrypts in your browser and keeps nothing. There is no server to subpoena, and no way to recover a lost passphrase.</p>
+          <div class="footer-actions">
+            <span class="build" id="buildStamp">v1.6.0 · 2026-11-28 17:40 IST</span>
+          </div>
+        </div>
       </div>
-      <h1>Sealed <em>and ready.</em></h1>
-      <p class="sub">Share the link below. Send the passphrase separately.</p>
-    </div>
-    <div class="card">
-      <span class="lbl-plain">Encrypted link</span>
-      <div class="linkrow">
-        <input id="linkOutput" type="text" readonly aria-label="Encrypted link">
-        <m3e-icon-button id="copyBtn" size="small" aria-label="Copy encrypted link"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></m3e-icon-button>
-      </div>
-      <div class="chips" id="chips"></div>
-      <div class="note"><b>The link alone opens nothing.</b> Anyone holding both the link and the passphrase can read the message, so keep them apart.</div>
-      <div class="note"><b>Not a guarantee.</b> Burning clears the view only. A link that was already copied, a screenshot or browser history can’t be reached.</div>
-      <div class="btn-row">
-        <m3e-button variant="filled" id="copyBtn2" type="button">
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-copy"/></svg>
-          <span id="copyLabel">Copy encrypted link</span>
-        </m3e-button>
-        <m3e-button variant="tonal" id="shareBtn" type="button" hidden>
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-share"/></svg>
-          Share link
-        </m3e-button>
-        <m3e-button variant="outlined" id="newBtn" type="button">
-          <svg slot="icon" class="i" aria-hidden="true"><use href="#i-refresh"/></svg>
-          New message
-        </m3e-button>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <p>Private by design · Temporary by nature</p>
-    <span class="build">v3.0.0</span>
+    </footer>
   </div>
-</footer>
+</m3e-theme>
+
+
+  <!-- floating tabs: Send / Receive, plus the theme control -->
+  <div class="dock" id="dock">
+    <div class="tabbar" id="tabbar" role="tablist" aria-label="Send or receive">
+      <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+      <button class="tab is-active" id="tabSend" type="button" role="tab" aria-controls="panelSend" aria-selected="true" tabindex="0">
+        <iconify-icon icon="solar:close-circle-bold" width="18" height="18" aria-hidden="true"></iconify-icon>
+        <span>Send</span>
+      </button>
+      <button class="tab" id="tabReceive" type="button" role="tab" aria-controls="panelReceive" aria-selected="false" tabindex="-1">
+        <iconify-icon icon="solar:check-circle-linear" width="18" height="18" aria-hidden="true"></iconify-icon>
+        <span>Receive</span>
+      </button>
+    </div>
+    <button class="theme-fab" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <iconify-icon id="themeIcon" icon="solar:moon-linear" width="20" height="20" aria-hidden="true"></iconify-icon>
+    </button>
+  </div>
 
 <m3e-snackbar id="snackbar" dismissible duration="3600"></m3e-snackbar>
 
-</m3e-theme>
+<script>
+/* Extra layout that the design system does not cover: the three-step explainer. */
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '.steps{display:grid;gap:12px}' +
+    '@media (min-width:680px){.steps{grid-template-columns:repeat(3,1fr)}}' +
+    '.step{padding:14px 16px 16px;border-radius:16px;background:var(--md-sys-color-surface-container-lowest)}' +
+    '.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;font-size:.74rem;font-weight:700;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);margin-bottom:10px}' +
+    '.step b{display:block;font-size:.92rem;font-weight:650;margin-bottom:3px;color:var(--md-sys-color-on-surface)}' +
+    '.step p{font-size:.82rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;text-wrap:pretty}';
+  document.head.appendChild(css);
+})();
+</script>
 
-<script src="js/crypto.js"></script>
-<script src="js/app.js"></script>
+<script type="module">
+/* =========================================================================
+   Nullnote 1.1 — client-side encrypted dead drop
+   Hardening in this version:
+     · PBKDF2-SHA-256 raised to 600,000 iterations
+     · payload version 2, with the iteration count and delivery flags bound
+       into the AES-GCM additional authenticated data (v1 links still open)
+     · strict bounds on every field parsed out of the URL fragment
+     · escalating delay after failed passphrase attempts
+     · secrets cleared from the DOM and from JS references on success/burn
+     · no referrer, no third-party analytics, nothing logged
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------- constants ---------------- */
+  var ITERATIONS = 600000;
+  var LEGACY_ITERATIONS_MIN = 10000;
+  var ITERATIONS_MAX = 2000000;
+  var SALT_BYTES = 16;
+  var IV_BYTES = 12;
+  var VERSION = 2;
+  var PREFIX = '#vp2.';
+  var AAD_V2 = 'voidpost|v2';
+  var AAD_V1 = 'voidpost|v1';
+  var MAX_CHARS = 4000;
+  var MIN_PASS = 5;
+  var MAX_HASH_LENGTH = 8000;
+  var MAX_JSON_LENGTH = 20000;
+  var MAX_CIPHER_BYTES = 120000;
+  var BURN_SECONDS = 45;
+
+  var supportsCrypto = (function () {
+    try {
+      return !!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.encrypt === 'function'
+        && typeof window.crypto.getRandomValues === 'function' && typeof window.TextEncoder === 'function');
+    } catch (e) { return false; }
+  })();
+
+  function byId(id) { return document.getElementById(id); }
+  function show(node) { if (node) node.hidden = false; }
+  function hide(node) { if (node) node.hidden = true; }
+
+  /* ---------------- base64url ---------------- */
+  function bytesToB64u(bytes) {
+    var arr = new Uint8Array(bytes), bin = '', chunk = 0x8000;
+    for (var i = 0; i < arr.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, arr.subarray(i, i + chunk));
+    }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function b64uToBytes(str) {
+    if (typeof str !== 'string' || str.length === 0 || !/^[A-Za-z0-9_-]+$/.test(str)) throw new Error('bad-base64');
+    var p = str.replace(/-/g, '+').replace(/_/g, '/');
+    var pad = p.length % 4;
+    if (pad === 1) throw new Error('bad-base64');
+    if (pad) p += new Array(5 - pad).join('=');
+    var bin = atob(p);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* ---------------- theme ---------------- */
+  var THEME_KEY = 'nullnote.theme';
+  var appTheme = byId('appTheme');
+  var themeToggle = byId('themeToggle');
+  var themeIcon = byId('themeIcon');
+
+  function preferredTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (stored === 'light' || stored === 'dark') return stored;
+    try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'; } catch (e) {}
+    return 'light';
+  }
+
+  function applyTheme(theme) {
+    var dark = theme === 'dark';
+    appTheme.setAttribute('scheme', dark ? 'dark' : 'light');
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeIcon.setAttribute('icon', dark ? 'solar:sun-linear' : 'solar:moon-linear');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#171614' : '#FAF8F5');
+  }
+
+  applyTheme(preferredTheme());
+
+  themeToggle.addEventListener('click', function () {
+    var next = appTheme.getAttribute('scheme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    var mark = document.querySelector('.brand-mark');
+    if (mark && !prefersReducedMotion()) {
+      mark.classList.remove('is-spinning');
+      void mark.offsetWidth;
+      mark.classList.add('is-spinning');
+      window.setTimeout(function () { mark.classList.remove('is-spinning'); }, 600);
+    }
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  /* ---------------- snackbar ---------------- */
+  var snackbar = byId('snackbar');
+  var snackbarTimer = null;
+
+  function toast(message) {
+    snackbar.textContent = message;
+    snackbar.setAttribute('open', '');
+    if (snackbarTimer) window.clearTimeout(snackbarTimer);
+    snackbarTimer = window.setTimeout(function () {
+      snackbar.removeAttribute('open');
+    }, 3600);
+  }
+
+  /* ---------------- views ---------------- */
+  var views = { home: byId('viewHome'), success: byId('viewSuccess') };
+  var currentView = 'home';
+  var titles = {
+    home: 'Nullnote — Messages from the void.',
+    success: 'Sealed — Nullnote'
+  };
+
+  /* ---- Send / Receive switch ---- */
+  var tabbar = byId('tabbar');
+  var tabSend = byId('tabSend');
+  var tabReceive = byId('tabReceive');
+  var panelSend = byId('panelSend');
+  var panelReceive = byId('panelReceive');
+  var receiveCard = byId('receiveCard');
+  var receiveReading = byId('receiveReading');
+  var receiveBurned = byId('receiveBurned');
+  var receiveBroken = byId('receiveBroken');
+  var activeTab = 'send';
+  var receiveState = 'idle';
+
+  function setTab(tab, opts) {
+    opts = opts || {};
+    activeTab = tab;
+    var receive = tab === 'receive';
+    panelSend.hidden = receive;
+    panelReceive.hidden = !receive;
+    tabbar.setAttribute('data-active', receive ? 'receive' : 'send');
+    tabSend.classList.toggle('is-active', !receive);
+    tabReceive.classList.toggle('is-active', receive);
+    tabSend.setAttribute('aria-selected', receive ? 'false' : 'true');
+    tabReceive.setAttribute('aria-selected', receive ? 'true' : 'false');
+    tabSend.tabIndex = receive ? -1 : 0;
+    tabReceive.tabIndex = receive ? 0 : -1;
+    if (opts.focusField && receive) {
+      var field = receiveState === 'idle' ? byId('linkInput') : byId('unlockPass');
+      if (field) { try { field.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+
+  function setReceiveState(state) {
+    receiveState = state;
+    receiveCard.hidden = state !== 'idle';
+    receiveReading.hidden = state !== 'reading';
+    receiveBurned.hidden = state !== 'burned';
+    receiveBroken.hidden = state !== 'broken';
+  }
+
+  function pickTab(tab, opts) {
+    setTab(tab, opts);
+    go(tab === 'receive' ? '#/receive' : '#/');
+  }
+  tabSend.addEventListener('click', function () { pickTab('send'); });
+  tabReceive.addEventListener('click', function () { pickTab('receive', { focusField: true }); });
+  function onTabKeydown(event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    var next = activeTab === 'send' ? 'receive' : 'send';
+    pickTab(next);
+    try { (next === 'receive' ? tabReceive : tabSend).focus({ preventScroll: true }); } catch (e) {}
+  }
+  tabSend.addEventListener('keydown', onTabKeydown);
+  tabReceive.addEventListener('keydown', onTabKeydown);
+
+  var lastSealed = null;
+  var lastBurnReason = '';
+  var lastBroken = { reason: 'format', code: '' };
+  var renderedHash = null;
+
+  function prefersReducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  /* Swap the visible screen. Every route runs through here, and the swap is
+     wrapped in a View Transition so screens move like a native app. */
+  function render(name, opts) {
+    opts = opts || {};
+    if (!views[name]) return;
+    var paint = function () {
+      Object.keys(views).forEach(function (key) {
+        if (key === name) show(views[key]); else hide(views[key]);
+      });
+      currentView = name;
+      if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+      Object.keys(views).forEach(function (key) { views[key].classList.remove('is-entering'); });
+      void views[name].offsetWidth;
+      if (!prefersReducedMotion()) views[name].classList.add('is-entering');
+      if (opts.focus) {
+        var target = byId(opts.focus);
+        if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
+      }
+      document.title = titles[name] || titles.home;
+    };
+    if (document.startViewTransition && !prefersReducedMotion()) {
+      try { document.startViewTransition(paint); return; } catch (e) {}
+    }
+    paint();
+  }
+
+  function go(path, opts) {
+    opts = opts || {};
+    var target = path.charAt(0) === '#' ? path : '#' + path;
+    if (window.location.hash === target) { renderRoute(); return; }
+    try {
+      if (opts.replace) history.replaceState(null, '', target);
+      else history.pushState(null, '', target);
+    } catch (e) {
+      window.location.hash = target;
+      return;
+    }
+    renderRoute();
+  }
+
+  /* ---------------- crypto ---------------- */
+  function deriveKey(passphrase, salt, iterations) {
+    var material = new TextEncoder().encode(passphrase.normalize('NFKC'));
+    return window.crypto.subtle.importKey('raw', material, 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+  }
+
+  function randomBytes(n) {
+    var out = new Uint8Array(n);
+    window.crypto.getRandomValues(out);
+    return out;
+  }
+
+  /* The delivery flags and KDF cost are authenticated, so a link cannot be
+     edited to drop the burn flag or to lower the work factor unnoticed. */
+  function aadFor(version, iterations, meta) {
+    if (version === 1) return new TextEncoder().encode(AAD_V1);
+    var flags = 'b' + (meta.burn ? 1 : 0) + 't' + (meta.timed ? 1 : 0) + 'd' + meta.duration + 'h' + (meta.hide ? 1 : 0);
+    return new TextEncoder().encode(AAD_V2 + '|' + iterations + '|' + flags);
+  }
+
+  function encryptMessage(plaintext, passphrase, meta) {
+    var salt = randomBytes(SALT_BYTES);
+    var iv = randomBytes(IV_BYTES);
+    var iterations = ITERATIONS;
+    return deriveKey(passphrase, salt, iterations).then(function (key) {
+      return window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: iv, additionalData: aadFor(VERSION, iterations, meta), tagLength: 128 },
+        key, new TextEncoder().encode(plaintext));
+    }).then(function (cipherBuffer) {
+      var payload = {
+        v: VERSION, i: iterations,
+        s: bytesToB64u(salt), u: bytesToB64u(iv), c: bytesToB64u(cipherBuffer),
+        m: { b: meta.burn ? 1 : 0, t: meta.timed ? 1 : 0, d: meta.duration, h: meta.hide ? 1 : 0 }
+      };
+      return PREFIX + bytesToB64u(new TextEncoder().encode(JSON.stringify(payload)));
+    });
+  }
+
+  function decryptMessage(payload, passphrase) {
+    return deriveKey(passphrase, payload.salt, payload.iterations).then(function (key) {
+      return window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: payload.iv, additionalData: aadFor(payload.version, payload.iterations, payload.meta), tagLength: 128 },
+        key, payload.cipher);
+    }).then(function (plainBuffer) {
+      return new TextDecoder().decode(plainBuffer);
+    });
+  }
+
+  /* ---------------- payload parsing (strict) ---------------- */
+  function parsePayload(hash) {
+    if (typeof hash !== 'string' || hash.length === 0) return { ok: false, reason: 'empty' };
+    var raw = hash.charAt(0) === '#' ? hash.slice(1) : hash;
+    if (!raw) return { ok: false, reason: 'empty' };
+    if (raw.length > MAX_HASH_LENGTH) return { ok: false, reason: 'too-large' };
+
+    var m = /^vp(\d+)\.([A-Za-z0-9_-]+)$/.exec(raw);
+    if (!m) return { ok: false, reason: 'format' };
+    var declared = parseInt(m[1], 10);
+    if (declared > VERSION) return { ok: false, reason: 'future' };
+    if (declared < 1) return { ok: false, reason: 'format' };
+
+    var json, obj;
+    try {
+      var bytes = b64uToBytes(m[2]);
+      if (bytes.length > MAX_JSON_LENGTH) return { ok: false, reason: 'too-large' };
+      json = new TextDecoder().decode(bytes);
+      obj = JSON.parse(json);
+    } catch (e) { return { ok: false, reason: 'format' }; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, reason: 'format' };
+    if (obj.v !== declared) return { ok: false, reason: 'format' };
+
+    var iterations = obj.i;
+    if (typeof iterations !== 'number' || !isFinite(iterations) || Math.floor(iterations) !== iterations) return { ok: false, reason: 'fields' };
+    if (iterations < LEGACY_ITERATIONS_MIN || iterations > ITERATIONS_MAX) return { ok: false, reason: 'fields' };
+
+    var salt, iv, cipher;
+    try {
+      salt = b64uToBytes(obj.s);
+      iv = b64uToBytes(obj.u);
+      cipher = b64uToBytes(obj.c);
+    } catch (e) { return { ok: false, reason: 'fields' }; }
+    if (salt.length < 16 || salt.length > 64) return { ok: false, reason: 'fields' };
+    if (iv.length !== 12 && iv.length !== 16) return { ok: false, reason: 'fields' };
+    if (cipher.length <= 16 || cipher.length > MAX_CIPHER_BYTES) return { ok: false, reason: 'fields' };
+
+    var rawMeta = (obj.m && typeof obj.m === 'object' && !Array.isArray(obj.m)) ? obj.m : {};
+    var duration = (rawMeta.d === 30 || rawMeta.d === 60 || rawMeta.d === 120 || rawMeta.d === 300) ? rawMeta.d : 60;
+    var meta = { burn: rawMeta.b === 1, timed: rawMeta.t === 1, duration: duration, hide: rawMeta.h === 1 };
+
+    return {
+      ok: true,
+      payload: { version: declared, iterations: iterations, salt: salt, iv: iv, cipher: cipher, meta: meta },
+      fingerprint: bytesToB64u(salt).slice(0, 6)
+    };
+  }
+
+  /* ---------------- composer ---------------- */
+  var messageEl = byId('message');
+  var countText = byId('countText');
+  var counter = byId('counter');
+  var messageField = byId('messageField');
+  var passField = byId('passField');
+  var passEl = byId('passphrase');
+  var confirmField = byId('confirmField');
+  var confirmEl = byId('confirm');
+  var encryptBtn = byId('encryptBtn');
+  var encryptLabel = byId('encryptLabel');
+  var optBurn = byId('optBurn');
+  var optTimed = byId('optTimed');
+  var optHide = byId('optHide');
+  var optDuration = byId('optDuration');
+  var durationBlock = byId('durationBlock');
+  var busy = false;
+
+  function updateCounter() {
+    var len = messageEl.value.length;
+    countText.textContent = len + ' / ' + MAX_CHARS;
+    counter.classList.toggle('is-near', len > MAX_CHARS * 0.85 && len < MAX_CHARS);
+    counter.classList.toggle('is-max', len >= MAX_CHARS);
+  }
+  updateCounter();
+  messageEl.addEventListener('input', function () {
+    updateCounter();
+    if (messageEl.value.trim()) setFieldError(messageField, false);
+  });
+
+  function setFieldError(field, isError) {
+    if (!field) return;
+    if (isError) field.setAttribute('error', ''); else field.removeAttribute('error');
+  }
+
+  var strengthLabel = byId('passHint');
+
+  /* five characters, as asked — the meter says plainly when that is weak */
+  function strengthOf(value) {
+    var len = value.length;
+    if (len < MIN_PASS) return 0;
+    if (len < 10) return 1;
+    if (len < 16) return 2;
+    if (len < 24) return 3;
+    return 4;
+  }
+  var strengthWords = ['Too short', 'Weak', 'Fair', 'Strong', 'Very strong'];
+
+  function describePassphrase(value) {
+    var len = value.length;
+    if (len === 0) return 'At least ' + MIN_PASS + ' characters — none yet.';
+    if (len < MIN_PASS) return 'At least ' + MIN_PASS + ' characters — ' + len + ' so far.';
+    if (len < 10) return 'Weak · ' + len + ' characters — a longer phrase is much safer.';
+    return strengthWords[strengthOf(value)] + ' · ' + len + ' characters';
+  }
+
+  passEl.addEventListener('input', function () {
+    var v = passEl.value;
+    strengthLabel.textContent = describePassphrase(v);
+    if (v.length >= MIN_PASS) setFieldError(passField, false);
+    if (confirmEl.value && confirmEl.value === v) setFieldError(confirmField, false);
+  });
+
+  confirmEl.addEventListener('input', function () {
+    if (confirmEl.value === passEl.value) setFieldError(confirmField, false);
+  });
+
+  /* reveal toggles */
+  function wireReveal(button, input, icon) {
+    button.addEventListener('click', function () {
+      var shown = input.getAttribute('type') === 'text';
+      input.setAttribute('type', shown ? 'password' : 'text');
+      button.setAttribute('aria-label', shown ? 'Show passphrase' : 'Hide passphrase');
+      icon.setAttribute('icon', shown ? 'solar:eye-linear' : 'solar:eye-closed-linear');
+      input.focus();
+    });
+  }
+  wireReveal(byId('revealPass'), passEl, byId('revealPass').querySelector('iconify-icon'));
+  wireReveal(byId('revealUnlock'), byId('unlockPass'), byId('revealUnlock').querySelector('iconify-icon'));
+
+  /* settings rows: clicking the text toggles its switch */
+  Array.prototype.forEach.call(document.querySelectorAll('.setting-row'), function (row) {
+    row.addEventListener('click', function (event) {
+      if (event.target.closest('m3e-switch')) return;
+      var sw = byId(row.getAttribute('data-switch'));
+      if (!sw) return;
+      sw.checked = !sw.checked;
+      onSettingChange(sw);
+    });
+  });
+
+  function onSettingChange(sw) {
+    if (sw === optTimed) durationBlock.classList.toggle('show', !!optTimed.checked);
+  }
+  [optBurn, optTimed, optHide].forEach(function (sw) {
+    sw.addEventListener('change', function () { onSettingChange(sw); });
+  });
+
+  function validateComposer() {
+    var ok = true;
+    if (!messageEl.value.trim()) { setFieldError(messageField, true); ok = false; }
+    else setFieldError(messageField, false);
+
+    if (passEl.value.length < MIN_PASS) { setFieldError(passField, true); ok = false; }
+    else setFieldError(passField, false);
+
+    if (!confirmEl.value || confirmEl.value !== passEl.value) { setFieldError(confirmField, true); ok = false; }
+    else setFieldError(confirmField, false);
+    return ok;
+  }
+
+  function setEncryptBusy(on, label) {
+    encryptBtn.disabled = on;
+    encryptLabel.textContent = label;
+  }
+
+  function handleEncrypt() {
+    if (busy) return;
+    if (!supportsCrypto) { toast('Encryption isn’t available in this browser.'); return; }
+    if (!validateComposer()) {
+      toast('Check the highlighted fields.');
+      var bad = document.querySelector('m3e-form-field[error] input, m3e-form-field[error] textarea');
+      if (bad) { try { bad.focus(); } catch (e) {} }
+      return;
+    }
+
+    busy = true;
+    setEncryptBusy(true, 'Sealing…');
+
+    var meta = {
+      burn: !!optBurn.checked,
+      timed: !!optTimed.checked,
+      duration: parseInt(optDuration.value, 10) || 60,
+      hide: !!optHide.checked
+    };
+    var plaintext = messageEl.value;
+    var passphrase = passEl.value;
+
+    encryptMessage(plaintext, passphrase, meta).then(function (fragment) {
+      var url;
+      try {
+        var base = new URL(window.location.href);
+        base.hash = fragment.slice(1);
+        url = base.href;
+      } catch (e) {
+        url = window.location.href.split('#')[0] + fragment;
+      }
+      /* memory hygiene: the plaintext and passphrase leave the DOM now that
+         the ciphertext exists */
+      messageEl.value = '';
+      passEl.value = '';
+      confirmEl.value = '';
+      updateCounter();
+      showSuccess(url, meta);
+      busy = false;
+      setEncryptBusy(false, 'Seal message');
+    }).catch(function (err) {
+      busy = false;
+      setEncryptBusy(false, 'Seal message');
+      toast('Encryption failed. Try again.');
+      if (window.console && console.warn) console.warn('Nullnote encryption error:', err && err.name);
+    });
+  }
+
+  encryptBtn.addEventListener('click', handleEncrypt);
+  byId('composer').addEventListener('submit', function (event) { event.preventDefault(); handleEncrypt(); });
+  messageEl.addEventListener('keydown', function (event) {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') { event.preventDefault(); handleEncrypt(); }
+  });
+
+  /* ---------------- success ---------------- */
+  var linkOutput = byId('linkOutput');
+  var successMeta = byId('successMeta');
+  var copyBtn = byId('copyLinkBtn');
+  var copyBtn2 = byId('copyLinkBtn2');
+
+  function addChip(label, icon) {
+    var chip = document.createElement('m3e-assist-chip');
+    var ic = document.createElement('iconify-icon');
+    ic.setAttribute('slot', 'icon');
+    ic.setAttribute('icon', icon);
+    ic.setAttribute('width', '16');
+    ic.setAttribute('height', '16');
+    chip.appendChild(ic);
+    chip.appendChild(document.createTextNode(label));
+    successMeta.appendChild(chip);
+  }
+
+  function formatDuration(seconds) {
+    if (seconds < 60) return seconds + 's';
+    return Math.round(seconds / 60) + ' min';
+  }
+
+  function paintSuccess(sealed) {
+    var url = sealed.url, meta = sealed.meta;
+    linkOutput.value = url;
+    byId('linkLength').textContent = url.length.toLocaleString('en-IN') + ' characters · payload in the #fragment';
+    successMeta.textContent = '';
+    if (meta.burn) addChip('Burns after opening', 'solar:flame-linear');
+    if (meta.timed) addChip('Closes in ' + formatDuration(meta.duration), 'solar:clock-circle-linear');
+    if (meta.hide) addChip('Preview hidden', 'solar:eye-closed-linear');
+    if (!successMeta.childNodes.length) addChip('Standard link', 'solar:link-linear');
+    byId('copyLabel2').textContent = 'Copy encrypted link';
+  }
+
+  function showSuccess(url, meta) {
+    lastSealed = { url: url, meta: meta };
+    paintSuccess(lastSealed);
+    go('#/sealed');
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish(ok) { if (!done) { done = true; resolve(ok); } }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-2000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          finish(ok);
+        } catch (e) { finish(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, fallback);
+      } else fallback();
+    });
+  }
+
+  function handleCopy() {
+    if (!linkOutput.value) return;
+    copyText(linkOutput.value).then(function (ok) {
+      if (ok) {
+        byId('copyLabel2').textContent = 'Copied';
+        toast('Encrypted link copied.');
+        window.setTimeout(function () { byId('copyLabel2').textContent = 'Copy encrypted link'; }, 2400);
+      } else {
+        linkOutput.focus();
+        linkOutput.select();
+        toast('Copy blocked — the link is selected, press Ctrl/Cmd+C.');
+      }
+    });
+  }
+  copyBtn.addEventListener('click', handleCopy);
+  copyBtn2.addEventListener('click', handleCopy);
+
+  /* ---------------- reader ---------------- */
+  var pendingPayload = null;
+  var unlockField = byId('unlockField');
+  var unlockPass = byId('unlockPass');
+  var unlockBtn = byId('unlockBtn');
+  var unlockLabel = byId('unlockLabel');
+  var readerMeta = byId('readerMeta');
+  var readerMetaText = byId('readerMetaText');
+  var readerFingerprint = byId('readerFingerprint');
+  var failedAttempts = 0;
+  var backoffTimer = null;
+
+  var brokenMessages = {
+    format: 'The part of the address after the # isn’t a Nullnote payload. It may have been truncated by a chat app or copied incompletely.',
+    fields: 'This link has a Nullnote shape but its encrypted fields are damaged, out of range or missing, so it can’t be opened.',
+    'too-large': 'This link is far larger than a Nullnote message should be, so it was refused unread.',
+    future: 'This message was sealed by a newer version of Nullnote than this page. Open the link in an up-to-date copy of the app.',
+    empty: 'There is no message in this address. If someone sent you a link, make sure the whole thing — including everything after the # — came through.'
+  };
+
+  function paintBroken(reason, code) {
+    byId('brokenText').textContent = brokenMessages[reason] || brokenMessages.format;
+    var codeEl = byId('brokenCode');
+    if (code) { codeEl.textContent = code; show(codeEl); } else hide(codeEl);
+  }
+
+  function showBroken(reason, code) {
+    lastBroken = { reason: reason, code: code || '' };
+    paintBroken(reason, code);
+    setTab('receive');
+    setReceiveState('broken');
+    if (currentView !== 'home') render('home');
+    go('#/receive', { replace: true });
+  }
+
+  function applyPayloadMeta(parsed) {
+    readerFingerprint.textContent = 'Payload ' + parsed.fingerprint;
+    var meta = parsed.payload.meta;
+    var bits = [];
+    if (meta.burn) bits.push('burns after opening');
+    if (meta.timed) bits.push('closes after ' + formatDuration(meta.duration));
+    if (meta.hide) bits.push('preview hidden');
+    if (bits.length) {
+      readerMetaText.textContent = 'The sender set this message to ' + bits.join(', ') + '.';
+      show(readerMeta);
+    } else hide(readerMeta);
+    if (parsed.payload.version === 1) {
+      readerMetaText.textContent = 'This message was sealed by an older Nullnote (v1). It will still open, with its original 310,000 PBKDF2 rounds.';
+      show(readerMeta);
+    }
+  }
+
+  function paintReader(parsed) {
+    pendingPayload = parsed.payload;
+    unlockPass.value = '';
+    setFieldError(unlockField, false);
+    setFieldError(byId('linkInputField'), false);
+    applyPayloadMeta(parsed);
+  }
+
+  /* Resolve the message either from the URL we were opened with, or from the
+     link the reader pasted into the Receive tab. */
+  function resolvePayload() {
+    if (pendingPayload) return pendingPayload;
+    var raw = (byId('linkInput').value || '').trim();
+    if (!raw) return null;
+    var hashIndex = raw.indexOf('#');
+    var hash = hashIndex >= 0 ? raw.slice(hashIndex) : (raw.charAt(0) === '#' ? raw : '#' + raw);
+    var parsed = parsePayload(hash);
+    if (!parsed.ok) {
+      setFieldError(byId('linkInputField'), true);
+      return null;
+    }
+    setFieldError(byId('linkInputField'), false);
+    pendingPayload = parsed.payload;
+    applyPayloadMeta(parsed);
+    return pendingPayload;
+  }
+
+  function startBackoff() {
+    failedAttempts++;
+    var delay = Math.min(1000 * Math.pow(2, failedAttempts - 1), 8000);
+    unlockBtn.disabled = true;
+    var remaining = Math.round(delay / 1000);
+    unlockLabel.textContent = 'Wait ' + remaining + 's…';
+    if (backoffTimer) window.clearInterval(backoffTimer);
+    backoffTimer = window.setInterval(function () {
+      remaining--;
+      if (remaining > 0) unlockLabel.textContent = 'Wait ' + remaining + 's…';
+      else {
+        window.clearInterval(backoffTimer);
+        backoffTimer = null;
+        unlockBtn.disabled = false;
+        unlockLabel.textContent = 'Open message';
+      }
+    }, 1000);
+  }
+
+  function handleUnlock() {
+    if (unlockBtn.disabled) return;
+    var resolved = resolvePayload();
+    if (!resolved) {
+      if (!byId('linkInput').value.trim() && !pendingPayload) {
+        setFieldError(byId('linkInputField'), true);
+        try { byId('linkInput').focus(); } catch (e) {}
+      }
+      return;
+    }
+    if (!supportsCrypto) { toast('Decryption needs the Web Crypto API — use a current browser over https.'); return; }
+    if (!unlockPass.value) {
+      setFieldError(unlockField, true);
+      unlockPass.focus();
+      return;
+    }
+    setFieldError(unlockField, false);
+    unlockBtn.disabled = true;
+    unlockLabel.textContent = 'Decrypting…';
+
+    var passphrase = unlockPass.value;
+    var payload = pendingPayload;
+
+    decryptMessage(payload, passphrase).then(function (text) {
+      failedAttempts = 0;
+      unlockBtn.disabled = false;
+      unlockLabel.textContent = 'Open message';
+      unlockPass.value = '';
+      showReading(text, payload.meta);
+    }).catch(function (err) {
+      var name = err && err.name ? err.name : '';
+      unlockBtn.disabled = false;
+      unlockLabel.textContent = 'Open message';
+      setFieldError(unlockField, true);
+      if (name === 'OperationError') toast('Wrong passphrase — the message stayed sealed.');
+      else if (name === 'NotSupportedError') toast('This browser can’t run the cipher used here.');
+      else toast('Could not decrypt this message.');
+      startBackoff();
+      if (window.console && console.warn) console.warn('Nullnote decryption error:', name);
+    });
+  }
+
+  unlockBtn.addEventListener('click', handleUnlock);
+  byId('receiveForm').addEventListener('submit', function (event) { event.preventDefault(); handleUnlock(); });
+
+  /* ---------------- reading ---------------- */
+  var messageBody = byId('messageBody');
+  var paperBody = byId('paperBody');
+  var revealOverlay = byId('revealOverlay');
+  var revealBtn = byId('revealMessageBtn');
+  var timerChip = byId('timerChip');
+  var timerText = byId('timerText');
+  var statusText = byId('statusText');
+  var paperMeta = byId('paperMeta');
+  var paperNote = byId('paperNote');
+  var decryptedText = '';
+  var tickHandle = null;
+  var deadline = 0;
+  var totalSeconds = 0;
+  var ringValue = byId('ringValue');
+  var RING_LENGTH = 2 * Math.PI * 9;
+
+  function clearTimers() {
+    if (tickHandle) { window.clearInterval(tickHandle); tickHandle = null; }
+    timerChip.classList.remove('show');
+    hide(timerChip);
+    deadline = 0;
+    totalSeconds = 0;
+    if (ringValue) ringValue.style.strokeDashoffset = '0';
+  }
+
+  function showReading(text, meta) {
+    decryptedText = text;
+    revealOverlay.classList.remove('show');
+    paperBody.classList.remove('is-locked');
+    messageBody.textContent = text;
+
+    var bits = [];
+    if (meta.burn) bits.push('burns after opening');
+    if (meta.timed) bits.push('session ' + formatDuration(meta.duration));
+    paperMeta.textContent = 'Read locally · nothing was uploaded' + (bits.length ? ' · ' + bits.join(' · ') : '');
+    paperNote.textContent = (meta.burn || meta.timed)
+      ? 'This view clears itself when the timer runs out. Copy anything you need before then.'
+      : 'Clearing this view removes the text from this tab.';
+
+    setTab('receive');
+    setReceiveState('reading');
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+
+    if (meta.hide) {
+      messageBody.textContent = '';
+      paperBody.classList.add('is-locked');
+      revealOverlay.classList.add('show');
+      statusText.textContent = 'Locked preview';
+      hide(timerChip);
+      try { revealBtn.focus(); } catch (e) {}
+    } else {
+      statusText.textContent = 'Decrypted here';
+      startTimers(meta);
+    }
+  }
+
+  function startTimers(meta) {
+    clearTimers();
+    var seconds = 0, label = '';
+    if (meta.burn) { seconds = BURN_SECONDS; label = 'Burns in'; }
+    if (meta.timed && (!seconds || meta.duration < seconds)) { seconds = meta.duration; label = 'Session ends in'; }
+    if (!seconds) return;
+    totalSeconds = seconds;
+    deadline = Date.now() + seconds * 1000;
+    show(timerChip);
+    timerChip.classList.add('show');
+    renderTimer(label);
+    tickHandle = window.setInterval(function () {
+      if (!deadline) return;
+      var left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      renderTimer(label, left);
+      if (left <= 0) { clearTimers(); burnMessage('The timer ran out.'); }
+    }, 250);
+  }
+
+  function renderTimer(label, leftOverride) {
+    var left = typeof leftOverride === 'number' ? leftOverride : Math.max(0, Math.round((deadline - Date.now()) / 1000));
+    var mins = Math.floor(left / 60), secs = left % 60;
+    timerText.textContent = label + ' ' + mins + ':' + (secs < 10 ? '0' + secs : secs);
+    if (ringValue && totalSeconds) {
+      var fraction = Math.max(0, Math.min(1, left / totalSeconds));
+      ringValue.style.strokeDashoffset = String(RING_LENGTH * (1 - fraction));
+    }
+  }
+
+  revealBtn.addEventListener('click', function () {
+    revealOverlay.classList.remove('show');
+    paperBody.classList.remove('is-locked');
+    messageBody.textContent = decryptedText;
+    messageBody.classList.remove('reveal-anim');
+    void messageBody.offsetWidth;
+    if (!prefersReducedMotion()) messageBody.classList.add('reveal-anim');
+    statusText.textContent = 'Decrypted here';
+    if (pendingPayload) startTimers(pendingPayload.meta);
+    try { messageBody.focus({ preventScroll: true }); } catch (e) {}
+  });
+
+  function burnMessage(reason) {
+    clearTimers();
+    decryptedText = '';
+    messageBody.textContent = '';
+    paperBody.classList.remove('is-locked');
+    revealOverlay.classList.remove('show');
+    pendingPayload = null;
+    lastBurnReason = reason || 'The decrypted text has been cleared from this tab.';
+    byId('burnedText').textContent = lastBurnReason;
+    setTab('receive');
+    setReceiveState('burned');
+    go('#/receive', { replace: true });
+  }
+
+  byId('burnBtn').addEventListener('click', function () {
+    burnMessage('Burned by you. The decrypted text has been cleared from this tab.');
+  });
+
+  /* ---------------- reset & routing ---------------- */
+  function startNewMessage() {
+    clearTimers();
+    decryptedText = '';
+    messageBody.textContent = '';
+    linkOutput.value = '';
+    byId('composer').reset();
+    optBurn.checked = false;
+    optTimed.checked = false;
+    optHide.checked = false;
+    optDuration.value = '60';
+    durationBlock.classList.remove('show');
+    updateCounter();
+    [messageField, passField, confirmField, unlockField].forEach(function (f) { setFieldError(f, false); });
+    strengthLabel.textContent = describePassphrase('');
+    pendingPayload = null;
+    byId('linkInput').value = '';
+    byId('unlockPass').value = '';
+    readerFingerprint.textContent = '';
+    hide(readerMeta);
+    setFieldError(byId('linkInputField'), false);
+    setReceiveState('idle');
+    setTab('send');
+    if (window.location.hash === '#/' || window.location.hash === '') {
+      renderedHash = window.location.hash;
+      render('home', { focus: 'message' });
+    } else {
+      go('#/', { replace: true });
+    }
+  }
+
+  /* Close the message without the burned card: wipe it and go back to the
+     Receive form. */
+  function closeReading() {
+    clearTimers();
+    decryptedText = '';
+    messageBody.textContent = '';
+    paperBody.classList.remove('is-locked');
+    revealOverlay.classList.remove('show');
+    pendingPayload = null;
+    byId('unlockPass').value = '';
+    setReceiveState('idle');
+    hide(readerMeta);
+    readerFingerprint.textContent = '';
+    go('#/receive', { replace: true });
+    toast('Message cleared from this tab.');
+  }
+
+  function openReceive() {
+    pendingPayload = null;
+    setReceiveState('idle');
+    setTab('receive', { focusField: true });
+    go('#/receive', { replace: currentView !== 'home' });
+  }
+
+  ['newMessageBtn', 'readerBack'].forEach(function (id) {
+    byId(id).addEventListener('click', startNewMessage);
+  });
+  byId('readingNew').addEventListener('click', closeReading);
+  byId('burnedNew').addEventListener('click', openReceive);
+  byId('brokenBack').addEventListener('click', openReceive);
+  byId('brandLink').addEventListener('click', function (event) {
+    event.preventDefault();
+    if (receiveState === 'reading') burnMessage('You left the message.');
+    else startNewMessage();
+  });
+
+  /* paste the link straight out of the clipboard */
+  byId('pasteBtn').addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      toast('Your browser blocks clipboard reads — paste with Ctrl/Cmd+V.');
+      try { byId('linkInput').focus(); } catch (e) {}
+      return;
+    }
+    navigator.clipboard.readText().then(function (text) {
+      byId('linkInput').value = (text || '').trim();
+      setFieldError(byId('linkInputField'), false);
+      if (pendingPayload) { pendingPayload = null; hide(readerMeta); readerFingerprint.textContent = ''; }
+      byId('unlockPass').focus();
+    }, function () {
+      toast('Clipboard is blocked here — paste with Ctrl/Cmd+V.');
+    });
+  });
+
+  byId('linkInput').addEventListener('input', function () {
+    setFieldError(byId('linkInputField'), false);
+  });
+
+  /* Every screen has a real URL, so the back button, forward button and a
+     reload all land where the reader expects. */
+  function renderRoute() {
+    var hash = window.location.hash || '';
+    if (hash === renderedHash) return;
+    renderedHash = hash;
+
+    if (hash === '' || hash === '#' || hash === '#/') {
+      setTab('send');
+      render('home');
+      return;
+    }
+
+    if (hash === '#/receive') {
+      setTab('receive');
+      render('home');
+      return;
+    }
+
+    if (hash === '#/sealed') {
+      if (lastSealed) { paintSuccess(lastSealed); render('success', { focus: 'copyLinkBtn2' }); }
+      else {
+        renderedHash = '#/';
+        try { history.replaceState(null, '', '#/'); } catch (e) {}
+        setTab('send');
+        render('home');
+        toast('That link only existed on the previous screen — it is gone now.');
+      }
+      return;
+    }
+
+    if (hash === '#message') { setTab('send'); render('home'); try { messageEl.focus({ preventScroll: true }); } catch (e) {} return; }
+
+    var parsed = parsePayload(hash);
+    if (!parsed.ok) {
+      if (parsed.reason === 'empty') { renderedHash = '#/'; setTab('send'); render('home'); return; }
+      lastBroken = { reason: parsed.reason, code: hash.length > 64 ? hash.slice(0, 64) + '…' : hash };
+      paintBroken(lastBroken.reason, lastBroken.code);
+      setTab('receive');
+      setReceiveState('broken');
+      render('home');
+      return;
+    }
+    paintReader(parsed);
+    setTab('receive');
+    setReceiveState('idle');
+    render('home', { focus: 'unlockPass' });
+  }
+
+  window.addEventListener('popstate', renderRoute);
+  window.addEventListener('hashchange', renderRoute);
+
+  /* ---------------- installable shell ---------------- */
+  (function pwa() {
+    try {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+        '<rect width="512" height="512" rx="112" fill="#FAF8F5"/>' +
+        '<circle cx="256" cy="256" r="150" fill="none" stroke="#3B3A36" stroke-width="30"/>' +
+        '<circle cx="256" cy="256" r="48" fill="#3B3A36"/>' +
+        '<ellipse cx="256" cy="256" rx="232" ry="70" fill="none" stroke="#8A8682" stroke-width="22" transform="rotate(-24 256 256)"/></svg>';
+      var iconUrl = 'data:image/svg+xml;base64,' + btoa(svg);
+      var apple = document.createElement('link');
+      apple.rel = 'apple-touch-icon';
+      apple.href = iconUrl;
+      document.head.appendChild(apple);
+
+      var manifest = {
+        name: 'Nullnote — Messages from the void',
+        short_name: 'Nullnote',
+        description: 'Client-side encrypted dead-drop. Your message is sealed in the browser and shared as a link.',
+        start_url: '.',
+        scope: '.',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FAF8F5',
+        theme_color: '#3B3A36',
+        icons: [
+          { src: iconUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: iconUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
+        ]
+      };
+      var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      var link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    } catch (e) {}
+  })();
+
+  /* ---------------- startup ---------------- */
+  (function init() {
+    if (!supportsCrypto) {
+      show(byId('cryptoBanner'));
+      var pill = byId('privacyPill');
+      pill.classList.add('is-bad');
+      var pillLabel = pill.querySelector('.label');
+      if (pillLabel) pillLabel.textContent = 'Encryption unavailable';
+      var pillIcon = pill.querySelector('iconify-icon');
+      if (pillIcon) pillIcon.setAttribute('icon', 'solar:danger-triangle-linear');
+      encryptBtn.disabled = true;
+      unlockBtn.disabled = true;
+    }
+    var topbar = byId('topbar');
+    var onScroll = function () { topbar.classList.toggle('is-condensed', window.scrollY > 28); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    setTab('send');
+    setReceiveState('idle');
+    renderRoute();
+    if (currentView === 'home') updateCounter();
+  })();
+})();
+</script>
 </body>
 </html>
