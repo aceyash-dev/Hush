@@ -186,7 +186,7 @@ m3e-form-field :where(input,textarea,select):focus-visible{outline:none}
              background .5s cubic-bezier(.2,.9,.2,1), transform .5s cubic-bezier(.2,.9,.2,1);
 }
 .topbar.is-condensed .nav-shell{
-  max-width:336px;padding:7px 13px;border-radius:999px;
+  max-width:352px;padding:7px 10px 7px 13px;border-radius:999px;
   transform:translateY(2px);
   background:color-mix(in srgb,var(--md-sys-color-surface) 97%,transparent);
   box-shadow:0 14px 34px -22px rgba(59,58,54,.7), 0 2px 10px -8px rgba(59,58,54,.35);
@@ -219,7 +219,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--md-sys-color-on-surface-vari
 .dock{
   position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));
   transform:translateX(-50%);
-  display:flex;align-items:center;gap:10px;z-index:80;
+  display:flex;align-items:center;justify-content:center;gap:10px;z-index:80;
   padding:0;pointer-events:none;
 }
 .dock > *{pointer-events:auto}
@@ -249,19 +249,16 @@ h1 em{font-style:italic;font-weight:500;color:var(--md-sys-color-on-surface-vari
 .tab[aria-selected="true"]{color:var(--md-sys-color-on-primary)}
 .tab iconify-icon{transition:transform .45s cubic-bezier(.2,.9,.2,1)}
 .tab[aria-selected="true"] iconify-icon{transform:scale(1.1)}
-.theme-fab{
-  width:48px;height:48px;flex:none;display:grid;place-items:center;
-  border-radius:999px;cursor:pointer;
-  border:1px solid var(--md-sys-color-outline-variant);
-  background:color-mix(in srgb,var(--md-sys-color-surface) 92%,transparent);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  color:var(--md-sys-color-on-surface);
-  box-shadow:0 14px 30px -22px rgba(59,58,54,.8);
-  transition:transform .35s cubic-bezier(.2,.9,.2,1), background .3s;
+.nav-theme{
+  width:36px;height:36px;flex:none;display:grid;place-items:center;
+  border-radius:999px;cursor:pointer;border:1px solid transparent;
+  background:transparent;color:var(--md-sys-color-on-surface);
+  transition:background .25s, border-color .25s, transform .3s cubic-bezier(.2,.9,.2,1);
 }
-.theme-fab:hover{background:var(--md-sys-color-surface-container)}
-.theme-fab:active{transform:scale(.94)}
-.theme-fab iconify-icon{transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.nav-theme:hover{background:var(--md-sys-color-surface-container);border-color:var(--md-sys-color-outline-variant)}
+.nav-theme:active{transform:scale(.93)}
+.nav-theme iconify-icon{transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.topbar.is-condensed .nav-theme{width:32px;height:32px}
 main{padding-bottom:104px}
 .panel[hidden]{display:none}
 .panel{animation:panelIn .4s cubic-bezier(.2,.85,.25,1) both}
@@ -384,6 +381,9 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
           <span class="dot" aria-hidden="true"></span>
           <span class="label">Private by design</span>
         </span>
+        <button class="nav-theme" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <iconify-icon id="themeIcon" icon="solar:moon-linear" width="19" height="19" aria-hidden="true"></iconify-icon>
+        </button>
       </nav>
     </header>
 
@@ -744,7 +744,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
         <div class="footer-inner">
           <p>Nullnote encrypts in your browser and keeps nothing. There is no server to subpoena, and no way to recover a lost passphrase.</p>
           <div class="footer-actions">
-            <span class="build" id="buildStamp">v1.6.0 · 2026-11-28 17:40 IST</span>
+            <span class="build" id="buildStamp">v1.7.0 · 2026-11-28 17:50 IST</span>
           </div>
         </div>
       </div>
@@ -758,17 +758,14 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     <div class="tabbar" id="tabbar" role="tablist" aria-label="Send or receive">
       <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
       <button class="tab is-active" id="tabSend" type="button" role="tab" aria-controls="panelSend" aria-selected="true" tabindex="0">
-        <iconify-icon icon="solar:close-circle-bold" width="18" height="18" aria-hidden="true"></iconify-icon>
+        <iconify-icon id="iconSend" icon="solar:plane-3-bold" width="18" height="18" aria-hidden="true"></iconify-icon>
         <span>Send</span>
       </button>
       <button class="tab" id="tabReceive" type="button" role="tab" aria-controls="panelReceive" aria-selected="false" tabindex="-1">
-        <iconify-icon icon="solar:check-circle-linear" width="18" height="18" aria-hidden="true"></iconify-icon>
+        <iconify-icon id="iconReceive" icon="solar:mailbox-linear" width="18" height="18" aria-hidden="true"></iconify-icon>
         <span>Receive</span>
       </button>
     </div>
-    <button class="theme-fab" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-      <iconify-icon id="themeIcon" icon="solar:moon-linear" width="20" height="20" aria-hidden="true"></iconify-icon>
-    </button>
   </div>
 
 <m3e-snackbar id="snackbar" dismissible duration="3600"></m3e-snackbar>
@@ -933,6 +930,8 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     tabbar.setAttribute('data-active', receive ? 'receive' : 'send');
     tabSend.classList.toggle('is-active', !receive);
     tabReceive.classList.toggle('is-active', receive);
+    setTabIcon(byId('iconSend'), receive ? 'solar:plane-3-linear' : 'solar:plane-3-bold');
+    setTabIcon(byId('iconReceive'), receive ? 'solar:mailbox-bold' : 'solar:mailbox-linear');
     tabSend.setAttribute('aria-selected', receive ? 'false' : 'true');
     tabReceive.setAttribute('aria-selected', receive ? 'true' : 'false');
     tabSend.tabIndex = receive ? -1 : 0;
@@ -941,6 +940,10 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
       var field = receiveState === 'idle' ? byId('linkInput') : byId('unlockPass');
       if (field) { try { field.focus({ preventScroll: true }); } catch (e) {} }
     }
+  }
+
+  function setTabIcon(node, name) {
+    if (node) node.setAttribute('icon', name);
   }
 
   function setReceiveState(state) {
