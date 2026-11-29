@@ -10,6 +10,12 @@ Every message expires 12 hours after sealing. The expiry is bound into the encry
 
 **Honest limit:** there is no server, so Nullnote cannot delete a link that someone has already copied. The 12-hour rule and burn are enforced by the app.
 
+**Scanning.** The Receive tab carries a scanner button: point the camera at a Hush QR code and it opens the message link. Decoding uses the browser's `BarcodeDetector` where it exists and falls back to jsQR (loaded on first use, SRI-pinned).
+
+**Burn rules.** A message can carry a session length (5 / 15 / 30 / 60 minutes) and an open budget (10 / 50 / 100 opens). Both are authenticated, so a link cannot be edited to relax them. The session length is enforced by the reading view; the open budget is counted in this browser's storage, which means it is shared by every reader who opens the message on the same device — not across devices. A real cross-device counter would need server state, which Hush deliberately does not have.
+
+Payload v3 (`#vp3.…`) carries the open budget in authenticated data. v1 (`#vp1.`) and v2 (`#vp2.`) links still open; the older ones predate the open budget, and have none.
+
 ## Run
 
 Open `index.html` in a current browser, or serve the folder over https (GitHub Pages works as-is).

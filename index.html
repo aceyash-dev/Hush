@@ -161,14 +161,15 @@ img,svg{display:block}
 iconify-icon{display:inline-block;vertical-align:middle;flex:none}
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--md-sys-color-primary);outline-offset:3px;border-radius:12px}
 m3e-form-field :where(input,textarea,select):focus-visible{outline:none}
-#optDuration{font-family:inherit;font-size:1rem;background:transparent;border:0;color:inherit;width:100%;padding:4px 0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip-link{position:absolute;left:50%;top:-64px;transform:translateX(-50%);z-index:200;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);padding:10px 18px;border-radius:0 0 14px 14px;font-size:.84rem;font-weight:600;text-decoration:none;transition:top .2s}
 .skip-link:focus{top:0}
 
 /* ---------- shell ---------- */
 .shell{min-height:100dvh;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.shell::after{content:"";position:fixed;left:0;right:0;bottom:0;height:104px;pointer-events:none;z-index:70;background:linear-gradient(to top,var(--md-sys-color-surface) 46%,color-mix(in srgb,var(--md-sys-color-surface) 70%,transparent) 72%,transparent)}
 .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 clamp(16px,4.4vw,28px)}
+@media (min-width:1024px){.wrap{max-width:840px;padding:0 32px}}
 
 /* gooey nav: a floating pill that condenses as you scroll */
 .topbar{position:sticky;top:0;z-index:60;padding:calc(10px + env(safe-area-inset-top)) clamp(12px,4vw,22px) 6px;pointer-events:none}
@@ -197,12 +198,10 @@ m3e-form-field :where(input,textarea,select):focus-visible{outline:none}
 .brand-name{font-weight:650;letter-spacing:.02em;font-size:.95rem;transition:opacity .4s cubic-bezier(.2,.9,.2,1)}
 .topbar.is-condensed .brand-mark{transform:scale(.92)}
 .privacy-pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--md-sys-color-on-surface-variant);border:1px solid var(--md-sys-color-outline-variant);white-space:nowrap;overflow:hidden;transition:padding .4s cubic-bezier(.2,.9,.2,1)}
-.privacy-pill .dot{width:6px;height:6px;border-radius:99px;background:var(--md-sys-color-primary);flex:none;animation:softPulse 3s ease-in-out infinite}
 .privacy-pill.is-bad{border-color:var(--md-sys-color-error);color:var(--md-sys-color-error)}
-.privacy-pill.is-bad .dot{background:var(--md-sys-color-error)}
 .topbar.is-condensed .privacy-pill .label{display:none}
 .topbar.is-condensed .privacy-pill{padding:0 9px}
-@media (max-width:560px){.privacy-pill .label{display:none}.privacy-pill{padding:0 9px}}
+@media (max-width:600px){.privacy-pill{display:none}}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(10px,3vw,26px) 0 clamp(20px,3.4vw,28px)}
@@ -259,7 +258,8 @@ h1 em{font-style:italic;font-weight:500;color:var(--md-sys-color-on-surface-vari
 .nav-theme:active{transform:scale(.93)}
 .nav-theme iconify-icon{transition:transform .55s cubic-bezier(.2,.9,.2,1)}
 .topbar.is-condensed .nav-theme{width:32px;height:32px}
-main{padding-bottom:104px}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .panel[hidden]{display:none}
 .panel{animation:panelIn .4s cubic-bezier(.2,.85,.25,1) both}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -267,8 +267,10 @@ main{padding-bottom:104px}
 .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .stack>*{min-width:0;max-width:100%}
 m3e-card,m3e-callout,m3e-form-field,m3e-chip-set{max-width:100%;min-width:0}
-m3e-card{display:block}
+m3e-card{display:block;transition:box-shadow .25s ease, transform .25s ease}
+@media (hover:hover) and (pointer:fine){m3e-card:hover{transform:none}}
 .card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+@media (max-width:380px){.card-head{gap:10px}.card-head h2{font-size:.97rem}.card-head p{font-size:.79rem}}
 .card-head .seal{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
 .card-head h2{font-size:1.02rem;font-weight:600;letter-spacing:-.015em;color:var(--md-sys-color-on-surface);text-wrap:pretty}
 .section-label{margin:0 0 4px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
@@ -278,6 +280,7 @@ m3e-form-field{width:100%;display:block}
 m3e-form-field + m3e-form-field{margin-top:16px}
 .field-gap{margin-top:16px}
 #message{width:100%;max-width:100%;min-height:150px;resize:vertical;font-family:inherit;font-size:1rem;line-height:1.6}
+m3e-form-field input,m3e-form-field textarea,m3e-form-field select{font-size:1rem}
 .counter{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.76rem;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums}
 .counter .left{display:inline-flex;align-items:center;gap:6px}
 .counter .left iconify-icon{color:var(--md-sys-color-primary)}
@@ -293,7 +296,17 @@ m3e-form-field + m3e-form-field{margin-top:16px}
 .setting-text b{display:block;font-size:.93rem;font-weight:600;color:var(--md-sys-color-on-surface)}
 .setting-text span{display:block;font-size:.8rem;color:var(--md-sys-color-on-surface-variant);margin-top:2px;text-wrap:pretty}
 .setting-row m3e-switch{flex:none;margin-top:2px}
-.duration-block{margin:6px 0 10px;display:none}
+.duration-block{margin:10px 0 12px;display:none}
+.preset-label{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);margin:0 0 8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.preset{
+  min-height:40px;padding:0 16px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--md-sys-color-outline-variant);background:var(--md-sys-color-surface);
+  font-family:inherit;font-size:.88rem;font-weight:600;color:var(--md-sys-color-on-surface-variant);
+  transition:background .2s, color .2s, border-color .2s, transform .2s;
+}
+.preset.is-on{background:var(--md-sys-color-primary);border-color:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+.preset:active{transform:scale(.96)}
 .duration-block.show{display:block;animation:viewIn .3s both}
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .actions m3e-button{width:100%}
@@ -355,6 +368,49 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .center-card p{color:var(--md-sys-color-on-surface-variant);font-size:.92rem;text-wrap:pretty}
 .error-code{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);word-break:break-all;max-width:100%}
 
+
+/* ---------- sheets ---------- */
+.scrim{position:fixed;inset:0;background:color-mix(in srgb,#171614 42%,transparent);backdrop-filter:blur(2px);z-index:140;animation:fadeIn .22s ease both}
+.scrim[hidden]{display:none}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:150;
+  background:var(--md-sys-color-surface);
+  border-top-left-radius:26px;border-top-right-radius:26px;
+  border:1px solid var(--md-sys-color-outline-variant);border-bottom:0;
+  padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 60px -30px rgba(23,22,20,.6);
+  animation:sheetUp .34s cubic-bezier(.2,.9,.2,1) both;
+  max-height:88dvh;overflow:auto;
+}
+.sheet[hidden]{display:none}
+@keyframes sheetUp{from{transform:translateY(102%)}to{transform:none}}
+.sheet-grab{width:38px;height:4px;border-radius:99px;background:var(--md-sys-color-outline-variant);margin:2px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sheet-head h2{font-size:1.05rem;font-weight:650;letter-spacing:-.015em}
+.sheet-row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--md-sys-color-outline-variant)}
+.sheet-text{flex:1;min-width:0}
+.sheet-text b{display:block;font-size:.95rem;font-weight:600}
+.sheet-text span{display:block;font-size:.82rem;color:var(--md-sys-color-on-surface-variant);margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+.sheet-link{display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px 2px;font-size:.9rem;font-weight:600;color:var(--md-sys-color-on-surface);text-decoration:none;min-height:44px}
+.sheet-link iconify-icon:last-child{margin-left:auto;opacity:.6}
+.sheet--scan{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.scan-stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
+#scanVideo{width:100%;height:100%;object-fit:cover;display:block}
+.scan-frame{position:absolute;inset:16%;border-radius:16px;border:2px solid rgba(255,255,255,.75);box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.scan-status{font-size:.84rem;color:var(--md-sys-color-on-surface-variant);margin-top:12px;text-align:center}
+.scan-fab{
+  position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:85;
+  width:52px;height:52px;border-radius:18px;display:grid;place-items:center;cursor:pointer;
+  background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
+  border:0;box-shadow:0 14px 30px -14px rgba(23,22,20,.55);
+  transition:transform .25s cubic-bezier(.2,.9,.2,1), opacity .2s;
+}
+.scan-fab[hidden]{display:none}
+.scan-fab:active{transform:scale(.94)}
+@media (min-width:1024px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:440px;border-radius:26px;bottom:24px;border-bottom:1px solid var(--md-sys-color-outline-variant)}
+@keyframes sheetUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}}
+
 /* ---------- footer ---------- */
 .site-footer{padding:24px 0 calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--md-sys-color-outline-variant);margin-top:clamp(26px,6vw,48px)}
 .footer-rule{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);margin-bottom:14px}
@@ -362,7 +418,7 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .footer-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .footer-inner p{font-size:.77rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;max-width:46ch}
 .build{font-size:.7rem;color:var(--md-sys-color-on-surface-variant);opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
-m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;margin:0 auto;max-width:min(94vw,520px);display:block}
+m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;margin:0 auto;width:auto;min-width:0 !important;max-width:min(520px,calc(100vw - 32px));display:block}
 </style>
 </head>
 <body>
@@ -373,16 +429,15 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     <header class="topbar" id="topbar">
       <nav class="nav-shell" id="navShell" aria-label="Hush">
         <a class="brand" href="#" id="brandLink" aria-label="Hush home">
-          <span class="brand-mark"><iconify-icon icon="solar:planet-linear" width="18" height="18" aria-hidden="true"></iconify-icon></span>
+          <span class="brand-mark"><iconify-icon icon="solar:hashtag-chat-linear" width="19" height="19" aria-hidden="true"></iconify-icon></span>
           <span class="brand-name">Hush</span>
         </a>
         <span class="nav-spacer"></span>
         <span class="privacy-pill" id="privacyPill" role="img" aria-label="Encryption runs in this browser, client-side only" title="Encryption runs in this browser, client-side only">
-          <span class="dot" aria-hidden="true"></span>
           <span class="label">Private by design</span>
         </span>
-        <button class="nav-theme" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-          <iconify-icon id="themeIcon" icon="solar:moon-linear" width="19" height="19" aria-hidden="true"></iconify-icon>
+        <button class="nav-theme" id="settingsBtn" type="button" aria-label="Settings" aria-haspopup="dialog">
+          <iconify-icon icon="solar:settings-linear" width="19" height="19" aria-hidden="true"></iconify-icon>
         </button>
       </nav>
     </header>
@@ -464,15 +519,30 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
                 </div>
 
                 <div class="duration-block" id="durationBlock">
-                  <m3e-form-field variant="outlined" id="durationField">
-                    <label slot="label" for="optDuration">Session length</label>
-                    <select id="optDuration" name="optDuration">
-                      <option value="30">30 seconds</option>
-                      <option value="60" selected>1 minute</option>
-                      <option value="120">2 minutes</option>
-                      <option value="300">5 minutes</option>
-                    </select>
-                  </m3e-form-field>
+                  <p class="preset-label">Session length</p>
+                  <div class="chip-row" id="durationChips" role="group" aria-label="Session length">
+                    <button class="preset" type="button" data-secs="300">5 min</button>
+                    <button class="preset" type="button" data-secs="900">15 min</button>
+                    <button class="preset is-on" type="button" data-secs="1800">30 min</button>
+                    <button class="preset" type="button" data-secs="3600">60 min</button>
+                  </div>
+                </div>
+
+                <div class="setting-row" data-switch="optOpens">
+                  <span class="setting-text">
+                    <b>Burn after a set number of opens</b>
+                    <span>Counted on this device, across every reader who opens it here.</span>
+                  </span>
+                  <m3e-switch id="optOpens" icons="both" aria-label="Burn after a set number of opens"></m3e-switch>
+                </div>
+
+                <div class="duration-block" id="opensBlock">
+                  <p class="preset-label">Opens allowed</p>
+                  <div class="chip-row" id="opensChips" role="group" aria-label="Opens allowed">
+                    <button class="preset" type="button" data-opens="10">10</button>
+                    <button class="preset is-on" type="button" data-opens="50">50</button>
+                    <button class="preset" type="button" data-opens="100">100</button>
+                  </div>
                 </div>
 
                 <div class="setting-row" data-switch="optHide">
@@ -496,7 +566,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
                 <m3e-chip-set>
                   <m3e-assist-chip><iconify-icon slot="icon" icon="solar:shield-check-linear" width="16" height="16"></iconify-icon>AES-256-GCM</m3e-assist-chip>
                   <m3e-assist-chip><iconify-icon slot="icon" icon="solar:key-minimalistic-linear" width="16" height="16"></iconify-icon>PBKDF2 · 600k</m3e-assist-chip>
-                  <m3e-assist-chip><iconify-icon slot="icon" icon="solar:planet-linear" width="16" height="16"></iconify-icon>No server</m3e-assist-chip>
+                  <m3e-assist-chip><iconify-icon slot="icon" icon="solar:hashtag-chat-linear" width="16" height="16"></iconify-icon>No server</m3e-assist-chip>
                 </m3e-chip-set>
               </div>
 
@@ -552,7 +622,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
               <form id="receiveForm" novalidate>
                 <m3e-form-field variant="outlined" class="field-gap" id="linkInputField">
                   <label slot="label" for="linkInput">Encrypted link</label>
-                  <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/#vp2.…">
+                  <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/#vp3.…">
                   <m3e-icon-button slot="suffix" id="pasteBtn" size="small" aria-label="Paste from clipboard">
                     <iconify-icon icon="solar:clipboard-linear" width="18" height="18"></iconify-icon>
                   </m3e-icon-button>
@@ -744,7 +814,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
         <div class="footer-inner">
           <p>Hush encrypts in your browser and keeps nothing. There is no server to subpoena, and no way to recover a lost passphrase.</p>
           <div class="footer-actions">
-            <span class="build" id="buildStamp">v2.2.0 · 2026-11-28 21:17 IST</span>
+            <span class="build" id="buildStamp">v2.3.0 · 2026-11-29 IST</span>
           </div>
         </div>
       </div>
@@ -753,7 +823,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
 </m3e-theme>
 
 
-  <!-- floating tabs: Send / Receive, plus the theme control -->
+  <!-- floating tabs: Send / Receive, plus the settings control -->
   <div class="dock" id="dock">
     <div class="tabbar" id="tabbar" role="tablist" aria-label="Send or receive">
       <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
@@ -768,6 +838,62 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     </div>
   </div>
 
+
+<!-- settings sheet -->
+<div class="scrim" id="settingsScrim" hidden></div>
+<section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <header class="sheet-head">
+    <h2 id="settingsSheetTitle">Settings</h2>
+    <m3e-icon-button id="settingsClose" size="small" aria-label="Close settings">
+      <iconify-icon icon="solar:close-circle-linear" width="20" height="20"></iconify-icon>
+    </m3e-icon-button>
+  </header>
+
+  <div class="sheet-row">
+    <div class="sheet-text">
+      <b>Dark mode</b>
+      <span>Paper by day, charcoal by night.</span>
+    </div>
+    <m3e-switch id="themeSwitch" icons="both" aria-label="Dark mode"></m3e-switch>
+  </div>
+
+  <div class="sheet-row">
+    <div class="sheet-text">
+      <b>Build</b>
+      <span id="buildLine">Loading…</span>
+    </div>
+  </div>
+
+  <a class="sheet-link" id="sourceLink" href="https://github.com/aceyash-dev/Hush" target="_blank" rel="noopener noreferrer">
+    <iconify-icon icon="solar:code-square-linear" width="18" height="18" aria-hidden="true"></iconify-icon>
+    View source
+    <iconify-icon icon="solar:arrow-right-up-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+  </a>
+</section>
+
+<!-- scanner sheet -->
+<div class="scrim" id="scanScrim" hidden></div>
+<section class="sheet sheet--scan" id="scanSheet" role="dialog" aria-modal="true" aria-labelledby="scanTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <header class="sheet-head">
+    <h2 id="scanTitle">Scan a code</h2>
+    <m3e-icon-button id="scanClose" size="small" aria-label="Close scanner">
+      <iconify-icon icon="solar:close-circle-linear" width="20" height="20"></iconify-icon>
+    </m3e-icon-button>
+  </header>
+  <div class="scan-stage">
+    <video id="scanVideo" playsinline muted></video>
+    <div class="scan-frame" aria-hidden="true"></div>
+  </div>
+  <p class="scan-status" id="scanStatus">Point the camera at a Hush code.</p>
+</section>
+
+<!-- scanner fab -->
+<button class="scan-fab" id="scanFab" type="button" aria-label="Scan a code" hidden>
+  <iconify-icon icon="solar:qr-code-linear" width="24" height="24" aria-hidden="true"></iconify-icon>
+</button>
+
 <m3e-snackbar id="snackbar" dismissible duration="3600"></m3e-snackbar>
 
 <script>
@@ -779,7 +905,8 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     '.step{padding:14px 16px 16px;border-radius:16px;background:var(--md-sys-color-surface-container-lowest)}' +
     '.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;font-size:.74rem;font-weight:700;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);margin-bottom:10px}' +
     '.step b{display:block;font-size:.92rem;font-weight:650;margin-bottom:3px;color:var(--md-sys-color-on-surface)}' +
-    '.step p{font-size:.82rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;text-wrap:pretty}';
+    '.step p{font-size:.82rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;text-wrap:pretty}' +
+    '@media (max-width:420px){.step{padding:12px 13px 14px}.step p{font-size:.79rem}}';
   document.head.appendChild(css);
 })();
 </script>
@@ -805,8 +932,9 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
   var ITERATIONS_MAX = 2000000;
   var SALT_BYTES = 16;
   var IV_BYTES = 12;
-  var VERSION = 2;
-  var PREFIX = '#vp2.';
+  var VERSION = 3;
+  var PREFIX = '#vp3.';
+  var AAD_V3 = 'nullnote|v3';
   var AAD_V2 = 'voidpost|v2'; /* predates the rename; changing it would orphan every v2 link */
   var AAD_V1 = 'voidpost|v1';
   var MAX_CHARS = 4000;
@@ -851,8 +979,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
   /* ---------------- theme ---------------- */
   var THEME_KEY = 'hush.theme';
   var appTheme = byId('appTheme');
-  var themeToggle = byId('themeToggle');
-  var themeIcon = byId('themeIcon');
+  var themeSwitch = byId('themeSwitch');
 
   function preferredTheme() {
     var stored = null;
@@ -865,27 +992,64 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
   function applyTheme(theme) {
     var dark = theme === 'dark';
     appTheme.setAttribute('scheme', dark ? 'dark' : 'light');
-    themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    themeIcon.setAttribute('icon', dark ? 'solar:sun-linear' : 'solar:moon-linear');
+    if (themeSwitch && themeSwitch.checked !== dark) themeSwitch.checked = dark;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#171614' : '#FAF8F5');
   }
 
   applyTheme(preferredTheme());
 
-  themeToggle.addEventListener('click', function () {
-    var next = appTheme.getAttribute('scheme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    var mark = document.querySelector('.brand-mark');
-    if (mark && !prefersReducedMotion()) {
-      mark.classList.remove('is-spinning');
-      void mark.offsetWidth;
-      mark.classList.add('is-spinning');
-      window.setTimeout(function () { mark.classList.remove('is-spinning'); }, 600);
-    }
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  if (themeSwitch) {
+    themeSwitch.addEventListener('change', function () {
+      var next = themeSwitch.checked ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+  }
+
+  /* ---------------- sheets ---------------- */
+  var settingsSheet = byId('settingsSheet');
+  var settingsScrim = byId('settingsScrim');
+  var scanSheet = byId('scanSheet');
+  var scanScrim = byId('scanScrim');
+  var lastFocus = null;
+
+  function openSheet(sheet, scrim) {
+    lastFocus = document.activeElement;
+    scrim.hidden = false;
+    sheet.hidden = false;
+    var focusable = sheet.querySelector('button, a, m3e-switch, input');
+    if (focusable) { try { focusable.focus({ preventScroll: true }); } catch (e) {} }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSheet(sheet, scrim) {
+    sheet.hidden = true;
+    scrim.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  byId('settingsBtn').addEventListener('click', function () { openSheet(settingsSheet, settingsScrim); });
+  byId('settingsClose').addEventListener('click', function () { closeSheet(settingsSheet, settingsScrim); });
+  settingsScrim.addEventListener('click', function () { closeSheet(settingsSheet, settingsScrim); });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (!scanSheet.hidden) stopScanner();
+    else if (!settingsSheet.hidden) closeSheet(settingsSheet, settingsScrim);
   });
+
+  /* ---------------- build info ---------------- */
+  var BUILD = {
+    sha: '064be16',
+    title: 'Hush v2.3 — settings sheet, QR scanner, burn presets (5/15/30/60 min, 10/50/100 opens), payload v3',
+    date: '2026-11-29 IST',
+    repo: 'https://github.com/aceyash-dev/Hush'
+  };
+
+  byId('buildLine').textContent = BUILD.sha + ' · ' + BUILD.date + ' · ' + BUILD.title;
+  byId('sourceLink').href = BUILD.repo;
 
   /* ---------------- snackbar ---------------- */
   var snackbar = byId('snackbar');
@@ -936,6 +1100,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     tabReceive.setAttribute('aria-selected', receive ? 'true' : 'false');
     tabSend.tabIndex = receive ? -1 : 0;
     tabReceive.tabIndex = receive ? 0 : -1;
+    updateScanFab();
     if (opts.focusField && receive) {
       var field = receiveState === 'idle' ? byId('linkInput') : byId('unlockPass');
       if (field) { try { field.focus({ preventScroll: true }); } catch (e) {} }
@@ -952,6 +1117,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     receiveReading.hidden = state !== 'reading';
     receiveBurned.hidden = state !== 'burned';
     receiveBroken.hidden = state !== 'broken';
+    updateScanFab();
   }
 
   function pickTab(tab, opts) {
@@ -1041,7 +1207,9 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
   function aadFor(version, iterations, meta) {
     if (version === 1) return new TextEncoder().encode(AAD_V1);
     var flags = 'b' + (meta.burn ? 1 : 0) + 't' + (meta.timed ? 1 : 0) + 'd' + meta.duration + 'h' + (meta.hide ? 1 : 0);
-    return new TextEncoder().encode(AAD_V2 + '|' + iterations + '|' + flags);
+    if (version === 2) return new TextEncoder().encode(AAD_V2 + '|' + iterations + '|' + flags);
+    /* v3 also authenticates the open budget */
+    return new TextEncoder().encode(AAD_V3 + '|' + iterations + '|' + flags + '|' + (meta.opens || 0));
   }
 
   function encryptMessage(plaintext, passphrase, meta) {
@@ -1054,7 +1222,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
         key, new TextEncoder().encode(plaintext));
     }).then(function (cipherBuffer) {
       var payload = {
-        v: VERSION, i: iterations,
+        v: VERSION, i: iterations, n: meta.opens || 0,
         s: bytesToB64u(salt), u: bytesToB64u(iv), c: bytesToB64u(cipherBuffer),
         m: { b: meta.burn ? 1 : 0, t: meta.timed ? 1 : 0, d: meta.duration, h: meta.hide ? 1 : 0 }
       };
@@ -1110,12 +1278,21 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     if (cipher.length <= 16 || cipher.length > MAX_CIPHER_BYTES) return { ok: false, reason: 'fields' };
 
     var rawMeta = (obj.m && typeof obj.m === 'object' && !Array.isArray(obj.m)) ? obj.m : {};
-    var duration = (rawMeta.d === 30 || rawMeta.d === 60 || rawMeta.d === 120 || rawMeta.d === 300) ? rawMeta.d : 60;
-    var meta = { burn: rawMeta.b === 1, timed: rawMeta.t === 1, duration: duration, hide: rawMeta.h === 1 };
+    var ALLOWED_DURATIONS = [30, 60, 120, 300, 900, 1800, 3600];
+    var duration = ALLOWED_DURATIONS.indexOf(rawMeta.d) !== -1 ? rawMeta.d : 60;
+
+    var openBudget = 0;
+    if (declared >= 3) {
+      openBudget = obj.n;
+      if (typeof openBudget !== 'number' || Math.floor(openBudget) !== openBudget || openBudget < 0 || openBudget > 1000) {
+        return { ok: false, reason: 'fields' };
+      }
+    }
+    var meta = { burn: rawMeta.b === 1, timed: rawMeta.t === 1, duration: duration, hide: rawMeta.h === 1, opens: openBudget };
 
     return {
       ok: true,
-      payload: { version: declared, iterations: iterations, salt: salt, iv: iv, cipher: cipher, meta: meta },
+      payload: { version: declared, iterations: iterations, salt: salt, iv: iv, cipher: cipher, meta: meta, opens: openBudget },
       fingerprint: bytesToB64u(salt).slice(0, 6)
     };
   }
@@ -1134,8 +1311,11 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
   var optBurn = byId('optBurn');
   var optTimed = byId('optTimed');
   var optHide = byId('optHide');
-  var optDuration = byId('optDuration');
   var durationBlock = byId('durationBlock');
+  var opensBlock = byId('opensBlock');
+  var optOpens = byId('optOpens');
+  var presetSeconds = 1800;
+  var presetOpens = 50;
   var busy = false;
 
   function updateCounter() {
@@ -1213,7 +1393,20 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
 
   function onSettingChange(sw) {
     if (sw === optTimed) durationBlock.classList.toggle('show', !!optTimed.checked);
+    if (sw === optOpens) opensBlock.classList.toggle('show', !!optOpens.checked);
   }
+
+  function wirePresets(rowId, attr, onPick) {
+    Array.prototype.forEach.call(byId(rowId).querySelectorAll('.preset'), function (btn) {
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(byId(rowId).querySelectorAll('.preset'), function (b) { b.classList.remove('is-on'); });
+        btn.classList.add('is-on');
+        onPick(parseInt(btn.getAttribute(attr), 10));
+      });
+    });
+  }
+  wirePresets('durationChips', 'data-secs', function (v) { presetSeconds = v; });
+  wirePresets('opensChips', 'data-opens', function (v) { presetOpens = v; });
   [optBurn, optTimed, optHide].forEach(function (sw) {
     sw.addEventListener('change', function () { onSettingChange(sw); });
   });
@@ -1252,7 +1445,8 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     var meta = {
       burn: !!optBurn.checked,
       timed: !!optTimed.checked,
-      duration: parseInt(optDuration.value, 10) || 60,
+      duration: presetSeconds,
+      opens: optOpens.checked ? presetOpens : 0,
       hide: !!optHide.checked
     };
     var plaintext = messageEl.value;
@@ -1320,6 +1514,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     successMeta.textContent = '';
     if (meta.burn) addChip('Burns after opening', 'solar:flame-linear');
     if (meta.timed) addChip('Closes in ' + formatDuration(meta.duration), 'solar:clock-circle-linear');
+    if (meta.opens) addChip(meta.opens + ' opens only', 'solar:eye-closed-linear');
     if (meta.hide) addChip('Preview hidden', 'solar:eye-closed-linear');
     if (!successMeta.childNodes.length) addChip('Standard link', 'solar:link-linear');
     byId('copyLabel2').textContent = 'Copy encrypted link';
@@ -1415,6 +1610,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     var bits = [];
     if (meta.burn) bits.push('burns after opening');
     if (meta.timed) bits.push('closes after ' + formatDuration(meta.duration));
+    if (parsed.payload.opens) bits.push('burns after ' + parsed.payload.opens + ' opens');
     if (meta.hide) bits.push('preview hidden');
     if (bits.length) {
       readerMetaText.textContent = 'The sender set this message to ' + bits.join(', ') + '.';
@@ -1426,8 +1622,11 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     }
   }
 
+  var pendingFingerprint = '';
+
   function paintReader(parsed) {
     pendingPayload = parsed.payload;
+    pendingFingerprint = parsed.fingerprint || '';
     unlockPass.value = '';
     setFieldError(unlockField, false);
     setFieldError(byId('linkInputField'), false);
@@ -1449,8 +1648,21 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     }
     setFieldError(byId('linkInputField'), false);
     pendingPayload = parsed.payload;
+    pendingFingerprint = parsed.fingerprint || '';
     applyPayloadMeta(parsed);
     return pendingPayload;
+  }
+
+  /* opens are counted per message on this device — there is no server to share
+     the count between devices */
+  function opensKey(fp) { return 'hush.opens.' + fp; }
+
+  function opensUsed(fp) {
+    try { return parseInt(localStorage.getItem(opensKey(fp)) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+
+  function countOpen(fp) {
+    try { localStorage.setItem(opensKey(fp), String(opensUsed(fp) + 1)); } catch (e) {}
   }
 
   function startBackoff() {
@@ -1489,6 +1701,12 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
       return;
     }
     setFieldError(unlockField, false);
+    if (resolved.opens && opensUsed(pendingFingerprint) >= resolved.opens) {
+      byId('burnedText').textContent = 'This message allowed ' + resolved.opens + ' opens and they are used up. It stays sealed.';
+      setTab('receive');
+      setReceiveState('burned');
+      return;
+    }
     unlockBtn.disabled = true;
     unlockLabel.textContent = 'Decrypting…';
 
@@ -1497,6 +1715,7 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
 
     decryptMessage(payload, passphrase).then(function (text) {
       failedAttempts = 0;
+      if (payload.opens) countOpen(pendingFingerprint);
       unlockBtn.disabled = false;
       unlockLabel.textContent = 'Open message';
       unlockPass.value = '';
@@ -1643,7 +1862,12 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
     optBurn.checked = false;
     optTimed.checked = false;
     optHide.checked = false;
-    optDuration.value = '60';
+    optOpens.checked = false;
+    opensBlock.classList.remove('show');
+    presetSeconds = 1800;
+    presetOpens = 50;
+    Array.prototype.forEach.call(byId('durationChips').querySelectorAll('.preset'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-secs') === '1800'); });
+    Array.prototype.forEach.call(byId('opensChips').querySelectorAll('.preset'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-opens') === '50'); });
     durationBlock.classList.remove('show');
     updateCounter();
     [messageField, passField, confirmField, unlockField].forEach(function (f) { setFieldError(f, false); });
@@ -1772,6 +1996,126 @@ m3e-snackbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inse
 
   window.addEventListener('popstate', renderRoute);
   window.addEventListener('hashchange', renderRoute);
+
+
+  /* ---------------- scanner ---------------- */
+  var scanFab = byId('scanFab');
+  var scanVideo = byId('scanVideo');
+  var scanStatus = byId('scanStatus');
+  var scanStream = null;
+  var scanTimer = null;
+  var jsqrLoading = null;
+  var detector = null;
+
+  function loadJsQr() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    if (jsqrLoading) return jsqrLoading;
+    jsqrLoading = new Promise(function (resolve, reject) {
+      var tag = document.createElement('script');
+      tag.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+      tag.integrity = 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx';
+      tag.crossOrigin = 'anonymous';
+      tag.onload = function () { resolve(window.jsQR); };
+      tag.onerror = function () { reject(new Error('jsqr')); };
+      document.head.appendChild(tag);
+    });
+    return jsqrLoading;
+  }
+
+  function updateScanFab() {
+    if (!scanFab) return;
+    var show = activeTab === 'receive' && receiveState !== 'reading' && settingsSheet.hidden;
+    scanFab.hidden = !show;
+  }
+
+  async function openScanner() {
+    openSheet(scanSheet, scanScrim);
+    scanStatus.textContent = 'Point the camera at a Hush code.';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      scanStatus.textContent = 'This browser has no camera access — paste the code instead.';
+      return;
+    }
+    try {
+      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    } catch (e) {
+      scanStatus.textContent = 'Camera blocked — allow access, or paste the code instead.';
+      return;
+    }
+    scanVideo.srcObject = scanStream;
+    try { await scanVideo.play(); } catch (e) {}
+    startDecoding();
+  }
+
+  function startDecoding() {
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var busy = false;
+    if ('BarcodeDetector' in window) {
+      try { detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
+    }
+    if (!detector) {
+      loadJsQr().then(function () {}).catch(function () {
+        scanStatus.textContent = 'Decoder unavailable — paste the code instead.';
+      });
+    }
+
+    function tick() {
+      if (!scanStream) return;
+      scanTimer = window.setTimeout(tick, 170);
+      if (busy || scanVideo.readyState < 2) return;
+      var w = scanVideo.videoWidth, h = scanVideo.videoHeight;
+      if (!w || !h) return;
+      busy = true;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(scanVideo, 0, 0, w, h);
+      function finish(text) {
+        busy = false;
+        if (text) handleScan(text);
+      }
+      if (detector) {
+        detector.detect(scanVideo).then(function (codes) {
+          finish(codes && codes.length ? codes[0].rawValue : null);
+        }).catch(function () { finish(null); });
+      } else if (window.jsQR) {
+        var img = ctx.getImageData(0, 0, w, h);
+        var found = window.jsQR(img.data, w, h, { inversionAttempts: 'dontInvert' });
+        finish(found && found.data ? found.data : null);
+      } else {
+        busy = false;
+      }
+    }
+    tick();
+  }
+
+  function stopScanner() {
+    if (scanTimer) { window.clearTimeout(scanTimer); scanTimer = null; }
+    if (scanStream) {
+      scanStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      scanStream = null;
+    }
+    scanVideo.srcObject = null;
+    closeSheet(scanSheet, scanScrim);
+  }
+
+  function handleScan(text) {
+    var value = (text || '').trim();
+    if (!value) return;
+    stopScanner();
+    var at = value.indexOf('#vp');
+    if (at >= 0) {
+      var hash = value.slice(at);
+      try { history.replaceState(null, '', hash); } catch (e) { window.location.hash = hash; }
+      renderedHash = null;
+      renderRoute();
+      return;
+    }
+    toast('That is not a Hush code.');
+  }
+
+  scanFab.addEventListener('click', openScanner);
+  byId('scanClose').addEventListener('click', stopScanner);
+  scanScrim.addEventListener('click', stopScanner);
 
   /* ---------------- installable shell ---------------- */
   (function pwa() {
