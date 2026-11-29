@@ -30,14 +30,14 @@ Open `index.html` in a current browser, or serve the folder over https (GitHub P
 ## Features
 
 - 6-character room codes, generated for you; never added to the link, never leaves the page
-- File rooms: device-to-device file transfer over WebRTC (signaling by pasted text; public STUN only, no server, no TURN); invitations travel as `NNF1` text you paste to the recipient
+- File rooms: device-to-device file transfer over WebRTC (signaling by pasted text; public STUN only, no server, no TURN); invitations and replies travel as Hush code links; raw `NNF1` and `NNA1` text are still accepted
 - 12-hour expiry with a live countdown in the reader
 - Burn after opening, timed sessions, hidden preview
 - Clears the open message if the tab is in the background for a minute
 - Clear draft, copy message, share link, Esc to close, Ctrl/Cmd+Enter to seal
 - Remembers delivery settings and dark/light theme
 - Reply from the reader, with the message quoted and your reactions carried over; reactions are stored per message on this device only
-- Photo scanner fallback, collapsing scan button, clear-draft button, auto-growing composer
+- Photo scanner fallback, M3E scanner FAB, clear-draft button, auto-growing composer
 
 ## Icons and components
 

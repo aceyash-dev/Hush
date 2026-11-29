@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-er5rM69YoQd9Qt9f1bY1YAyK/KkhwVMV7dTp8FjsfzA=' 'sha256-FOa2heZZPucPcscJXLaQ5tj7WQ5mQd8On0Cxp1cI/Wc=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; connect-src 'self' https://api.iconify.design https://api2.iconify.design https://api.simplesvg.com https://api.unisvg.com; manifest-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4RR5MLnOCA87oWfBUoB8qAFEJuj4J055XW1a0D+guFk=' 'sha256-1TQCUix80En8E854AXN1mICJRQe5psQHqBdRyAPwm70=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; connect-src 'self' https://api.iconify.design https://api2.iconify.design https://api.simplesvg.com https://api.unisvg.com; manifest-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
@@ -40,6 +40,7 @@
     "@m3e/web/core/layout": "https://unpkg.com/@m3e/web@2.13.7/dist/core-layout.min.js",
     "@m3e/web/core/platform": "https://unpkg.com/@m3e/web@2.13.7/dist/core-platform.min.js",
     "@m3e/web/button": "https://unpkg.com/@m3e/web@2.13.7/dist/button.min.js",
+    "@m3e/web/fab": "https://unpkg.com/@m3e/web@2.13.7/dist/fab.min.js",
     "@m3e/web/icon-button": "https://unpkg.com/@m3e/web@2.13.7/dist/icon-button.min.js",
     "@m3e/web/option": "https://unpkg.com/@m3e/web@2.13.7/dist/option.min.js"
   }
@@ -47,6 +48,7 @@
 </script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/theme.min.js" integrity="sha384-oszCpCyz3m+LZmr0fnLw9x9EqtA3DTE/lwMOScLQOLXHUQDDPv097MxgJRnLYC5/" crossorigin="anonymous"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/button.min.js" integrity="sha384-FvgvAM+dP7fajmVggdVwENjUIvHcipQwRenfMoNoBhrEo2KXoHomIX1EMLm1fkys" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/fab.min.js" integrity="sha384-0SaoeYcA8McJ8p/8U48ZPPQZnW1XAnesrBndY+nbLgj28koCfV30HJxtJxOL33Xp" crossorigin="anonymous"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/icon-button.min.js" integrity="sha384-lRIcK9xcI+A6R9abozENAknEWUdkW9cGO4pEDanHEv5Q1BVHlExVGKKAPXhy/Pen" crossorigin="anonymous"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/form-field.min.js" integrity="sha384-aO8CK1EdbMWlai8dkHbAvfw+dnhfV7fbj1czKXC4ArV1aPPRlJJ9AVS+zt7lvvj5" crossorigin="anonymous"></script>
 <script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/switch.min.js" integrity="sha384-QeLileDSs0uzVqraHRIcgRLSmxNF81gXR7stBw8zReC1A3HTr/z/Y2zL62vL+lut" crossorigin="anonymous"></script>
@@ -446,20 +448,8 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .scan-frame{position:absolute;inset:16%;border-radius:16px;border:2px solid rgba(255,255,255,.75);box-shadow:0 0 0 999px rgba(0,0,0,.28)}
 .scan-status{font-size:.84rem;color:var(--md-sys-color-on-surface-variant);margin:12px 0;text-align:center;line-height:1.5}
 .scan-actions{display:flex;justify-content:center}
-.scan-fab{
-  position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:85;
-  height:52px;padding:0 18px 0 15px;border-radius:18px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;
-  font-family:inherit;font-size:.92rem;font-weight:650;letter-spacing:-.005em;white-space:nowrap;
-  overflow:hidden;max-width:220px;
-  background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
-  border:0;box-shadow:0 14px 30px -14px rgba(23,22,20,.55);
-  transition:transform .25s cubic-bezier(.2,.9,.2,1), opacity .2s;
-}
+.scan-fab{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:85}
 .scan-fab[hidden]{display:none}
-.scan-fab-label{transition:max-width .34s cubic-bezier(.2,.9,.2,1), opacity .24s ease, margin .3s ease;max-width:80px;opacity:1}
-.scan-fab.is-collapsed{max-width:52px;padding:0 15px}
-.scan-fab.is-collapsed .scan-fab-label{max-width:0;opacity:0;margin-left:-9px}
-.scan-fab:active{transform:scale(.94)}
 @media (min-width:1024px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:440px;border-radius:26px;bottom:24px;border-bottom:1px solid var(--md-sys-color-outline-variant)}
 @keyframes sheetUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}}
 
@@ -674,7 +664,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                   <span class="step-dot">2</span>
                   <div class="step-body">
                     <b>Share the invitation</b>
-                    <p class="step-hint">Room <span class="code-inline" id="roomCodeOut">------</span> — scan the code or send the text.</p>
+                    <p class="step-hint">Room <span class="code-inline" id="roomCodeOut">------</span> — scan or send the Hush code link.</p>
                     <div class="qr-box" id="qrBox" hidden></div>
                     <textarea class="share-text" id="offerText" readonly aria-label="Invitation to send to the other device"></textarea>
                     <div class="actions">
@@ -690,7 +680,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                   <span class="step-dot">3</span>
                   <div class="step-body">
                     <b>Paste their reply</b>
-                    <textarea class="share-text" id="answerInput" placeholder="NNA1…" aria-label="Reply from the other device"></textarea>
+                    <textarea class="share-text" id="answerInput" placeholder="Paste the Hush code link…" aria-label="Reply from the other device"></textarea>
                     <div class="actions">
                       <m3e-button variant="filled" id="acceptAnswerBtn" type="button">Connect and send</m3e-button>
                     </div>
@@ -700,7 +690,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 </li>
               </ol>
 
-              <p class="file-note">Encrypted with a random 256-bit key that travels only inside the invitation, so no server sees the file or the key. Transfers run device to device over your local network — Hush runs no STUN or TURN server, so two devices on different networks can’t reach each other.</p>
+              <p class="file-note">Encrypted with a random 256-bit key that travels only inside the invitation, so no server sees the file or the key. Transfers run device to device; public STUN helps beyond the LAN, and only very strict NATs need a TURN relay.</p>
             </div>
           </m3e-card>
 
@@ -800,7 +790,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                   <span class="step-dot">1</span>
                   <div class="step-body">
                     <b>Paste the invitation</b>
-                    <textarea class="share-text" id="inviteInput" placeholder="NNF1…" aria-label="Invitation from the sender"></textarea>
+                    <textarea class="share-text" id="inviteInput" placeholder="Paste the Hush code link…" aria-label="Invitation from the sender"></textarea>
                     <div class="actions">
                       <m3e-button class="grow" variant="filled" id="joinRoomBtn" type="button">
                         <iconify-icon slot="icon" icon="solar:link-linear" width="18" height="18"></iconify-icon>
@@ -1106,10 +1096,10 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 </section>
 
 <!-- scanner fab -->
-<button class="scan-fab" id="scanFab" type="button" aria-label="Scan a code" hidden>
+<m3e-fab class="scan-fab" id="scanFab" extended size="medium" variant="primary" type="button" aria-label="Scan a code" hidden>
   <iconify-icon icon="solar:qr-code-linear" width="22" height="22" aria-hidden="true"></iconify-icon>
-  <span class="scan-fab-label" id="scanFabLabel">Scan</span>
-</button>
+  <span slot="label" id="scanFabLabel">Scan</span>
+</m3e-fab>
 
 <m3e-snackbar id="snackbar" dismissible duration="3600"></m3e-snackbar>
 
@@ -1252,9 +1242,9 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
   /* ---------------- build info ---------------- */
   var BUILD = {
-    sha: '125a2e3',
-    title: 'Hush v2.5 — room codes, file rooms over WebRTC, payload v4, CSP + SRI',
-    date: '2026-11-29 09:43 IST',
+    sha: '63f725c',
+    title: 'Hush v2.6 — code-link file rooms, M3E scanner FAB',
+    date: '2026-11-29 09:47 IST',
     repo: 'https://github.com/aceyash-dev/Hush'
   };
 
@@ -2316,6 +2306,28 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       return;
     }
 
+    if (hash.indexOf('#/receive/') === 0) {
+      var routedInvite = extractFilePayload(hash.slice(10), 'NNF1');
+      setTab('receive');
+      render('home');
+      if (routedInvite) {
+        byId('inviteInput').value = routedInvite;
+        joinRoom();
+      }
+      return;
+    }
+
+    if (hash.indexOf('#/send/') === 0) {
+      var routedAnswer = extractFilePayload(hash.slice(7), 'NNA1');
+      setTab('send');
+      render('home');
+      if (routedAnswer) {
+        byId('answerInput').value = routedAnswer;
+        toast('Reply loaded — tap Connect and send.');
+      }
+      return;
+    }
+
     if (hash === '#/sealed') {
       if (lastSealed) { paintSuccess(lastSealed); render('success', { focus: 'copyLinkBtn2' }); }
       else {
@@ -2389,6 +2401,23 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     return new TextDecoder().decode(buf);
   }
 
+  function fileCodeLink(payload, forReceive) {
+    var base = window.location.href.split('#')[0];
+    return base + (forReceive ? '#/receive/' : '#/send/') + payload;
+  }
+
+  function extractFilePayload(input, kind) {
+    var value = (input || '').trim().replace(/\s+/g, '');
+    if (!value) return '';
+    try { value = decodeURIComponent(value); } catch (e) {}
+    var hash = value.lastIndexOf('#');
+    if (hash >= 0) value = value.slice(hash + 1);
+    var route = value.indexOf('/');
+    if (route >= 0) value = value.slice(route + 1);
+    var start = value.indexOf(kind);
+    return start < 0 ? '' : value.slice(start);
+  }
+
   function waitForIce(pc) {
     return new Promise(function (resolve) {
       if (pc.iceGatheringState === 'complete') return resolve();
@@ -2397,7 +2426,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       pc.addEventListener('icegatheringstatechange', function () {
         if (pc.iceGatheringState === 'complete') finish();
       });
-      window.setTimeout(finish, 3500);
+      window.setTimeout(finish, 7500);
     });
   }
 
@@ -2468,7 +2497,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var offer = await pc.createOffer();
     await pc.setLocalDescription(offer);
     await waitForIce(pc);
-    var invite = 'NNF1|' + room.code + '|' + bytesToB64u(rawKey) + '|' + await packSdp(pc.localDescription.sdp);
+    var invite = fileCodeLink('NNF1|' + room.code + '|' + bytesToB64u(rawKey) + '|' + await packSdp(pc.localDescription.sdp), true);
 
     byId('roomStage').hidden = false;
     byId('answerStageSend').hidden = false;
@@ -2503,21 +2532,26 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   }
 
   async function acceptAnswer() {
-    var text = byId('answerInput').value.trim();
-    if (!text) { toast('Paste the reply first.'); return; }
+    var text = extractFilePayload(byId('answerInput').value, 'NNA1');
+    if (!text) { toast('Paste the Hush code link first.'); return; }
     var parts = text.split('|');
     if (parts[0] !== 'NNA1' || !parts[1]) { toast('That doesn’t look like a reply.'); return; }
+    if (!room.pc || room.pc.signalingState === 'closed') {
+      toast('Create a room first — this reply belongs to an ended room.');
+      return;
+    }
+    setSendLabel('Using the reply…');
     try {
       await room.pc.setRemoteDescription({ type: 'answer', sdp: await unpackSdp(parts.slice(1).join('|')) });
       setSendLabel('Connected — starting…');
     } catch (e) {
-      toast('Could not use that reply.');
+      setSendLabel('Could not use that reply — ask the other device to copy its Hush code link again.');
     }
   }
 
   async function joinRoom() {
     if (!window.RTCPeerConnection) { toast('This browser has no WebRTC.'); return; }
-    var text = byId('inviteInput').value.trim();
+    var text = extractFilePayload(byId('inviteInput').value, 'NNF1');
     if (!text) { toast('Paste an invitation first.'); return; }
     var parts = text.split('|');
     if (parts[0] !== 'NNF1' || parts.length < 4) { toast('That doesn’t look like a Hush invitation.'); return; }
@@ -2542,7 +2576,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       var answer = await pc.createAnswer();
       await pc.setLocalDescription(answer);
       await waitForIce(pc);
-      byId('answerText').value = 'NNA1|' + await packSdp(pc.localDescription.sdp);
+      byId('answerText').value = fileCodeLink('NNA1|' + await packSdp(pc.localDescription.sdp), false);
       byId('answerStage').hidden = false;
       setRecvLabel('Room ' + room.code + ' · waiting for the sender…');
     } catch (e) {
@@ -2764,14 +2798,17 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var value = (text || '').trim();
     if (!value) return;
     stopScanner();
-    if (value.indexOf('NNF1|') === 0) {
+    var scannedInvite = extractFilePayload(value, 'NNF1');
+    var scannedAnswer = extractFilePayload(value, 'NNA1');
+    if (scannedInvite) {
+      value = scannedInvite;
       setTab('receive');
       byId('inviteInput').value = value;
       go('#/receive', { replace: true });
       joinRoom();
       return;
     }
-    if (value.indexOf('NNA1|') === 0) { toast('That is a reply — paste it on the sending device.'); return; }
+    if (scannedAnswer) { toast('That is a reply — paste it on the sending device.'); return; }
     var at = value.indexOf('#vp');
     if (at >= 0) {
       var hash = value.slice(at);
@@ -2846,7 +2883,6 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var topbar = byId('topbar');
     var onScroll = function () {
       topbar.classList.toggle('is-condensed', window.scrollY > 28);
-      if (scanFab) scanFab.classList.toggle('is-collapsed', window.scrollY > 90);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
