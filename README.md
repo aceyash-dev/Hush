@@ -37,7 +37,7 @@ Open `index.html` in a current browser, or serve the folder over https (GitHub P
 - Clear draft, copy message, share link, Esc to close, Ctrl/Cmd+Enter to seal
 - Remembers delivery settings and dark/light theme
 - Reply from the reader, with the message quoted and your reactions carried over; reactions are stored per message on this device only
-- Photo scanner fallback, M3E scanner FAB, clear-draft button, auto-growing composer
+- Photo scanner fallback, small M3E scanner FAB that shrinks to an icon on scroll, clear-draft button, auto-growing composer
 
 ## Icons and components
 
