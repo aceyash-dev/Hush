@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-er5rM69YoQd9Qt9f1bY1YAyK/KkhwVMV7dTp8FjsfzA=' 'sha256-KKGmdx2k/gorQKbG7xY4uxCfid9L7VcV8s68mOHYOTI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; connect-src 'self' https://api.iconify.design https://api2.iconify.design https://api.simplesvg.com https://api.unisvg.com; manifest-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-er5rM69YoQd9Qt9f1bY1YAyK/KkhwVMV7dTp8FjsfzA=' 'sha256-+X5MuI0JBZsS0qdWXNBy/aUyimvlPWLDnsolXm1i3Ss=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; connect-src 'self' https://api.iconify.design https://api2.iconify.design https://api.simplesvg.com https://api.unisvg.com; manifest-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
@@ -1252,9 +1252,9 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
   /* ---------------- build info ---------------- */
   var BUILD = {
-    sha: '064be16',
-    title: 'Hush v2.2 — rename from Nullnote; protocol strings frozen so old links still open',
-    date: '2026-11-28 21:35 IST',
+    sha: '4e32383',
+    title: 'Hush v2.5 — room codes, file rooms over WebRTC, payload v4, CSP + SRI',
+    date: '2026-11-29 09:43 IST',
     repo: 'https://github.com/aceyash-dev/Hush'
   };
 
@@ -2448,7 +2448,16 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     room.key = await window.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
     var rawKey = new Uint8Array(await window.crypto.subtle.exportKey('raw', room.key));
 
-    var pc = new RTCPeerConnection({ iceServers: [] });
+    /* Public STUN only: enough for most NATs so file rooms work beyond the
+     LAN. No TURN (no credentials to bundle), so very strict symmetric NATs
+     may still need both ends on compatible networks. */
+  var ICE_SERVERS = [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun.cloudflare.com:3478' }
+  ];
+
+  var pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
     room.pc = pc;
     var dc = pc.createDataChannel('file', { ordered: true });
     dc.binaryType = 'arraybuffer';
@@ -2517,7 +2526,16 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       room.code = parts[1];
       room.key = await window.crypto.subtle.importKey('raw', b64uToBytes(parts[2]), { name: 'AES-GCM' }, false, ['decrypt']);
       var sdp = await unpackSdp(parts.slice(3).join('|'));
-      var pc = new RTCPeerConnection({ iceServers: [] });
+      /* Public STUN only: enough for most NATs so file rooms work beyond the
+     LAN. No TURN (no credentials to bundle), so very strict symmetric NATs
+     may still need both ends on compatible networks. */
+  var ICE_SERVERS = [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun.cloudflare.com:3478' }
+  ];
+
+  var pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
       room.pc = pc;
       pc.ondatachannel = function (ev) { wireReceiver(ev.channel); };
       await pc.setRemoteDescription({ type: 'offer', sdp: sdp });
