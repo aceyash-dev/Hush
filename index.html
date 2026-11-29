@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-er5rM69YoQd9Qt9f1bY1YAyK/KkhwVMV7dTp8FjsfzA=' 'sha256-KKGmdx2k/gorQKbG7xY4uxCfid9L7VcV8s68mOHYOTI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; connect-src 'self' https://api.iconify.design https://api2.iconify.design https://api.simplesvg.com https://api.unisvg.com; manifest-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
@@ -12,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Hush">
 <meta name="theme-color" content="#FAF8F5">
 <title>Hush — Messages from the void.</title>
-<meta name="description" content="Hush is a client-side encrypted dead-drop. Your message is sealed in your browser, shared as a link, and the passphrase travels separately.">
+<meta name="description" content="Hush is a client-side encrypted dead-drop. Your message is sealed in your browser, shared as a link, and the room code travels separately.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,17 +45,18 @@
   }
 }
 </script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/theme.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/button.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/icon-button.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/form-field.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/switch.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/card.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/callout.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/chips.min.js"></script>
-<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/snackbar.min.js"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/theme.min.js" integrity="sha384-oszCpCyz3m+LZmr0fnLw9x9EqtA3DTE/lwMOScLQOLXHUQDDPv097MxgJRnLYC5/" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/button.min.js" integrity="sha384-FvgvAM+dP7fajmVggdVwENjUIvHcipQwRenfMoNoBhrEo2KXoHomIX1EMLm1fkys" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/icon-button.min.js" integrity="sha384-lRIcK9xcI+A6R9abozENAknEWUdkW9cGO4pEDanHEv5Q1BVHlExVGKKAPXhy/Pen" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/form-field.min.js" integrity="sha384-aO8CK1EdbMWlai8dkHbAvfw+dnhfV7fbj1czKXC4ArV1aPPRlJJ9AVS+zt7lvvj5" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/switch.min.js" integrity="sha384-QeLileDSs0uzVqraHRIcgRLSmxNF81gXR7stBw8zReC1A3HTr/z/Y2zL62vL+lut" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/card.min.js" integrity="sha384-sQUWmWKuz5hh6WQJSBn3HxVaR9FBEVq6+dxEIOugts2lO3oL2l0OL4a2yhx5bVCB" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/callout.min.js" integrity="sha384-Rax+fsqKfrE+Uh40wdcDa9hrj7PFhnRJGWDqASQrYVBXzxL9P+927dWdNG+oKiKP" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/chips.min.js" integrity="sha384-Rpf67JprQYXFtQeRhAC03aXfnklKIHg+KPumRrJsQ1X3i5mfG9cnAWL/osb6HvPV" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/@m3e/web@2.13.7/dist/snackbar.min.js" integrity="sha384-nd8z3xP0C125KxEYyn0bRDsN+kqON70mB0YZxYkcii0EIN5Z+86D6w6KLm/Wlhpr" crossorigin="anonymous"></script>
 <!-- Solar icon set (7,000+ icons) as a zero-config web component -->
-<script type="module" src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js" integrity="sha384-AHF+HMl7n6rnxpGtc0m1GC4gbze5HBukSLiGcfXpNnyu/iwLzDYpWj03Gv0z6WgU" crossorigin="anonymous"></script>
 
 <style>
 /* ---------- brand typography over the M3 type scale ---------- */
@@ -201,6 +203,7 @@ m3e-form-field:focus-within{--focus-ring:none}
 .topbar.is-condensed .brand-mark{transform:scale(.92)}
 .privacy-pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--md-sys-color-on-surface-variant);border:1px solid var(--md-sys-color-outline-variant);white-space:nowrap;overflow:hidden;transition:padding .4s cubic-bezier(.2,.9,.2,1)}
 .privacy-pill.is-bad{border-color:var(--md-sys-color-error);color:var(--md-sys-color-error)}
+.privacy-pill.is-bad .dot{background:var(--md-sys-color-error)}
 .topbar.is-condensed .privacy-pill .label{display:none}
 .topbar.is-condensed .privacy-pill{padding:0 9px}
 @media (max-width:600px){.privacy-pill{display:none}}
@@ -283,6 +286,7 @@ m3e-form-field + m3e-form-field{margin-top:16px}
 .field-gap{margin-top:16px}
 #message{width:100%;max-width:100%;min-height:150px;resize:vertical;font-family:inherit;font-size:1rem;line-height:1.6}
 m3e-form-field input,m3e-form-field textarea,m3e-form-field select{font-size:1rem}
+.share-text{font-size:.78rem}
 .counter{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.76rem;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums;white-space:nowrap}
 .counter .left{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .counter .left iconify-icon{color:var(--md-sys-color-primary);flex:none}
@@ -323,6 +327,29 @@ m3e-button[hidden]{display:none}
 m3e-chip-set{display:block}
 m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 
+/* ---------- file rooms ---------- */
+.steps-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.steps-list>li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
+.steps-list>li[hidden]{display:none}
+.step-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;font-size:.72rem;font-weight:700;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);margin-top:1px}
+.step-body{min-width:0;display:grid;gap:10px}
+.step-body b{font-size:.94rem;font-weight:600;color:var(--md-sys-color-on-surface)}
+.step-hint{font-size:.82rem;color:var(--md-sys-color-on-surface-variant);margin:-4px 0 0}
+.code-inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;font-weight:600;color:var(--md-sys-color-on-surface)}
+
+.file-drop{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px dashed var(--md-sys-color-outline);background:var(--md-sys-color-surface-container-low)}
+.file-drop p{font-size:.85rem;color:var(--md-sys-color-on-surface-variant);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-hint{font-size:.86rem;color:var(--md-sys-color-on-surface-variant);margin:16px 0 10px}
+.room-hint b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;color:var(--md-sys-color-on-surface)}
+.qr-box{display:grid;place-items:center;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--md-sys-color-outline-variant);margin-bottom:2px}
+.qr-box svg{width:min(196px,58vw);height:auto;display:block}
+.qr-box .qr-note{font-size:.78rem;color:#5F5B55;text-align:center;margin-top:8px}
+.share-text{width:100%;min-height:88px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;line-height:1.45;padding:10px 12px;border-radius:12px;border:1px solid var(--md-sys-color-outline-variant);background:var(--md-sys-color-surface-container-low);color:var(--md-sys-color-on-surface);resize:vertical}
+.progress{height:8px;border-radius:99px;background:var(--md-sys-color-surface-container-high);overflow:hidden;margin-top:14px}
+.progress span{display:block;height:100%;width:0;background:var(--md-sys-color-primary);transition:width .3s ease}
+.progress-label{font-size:.78rem;color:var(--md-sys-color-on-surface-variant);margin-top:6px;font-variant-numeric:tabular-nums}
+.file-note{font-size:.78rem;color:var(--md-sys-color-on-surface-variant);margin-top:10px;line-height:1.5}
+
 /* ---------- success ---------- */
 .success-hero{text-align:center;padding:clamp(8px,3vw,20px) 0 4px}
 .badge-ok{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;margin:0 auto 16px;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);animation:pop .5s cubic-bezier(.2,.7,.3,1) both}
@@ -330,6 +357,10 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .success-hero h1{font-size:clamp(1.6rem,5.4vw,2.1rem);letter-spacing:-.03em;margin-bottom:8px}
 .success-hero p{color:var(--md-sys-color-on-surface-variant);font-size:.94rem;max-width:46ch;margin:0 auto;text-wrap:pretty}
 .link-row{margin-top:6px}
+.code-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant)}
+.code-label{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
+.code-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.15rem;font-weight:600;letter-spacing:.22em;color:var(--md-sys-color-on-surface)}
+.code-row .text-link{margin-left:auto}
 .link-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* ---------- reader ---------- */
@@ -383,7 +414,6 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .center-card h1{font-size:clamp(1.35rem,4.8vw,1.7rem);letter-spacing:-.025em;margin-bottom:8px}
 .center-card p{color:var(--md-sys-color-on-surface-variant);font-size:.92rem;text-wrap:pretty}
 .error-code{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);word-break:break-all;max-width:100%}
-
 
 /* ---------- sheets ---------- */
 .scrim{position:fixed;inset:0;background:color-mix(in srgb,#171614 42%,transparent);backdrop-filter:blur(2px);z-index:140;animation:fadeIn .22s ease both}
@@ -439,8 +469,16 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .footer-inner{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;justify-content:space-between}
 .footer-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .footer-inner p{font-size:.77rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;max-width:46ch}
-.build{font-size:.7rem;color:var(--md-sys-color-on-surface-variant);opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
 m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;margin:0 auto;width:auto;min-width:0 !important;max-width:min(520px,calc(100vw - 32px));display:block}
+
+/* three-step explainer */
+.steps{display:grid;gap:12px}
+@media (min-width:680px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:14px 16px 16px;border-radius:16px;background:var(--md-sys-color-surface-container-lowest)}
+@media (max-width:420px){.step{padding:12px 13px 14px}.step p{font-size:.79rem}}
+.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;font-size:.74rem;font-weight:700;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);margin-bottom:10px}
+.step b{display:block;font-size:.92rem;font-weight:650;margin-bottom:3px;color:var(--md-sys-color-on-surface)}
+.step p{font-size:.82rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -510,25 +548,19 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 <span slot="error" id="messageError">Write something before encrypting.</span>
               </m3e-form-field>
 
-              <m3e-form-field variant="outlined" class="field-gap" id="passField">
-                <label slot="label" for="passphrase">Passphrase</label>
-                <input id="passphrase" name="passphrase" type="password" autocomplete="new-password" spellcheck="false" placeholder="A phrase only your recipient knows">
-                <m3e-icon-button slot="suffix" id="revealPass" size="small" aria-label="Show passphrase">
-                  <iconify-icon icon="solar:eye-linear" width="18" height="18"></iconify-icon>
+              <m3e-form-field variant="outlined" class="field-gap" id="codeField">
+                <label slot="label" for="roomCode">Room code</label>
+                <input id="roomCode" name="roomCode" type="text" inputmode="latin" autocapitalize="characters"
+                       autocomplete="off" spellcheck="false" maxlength="6" placeholder="ABC123">
+                <m3e-icon-button slot="suffix" id="regenCode" size="small" aria-label="Generate a new room code">
+                  <iconify-icon icon="solar:refresh-linear" width="18" height="18"></iconify-icon>
                 </m3e-icon-button>
-                <span slot="hint" id="passHint">At least 5 characters — none yet.</span>
-                <span slot="error" id="passError">Use at least 5 characters.</span>
-              </m3e-form-field>
-
-              <m3e-form-field variant="outlined" class="field-gap" id="confirmField">
-                <label slot="label" for="confirm">Confirm passphrase</label>
-                <input id="confirm" name="confirm" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type it once more">
-                <span slot="hint">Typos here can’t be recovered — there is no reset.</span>
-                <span slot="error" id="confirmError">These don’t match yet.</span>
+                <span slot="hint" id="codeHint">Six characters, generated for you. Share it like a key.</span>
+                <span slot="error" id="codeError">A room code is exactly six letters or digits.</span>
               </m3e-form-field>
 
               <div class="settings">
-                <h3 class="settings-title" id="settingsTitle">Delivery options</h3>
+                <h3 class="settings-title" id="deliveryTitle">Delivery options</h3>
 
                 <div class="setting-row" data-switch="optBurn">
                   <span class="setting-text">
@@ -600,10 +632,76 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
               <m3e-callout variant="secondary" class="field-gap">
                 <iconify-icon slot="icon" icon="solar:key-minimalistic-linear" width="20" height="20"></iconify-icon>
-                <span slot="label">How the passphrase travels</span>
-                It is never added to the link and never leaves this page. Send it to your recipient another way — in person, over a call, or through a different app than the one carrying the link.
+                <span slot="label">How the room code travels</span>
+                It is never added to the link and never leaves this page. Send it to your recipient another way — in person, over a call, or through a different app than the one carrying the link. Six characters is a door code, not a vault key: anyone holding the link can try guesses against it offline, so send it separately.
               </m3e-callout>
             </form>
+          </m3e-card>
+
+          <m3e-card variant="outlined" id="fileSendCard">
+            <div slot="content">
+              <div class="card-head">
+                <span class="seal"><iconify-icon icon="solar:folder-with-files-linear" width="22" height="22" aria-hidden="true"></iconify-icon></span>
+                <div>
+                  <p class="section-label">Send a file</p>
+                  <h2>Device to device. Nothing stored.</h2>
+                </div>
+              </div>
+
+              <ol class="steps-list">
+                <li>
+                  <span class="step-dot">1</span>
+                  <div class="step-body">
+                    <b>Choose a file</b>
+                    <div class="file-drop">
+                      <input type="file" id="fileInput" class="sr-only">
+                      <m3e-button variant="outlined" id="pickFileBtn" type="button">
+                        <iconify-icon slot="icon" icon="solar:paperclip-linear" width="18" height="18"></iconify-icon>
+                        Choose
+                      </m3e-button>
+                      <p id="fileMeta">No file chosen</p>
+                    </div>
+                    <div class="actions">
+                      <m3e-button class="grow" variant="filled" id="createRoomBtn" type="button">
+                        <iconify-icon slot="icon" icon="solar:qr-code-linear" width="20" height="20"></iconify-icon>
+                        Create a room
+                      </m3e-button>
+                    </div>
+                  </div>
+                </li>
+
+                <li id="roomStage" hidden>
+                  <span class="step-dot">2</span>
+                  <div class="step-body">
+                    <b>Share the invitation</b>
+                    <p class="step-hint">Room <span class="code-inline" id="roomCodeOut">------</span> — scan the code or send the text.</p>
+                    <div class="qr-box" id="qrBox" hidden></div>
+                    <textarea class="share-text" id="offerText" readonly aria-label="Invitation to send to the other device"></textarea>
+                    <div class="actions">
+                      <m3e-button variant="outlined" id="copyOfferBtn" type="button">
+                        <iconify-icon slot="icon" icon="solar:copy-linear" width="18" height="18"></iconify-icon>
+                        Copy invitation
+                      </m3e-button>
+                    </div>
+                  </div>
+                </li>
+
+                <li id="answerStageSend" hidden>
+                  <span class="step-dot">3</span>
+                  <div class="step-body">
+                    <b>Paste their reply</b>
+                    <textarea class="share-text" id="answerInput" placeholder="NNA1…" aria-label="Reply from the other device"></textarea>
+                    <div class="actions">
+                      <m3e-button variant="filled" id="acceptAnswerBtn" type="button">Connect and send</m3e-button>
+                    </div>
+                    <div class="progress"><span id="sendBar"></span></div>
+                    <p class="progress-label" id="sendLabel">Waiting to connect…</p>
+                  </div>
+                </li>
+              </ol>
+
+              <p class="file-note">Encrypted with a random 256-bit key that travels only inside the invitation, so no server sees the file or the key. Transfers run device to device over your local network — Hush runs no STUN or TURN server, so two devices on different networks can’t reach each other.</p>
+            </div>
           </m3e-card>
 
           <m3e-card variant="filled">
@@ -613,7 +711,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 <div class="step">
                   <span class="step-num">1</span>
                   <b>Sealed in your browser</b>
-                  <p>Your passphrase is stretched with 600,000 PBKDF2 rounds and the message is locked with AES-256-GCM before any link exists.</p>
+                  <p>Your room code is stretched with 600,000 PBKDF2 rounds and the message is locked with AES-256-GCM before any link exists.</p>
                 </div>
                 <div class="step">
                   <span class="step-num">2</span>
@@ -623,7 +721,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 <div class="step">
                   <span class="step-num">3</span>
                   <b>Opened, then gone</b>
-                  <p>Your recipient types the passphrase and reads locally. Burning wipes this tab’s copy of the text.</p>
+                  <p>Your recipient types the room code and reads locally. Burning wipes this tab’s copy of the text.</p>
                 </div>
               </div>
             </div>
@@ -639,7 +737,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
               <div class="reader-head">
                 <span class="seal"><iconify-icon icon="solar:letter-unread-linear" width="26" height="26" aria-hidden="true"></iconify-icon></span>
                 <h2 id="readerHeading">An incoming message.</h2>
-                <p>Paste the link you were sent, then the passphrase that came with it. Both are used here, in this tab, and nowhere else.</p>
+                <p>Paste the link you were sent, then the room code that came with it. Both are used here, in this tab, and nowhere else.</p>
               </div>
 
               <m3e-callout variant="surface" id="readerMeta" class="field-gap" hidden>
@@ -650,7 +748,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
               <form id="receiveForm" novalidate>
                 <m3e-form-field variant="outlined" class="field-gap" id="linkInputField">
                   <label slot="label" for="linkInput">Encrypted link</label>
-                  <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/#vp3.…">
+                  <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/#vp2.…">
                   <m3e-icon-button slot="suffix" id="pasteBtn" size="small" aria-label="Paste from clipboard">
                     <iconify-icon icon="solar:clipboard-linear" width="18" height="18"></iconify-icon>
                   </m3e-icon-button>
@@ -659,12 +757,12 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 </m3e-form-field>
 
                 <m3e-form-field variant="outlined" class="field-gap" id="unlockField">
-                  <label slot="label" for="unlockPass">Passphrase</label>
-                  <input id="unlockPass" name="unlockPass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The phrase you were given">
-                  <m3e-icon-button slot="suffix" id="revealUnlock" size="small" aria-label="Show passphrase">
+                  <label slot="label" for="unlockPass">Room code or passphrase</label>
+                  <input id="unlockPass" name="unlockPass" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123">
+                  <m3e-icon-button slot="suffix" id="revealUnlock" size="small" aria-label="Show the code">
                     <iconify-icon icon="solar:eye-linear" width="18" height="18"></iconify-icon>
                   </m3e-icon-button>
-                  <span slot="error" id="unlockError">That passphrase doesn’t open this message.</span>
+                  <span slot="error" id="unlockError">That code doesn’t open this message.</span>
                 </m3e-form-field>
 
                 <div class="actions">
@@ -683,6 +781,52 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 </button>
                 <span class="fingerprint" id="readerFingerprint"></span>
               </div>
+            </div>
+          </m3e-card>
+
+          <!-- join a file room -->
+          <m3e-card variant="outlined" id="fileReceiveCard" class="field-gap">
+            <div slot="content">
+              <div class="card-head">
+                <span class="seal"><iconify-icon icon="solar:inbox-in-linear" width="22" height="22" aria-hidden="true"></iconify-icon></span>
+                <div>
+                  <p class="section-label">Receive a file</p>
+                  <h2>Scan or paste. Nothing is stored.</h2>
+                </div>
+              </div>
+
+              <ol class="steps-list">
+                <li>
+                  <span class="step-dot">1</span>
+                  <div class="step-body">
+                    <b>Paste the invitation</b>
+                    <textarea class="share-text" id="inviteInput" placeholder="NNF1…" aria-label="Invitation from the sender"></textarea>
+                    <div class="actions">
+                      <m3e-button class="grow" variant="filled" id="joinRoomBtn" type="button">
+                        <iconify-icon slot="icon" icon="solar:link-linear" width="18" height="18"></iconify-icon>
+                        Join room
+                      </m3e-button>
+                    </div>
+                  </div>
+                </li>
+
+                <li id="answerStage" hidden>
+                  <span class="step-dot">2</span>
+                  <div class="step-body">
+                    <b>Send the reply back</b>
+                    <textarea class="share-text" id="answerText" readonly aria-label="Reply to give the sender"></textarea>
+                    <div class="actions">
+                      <m3e-button variant="outlined" id="copyAnswerBtn" type="button">
+                        <iconify-icon slot="icon" icon="solar:copy-linear" width="18" height="18"></iconify-icon>
+                        Copy reply
+                      </m3e-button>
+                    </div>
+                    <div class="progress"><span id="recvBar"></span></div>
+                    <p class="progress-label" id="recvLabel">Waiting for the sender…</p>
+                    <p class="file-note" id="recvNote"></p>
+                  </div>
+                </li>
+              </ol>
             </div>
           </m3e-card>
 
@@ -753,7 +897,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
             <m3e-callout variant="surface" class="field-gap">
               <iconify-icon slot="icon" icon="solar:danger-triangle-linear" width="20" height="20"></iconify-icon>
               <span slot="label">Honest limits</span>
-              Hush runs entirely in your browser, so “burn” only clears this tab. A link you already copied, a screenshot, your browser history and any download are beyond its reach — and anyone with the link and the passphrase can decrypt the message again.
+              Hush runs entirely in your browser, so “burn” only clears this tab. A link you already copied, a screenshot, your browser history and any download are beyond its reach — and anyone with the link and the room code can decrypt the message again.
             </m3e-callout>
           </div>
 
@@ -766,12 +910,27 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
               <m3e-callout variant="error" class="field-gap" style="text-align:left">
                 <iconify-icon slot="icon" icon="solar:danger-triangle-linear" width="20" height="20"></iconify-icon>
                 <span slot="label">What this did</span>
-                The message was wiped from this page’s memory. A copied link, a screenshot, browser history and downloaded files were never reachable from here, and this link still opens for anyone who has it and the passphrase.
+                The message was wiped from this page’s memory. A copied link, a screenshot, browser history and downloaded files were never reachable from here, and this link still opens for anyone who has it and the room code.
               </m3e-callout>
               <div class="actions" style="justify-content:center">
                 <m3e-button variant="filled" id="burnedNew" type="button">
                   <iconify-icon slot="icon" icon="solar:letter-unread-linear" width="20" height="20"></iconify-icon>
                   Open another link
+                </m3e-button>
+              </div>
+            </div>
+          </m3e-card>
+
+          <!-- expired -->
+          <m3e-card variant="outlined" class="center-card" id="receiveExpired" hidden>
+            <div slot="content">
+              <div class="seal"><iconify-icon icon="solar:clock-circle-linear" width="28" height="28" aria-hidden="true"></iconify-icon></div>
+              <h2>This message has expired.</h2>
+              <p id="expiredText">Hush messages live for twelve hours. This one is past its expiry, so it stays sealed.</p>
+              <div class="actions" style="justify-content:center">
+                <m3e-button variant="filled" id="expiredNew" type="button">
+                  <iconify-icon slot="icon" icon="solar:plane-3-linear" width="18" height="18"></iconify-icon>
+                  Send your own
                 </m3e-button>
               </div>
             </div>
@@ -802,7 +961,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
         <div class="success-hero">
           <div class="badge-ok"><iconify-icon icon="solar:check-circle-linear" width="30" height="30" aria-hidden="true"></iconify-icon></div>
           <h1 id="successHeading">Sealed and ready.</h1>
-          <p>Your message is encrypted. Share the link below, and send the passphrase separately.</p>
+          <p>Your message is sealed. Share the link below, and send the room code separately.</p>
         </div>
 
         <div class="stack" style="margin-top:22px">
@@ -818,14 +977,23 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                   <span slot="hint" id="linkLength"></span>
                 </m3e-form-field>
               </div>
+              <div class="code-row">
+                <span class="code-label">Room code</span>
+                <span class="code-value" id="successCode">------</span>
+                <button class="text-link" id="copyCodeBtn" type="button">
+                  <iconify-icon icon="solar:copy-linear" width="14" height="14" aria-hidden="true"></iconify-icon>
+                  Copy
+                </button>
+              </div>
+
               <div class="link-meta">
                 <m3e-chip-set id="successMeta"></m3e-chip-set>
               </div>
 
               <m3e-callout variant="secondary" class="field-gap">
                 <iconify-icon slot="icon" icon="solar:key-minimalistic-linear" width="20" height="20"></iconify-icon>
-                <span slot="label">Send the passphrase separately</span>
-                The link alone opens nothing. Anyone holding both the link and the passphrase can read the message, so keep them apart.
+                <span slot="label">Send the code separately</span>
+                The link alone opens nothing. Anyone holding both the link and the room code can read the message, so keep them apart.
               </m3e-callout>
 
               <m3e-callout variant="error" class="field-gap">
@@ -855,10 +1023,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       <div class="wrap">
         <p class="footer-rule">Private by design · Temporary by nature</p>
         <div class="footer-inner">
-          <p>Hush encrypts in your browser and keeps nothing. There is no server to subpoena, and no way to recover a lost passphrase.</p>
-          <div class="footer-actions">
-            <span class="build" id="buildStamp">v2.4.0 · 2026-11-29 IST</span>
-          </div>
+          <p>Hush encrypts in your browser and keeps nothing. There is no server to subpoena, and no way to recover a lost room code.</p>
+
         </div>
       </div>
     </footer>
@@ -866,7 +1032,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 </m3e-theme>
 
 
-  <!-- floating tabs: Send / Receive, plus the settings control -->
+  <!-- floating tabs: Send / Receive, plus the theme control -->
   <div class="dock" id="dock">
     <div class="tabbar" id="tabbar" role="tablist" aria-label="Send or receive">
       <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
@@ -884,10 +1050,10 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
 <!-- settings sheet -->
 <div class="scrim" id="settingsScrim" hidden></div>
-<section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle" hidden>
+<section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
   <div class="sheet-grab" aria-hidden="true"></div>
   <header class="sheet-head">
-    <h2 id="settingsSheetTitle">Settings</h2>
+    <h2 id="settingsTitle">Settings</h2>
     <m3e-icon-button id="settingsClose" size="small" aria-label="Close settings">
       <iconify-icon icon="solar:close-circle-linear" width="20" height="20"></iconify-icon>
     </m3e-icon-button>
@@ -947,28 +1113,16 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
 <m3e-snackbar id="snackbar" dismissible duration="3600"></m3e-snackbar>
 
-<script>
-/* Extra layout that the design system does not cover: the three-step explainer. */
-(function () {
-  var css = document.createElement('style');
-  css.textContent = '.steps{display:grid;gap:12px}' +
-    '@media (min-width:680px){.steps{grid-template-columns:repeat(3,1fr)}}' +
-    '.step{padding:14px 16px 16px;border-radius:16px;background:var(--md-sys-color-surface-container-lowest)}' +
-    '.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;font-size:.74rem;font-weight:700;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);margin-bottom:10px}' +
-    '.step b{display:block;font-size:.92rem;font-weight:650;margin-bottom:3px;color:var(--md-sys-color-on-surface)}' +
-    '.step p{font-size:.82rem;color:var(--md-sys-color-on-surface-variant);line-height:1.5;text-wrap:pretty}' +
-    '@media (max-width:420px){.step{padding:12px 13px 14px}.step p{font-size:.79rem}}';
-  document.head.appendChild(css);
-})();
-</script>
+
 
 <script type="module">
 /* =========================================================================
-   Hush 1.1 — client-side encrypted dead drop
+   Hush 2.0 — client-side encrypted dead drop
    Hardening in this version:
      · PBKDF2-SHA-256 raised to 600,000 iterations
-     · payload version 2, with the iteration count and delivery flags bound
-       into the AES-GCM additional authenticated data (v1 links still open)
+     · payload version 3, with the iteration count, delivery flags and the
+       12-hour expiry bound into the AES-GCM additional authenticated data
+       (v1 and v2 links still open)
      · strict bounds on every field parsed out of the URL fragment
      · escalating delay after failed passphrase attempts
      · secrets cleared from the DOM and from JS references on success/burn
@@ -983,13 +1137,18 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   var ITERATIONS_MAX = 2000000;
   var SALT_BYTES = 16;
   var IV_BYTES = 12;
-  var VERSION = 3;
-  var PREFIX = '#vp3.';
-  var AAD_V3 = 'nullnote|v3';
-  var AAD_V2 = 'voidpost|v2'; /* predates the rename; changing it would orphan every v2 link */
+  var VERSION = 4;
+  var PREFIX = '#vp4.';
+  var AAD_V4 = 'nullnote|v4';
+  var AAD_V3 = 'nullnote|v3'; /* predates the rename; changing it would orphan every v3 link */
+  var AAD_V2 = 'voidpost|v2';
   var AAD_V1 = 'voidpost|v1';
+  var EXPIRY_SECONDS = 12 * 60 * 60;
+  var EXPIRY_CLOCK_SKEW = 3600;
   var MAX_CHARS = 4000;
   var MIN_PASS = 5;
+  var CODE_LENGTH = 6;
+  var CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var MAX_HASH_LENGTH = 8000;
   var MAX_JSON_LENGTH = 20000;
   var MAX_CIPHER_BYTES = 120000;
@@ -1094,8 +1253,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   /* ---------------- build info ---------------- */
   var BUILD = {
     sha: '064be16',
-    title: 'Hush v2.4 — reactions, reply with quoted message, photo scanner fallback, payload v3',
-    date: '2026-11-29 IST',
+    title: 'Hush v2.2 — rename from Nullnote; protocol strings frozen so old links still open',
+    date: '2026-11-28 21:35 IST',
     repo: 'https://github.com/aceyash-dev/Hush'
   };
 
@@ -1139,6 +1298,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   var receiveReading = byId('receiveReading');
   var receiveBurned = byId('receiveBurned');
   var receiveBroken = byId('receiveBroken');
+  var receiveExpired = byId('receiveExpired');
   var activeTab = 'send';
   var receiveState = 'idle';
 
@@ -1174,6 +1334,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     receiveReading.hidden = state !== 'reading';
     receiveBurned.hidden = state !== 'burned';
     receiveBroken.hidden = state !== 'broken';
+    receiveExpired.hidden = state !== 'expired';
     updateScanFab();
   }
 
@@ -1261,25 +1422,27 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
   /* The delivery flags and KDF cost are authenticated, so a link cannot be
      edited to drop the burn flag or to lower the work factor unnoticed. */
-  function aadFor(version, iterations, meta) {
+  function aadFor(version, iterations, meta, expiresAt) {
     if (version === 1) return new TextEncoder().encode(AAD_V1);
     var flags = 'b' + (meta.burn ? 1 : 0) + 't' + (meta.timed ? 1 : 0) + 'd' + meta.duration + 'h' + (meta.hide ? 1 : 0);
     if (version === 2) return new TextEncoder().encode(AAD_V2 + '|' + iterations + '|' + flags);
-    /* v3 also authenticates the open budget */
-    return new TextEncoder().encode(AAD_V3 + '|' + iterations + '|' + flags + '|' + (meta.opens || 0));
+    if (version === 3) return new TextEncoder().encode(AAD_V3 + '|' + iterations + '|' + flags + '|' + expiresAt);
+    /* v4 also authenticates the open budget */
+    return new TextEncoder().encode(AAD_V4 + '|' + iterations + '|' + flags + '|' + expiresAt + '|' + (meta.opens || 0));
   }
 
   function encryptMessage(plaintext, passphrase, meta) {
     var salt = randomBytes(SALT_BYTES);
     var iv = randomBytes(IV_BYTES);
     var iterations = ITERATIONS;
+    var expiresAt = Math.floor(Date.now() / 1000) + EXPIRY_SECONDS;
     return deriveKey(passphrase, salt, iterations).then(function (key) {
       return window.crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv: iv, additionalData: aadFor(VERSION, iterations, meta), tagLength: 128 },
+        { name: 'AES-GCM', iv: iv, additionalData: aadFor(VERSION, iterations, meta, expiresAt), tagLength: 128 },
         key, new TextEncoder().encode(plaintext));
     }).then(function (cipherBuffer) {
       var payload = {
-        v: VERSION, i: iterations, n: meta.opens || 0,
+        v: VERSION, i: iterations, x: expiresAt, n: meta.opens || 0,
         s: bytesToB64u(salt), u: bytesToB64u(iv), c: bytesToB64u(cipherBuffer),
         m: { b: meta.burn ? 1 : 0, t: meta.timed ? 1 : 0, d: meta.duration, h: meta.hide ? 1 : 0 }
       };
@@ -1290,8 +1453,16 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   function decryptMessage(payload, passphrase) {
     return deriveKey(passphrase, payload.salt, payload.iterations).then(function (key) {
       return window.crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv: payload.iv, additionalData: aadFor(payload.version, payload.iterations, payload.meta), tagLength: 128 },
-        key, payload.cipher);
+        { name: 'AES-GCM', iv: payload.iv, additionalData: aadFor(payload.version, payload.iterations, payload.meta, payload.expiresAt), tagLength: 128 },
+        key, payload.cipher).catch(function (err) {
+        /* v3 links sealed by Hush v2.3/v2.4 authenticated the open budget
+           instead of the expiry; retry with that AAD so they still open. */
+        if (payload.version !== 3) throw err;
+        var flags = 'b' + (payload.meta.burn ? 1 : 0) + 't' + (payload.meta.timed ? 1 : 0) + 'd' + payload.meta.duration + 'h' + (payload.meta.hide ? 1 : 0);
+        return window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: payload.iv, additionalData: new TextEncoder().encode(AAD_V3 + '|' + payload.iterations + '|' + flags + '|' + (payload.meta.opens || 0)), tagLength: 128 },
+          key, payload.cipher);
+      });
     }).then(function (plainBuffer) {
       return new TextDecoder().decode(plainBuffer);
     });
@@ -1337,19 +1508,34 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var rawMeta = (obj.m && typeof obj.m === 'object' && !Array.isArray(obj.m)) ? obj.m : {};
     var ALLOWED_DURATIONS = [30, 60, 120, 300, 900, 1800, 3600];
     var duration = ALLOWED_DURATIONS.indexOf(rawMeta.d) !== -1 ? rawMeta.d : 60;
+    var meta = { burn: rawMeta.b === 1, timed: rawMeta.t === 1, duration: duration, hide: rawMeta.h === 1, opens: openBudget };
 
     var openBudget = 0;
-    if (declared >= 3) {
+    if (declared >= 4) {
       openBudget = obj.n;
       if (typeof openBudget !== 'number' || Math.floor(openBudget) !== openBudget || openBudget < 0 || openBudget > 1000) {
         return { ok: false, reason: 'fields' };
       }
     }
-    var meta = { burn: rawMeta.b === 1, timed: rawMeta.t === 1, duration: duration, hide: rawMeta.h === 1, opens: openBudget };
+
+    var expiresAt = null;
+    if (declared >= 3) {
+      expiresAt = obj.x;
+      if (typeof expiresAt !== 'number' || !isFinite(expiresAt) || Math.floor(expiresAt) !== expiresAt) return { ok: false, reason: 'fields' };
+      var nowSec = Math.floor(Date.now() / 1000);
+      if (expiresAt < 1000000000) return { ok: false, reason: 'fields' };
+      /* a sealed link can never claim more than the 12-hour rule plus clock slack */
+      if (expiresAt > nowSec + EXPIRY_SECONDS + EXPIRY_CLOCK_SKEW) return { ok: false, reason: 'fields' };
+    }
+    meta.opens = openBudget;
 
     return {
       ok: true,
-      payload: { version: declared, iterations: iterations, salt: salt, iv: iv, cipher: cipher, meta: meta, opens: openBudget },
+      payload: {
+        version: declared, iterations: iterations, salt: salt, iv: iv, cipher: cipher,
+        meta: meta, expiresAt: expiresAt, opens: openBudget,
+        expired: expiresAt !== null && expiresAt <= Math.floor(Date.now() / 1000)
+      },
       fingerprint: bytesToB64u(salt).slice(0, 6)
     };
   }
@@ -1359,10 +1545,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   var countText = byId('countText');
   var counter = byId('counter');
   var messageField = byId('messageField');
-  var passField = byId('passField');
-  var passEl = byId('passphrase');
-  var confirmField = byId('confirmField');
-  var confirmEl = byId('confirm');
+  var codeField = byId('codeField');
+  var codeEl = byId('roomCode');
   var encryptBtn = byId('encryptBtn');
   var encryptLabel = byId('encryptLabel');
   var optBurn = byId('optBurn');
@@ -1397,6 +1581,42 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     if (messageEl.value.trim()) setFieldError(messageField, false);
   });
 
+  function setFieldError(field, isError) {
+    if (!field) return;
+    if (isError) field.setAttribute('error', ''); else field.removeAttribute('error');
+  }
+
+  function newRoomCode() {
+    var out = '';
+    var buf = new Uint8Array(CODE_LENGTH);
+    window.crypto.getRandomValues(buf);
+    for (var i = 0; i < CODE_LENGTH; i++) out += CODE_ALPHABET.charAt(buf[i] % CODE_ALPHABET.length);
+    return out;
+  }
+
+  function normaliseCode(value) {
+    return (value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, CODE_LENGTH);
+  }
+
+  function setRoomCode(code) {
+    codeEl.value = code;
+    setFieldError(codeField, false);
+  }
+
+  function codeIsValid() {
+    return normaliseCode(codeEl.value).length === CODE_LENGTH;
+  }
+
+  codeEl.addEventListener('input', function () {
+    var caret = codeEl.selectionStart;
+    var clean = normaliseCode(codeEl.value);
+    if (clean !== codeEl.value) {
+      codeEl.value = clean;
+      try { codeEl.setSelectionRange(Math.min(caret, clean.length), Math.min(caret, clean.length)); } catch (e) {}
+    }
+    if (clean.length === CODE_LENGTH) setFieldError(codeField, false);
+  });
+
   byId('clearMsg').addEventListener('click', function () {
     messageEl.value = '';
     updateCounter();
@@ -1405,54 +1625,23 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     messageEl.focus();
   });
 
-  function setFieldError(field, isError) {
-    if (!field) return;
-    if (isError) field.setAttribute('error', ''); else field.removeAttribute('error');
-  }
-
-  var strengthLabel = byId('passHint');
-
-  /* five characters, as asked — the meter says plainly when that is weak */
-  function strengthOf(value) {
-    var len = value.length;
-    if (len < MIN_PASS) return 0;
-    if (len < 10) return 1;
-    if (len < 16) return 2;
-    if (len < 24) return 3;
-    return 4;
-  }
-  var strengthWords = ['Too short', 'Weak', 'Fair', 'Strong', 'Very strong'];
-
-  function describePassphrase(value) {
-    var len = value.length;
-    if (len === 0) return 'At least ' + MIN_PASS + ' characters — none yet.';
-    if (len < MIN_PASS) return 'At least ' + MIN_PASS + ' characters — ' + len + ' so far.';
-    if (len < 10) return 'Weak · ' + len + ' characters — a longer phrase is much safer.';
-    return strengthWords[strengthOf(value)] + ' · ' + len + ' characters';
-  }
-
-  passEl.addEventListener('input', function () {
-    var v = passEl.value;
-    strengthLabel.textContent = describePassphrase(v);
-    if (v.length >= MIN_PASS) setFieldError(passField, false);
-    if (confirmEl.value && confirmEl.value === v) setFieldError(confirmField, false);
+  byId('regenCode').addEventListener('click', function () {
+    setRoomCode(newRoomCode());
+    try { codeEl.focus(); } catch (e) {}
   });
 
-  confirmEl.addEventListener('input', function () {
-    if (confirmEl.value === passEl.value) setFieldError(confirmField, false);
-  });
+  setRoomCode(newRoomCode());
 
   /* reveal toggles */
   function wireReveal(button, input, icon) {
     button.addEventListener('click', function () {
       var shown = input.getAttribute('type') === 'text';
       input.setAttribute('type', shown ? 'password' : 'text');
-      button.setAttribute('aria-label', shown ? 'Show passphrase' : 'Hide passphrase');
+      button.setAttribute('aria-label', shown ? 'Show the code' : 'Hide the code');
       icon.setAttribute('icon', shown ? 'solar:eye-linear' : 'solar:eye-closed-linear');
       input.focus();
     });
   }
-  wireReveal(byId('revealPass'), passEl, byId('revealPass').querySelector('iconify-icon'));
   wireReveal(byId('revealUnlock'), byId('unlockPass'), byId('revealUnlock').querySelector('iconify-icon'));
 
   /* settings rows: clicking the text toggles its switch */
@@ -1491,11 +1680,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     if (!messageEl.value.trim()) { setFieldError(messageField, true); ok = false; }
     else setFieldError(messageField, false);
 
-    if (passEl.value.length < MIN_PASS) { setFieldError(passField, true); ok = false; }
-    else setFieldError(passField, false);
-
-    if (!confirmEl.value || confirmEl.value !== passEl.value) { setFieldError(confirmField, true); ok = false; }
-    else setFieldError(confirmField, false);
+    if (!codeIsValid()) { setFieldError(codeField, true); ok = false; }
+    else setFieldError(codeField, false);
     return ok;
   }
 
@@ -1525,7 +1711,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       hide: !!optHide.checked
     };
     var plaintext = messageEl.value;
-    var passphrase = passEl.value;
+    var passphrase = normaliseCode(codeEl.value);
 
     encryptMessage(plaintext, passphrase, meta).then(function (fragment) {
       var url;
@@ -1539,10 +1725,9 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       /* memory hygiene: the plaintext and passphrase leave the DOM now that
          the ciphertext exists */
       messageEl.value = '';
-      passEl.value = '';
-      confirmEl.value = '';
+      setRoomCode(newRoomCode());
       updateCounter();
-      showSuccess(url, meta);
+      showSuccess(url, meta, passphrase);
       busy = false;
       setEncryptBusy(false, 'Seal message');
     }).catch(function (err) {
@@ -1577,6 +1762,21 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     successMeta.appendChild(chip);
   }
 
+  function formatRemainingAgo(expiresAt) {
+    var ago = Math.max(1, Math.round(Date.now() / 1000 - expiresAt));
+    if (ago >= 3600) return Math.floor(ago / 3600) + 'h';
+    return Math.max(1, Math.round(ago / 60)) + 'm';
+  }
+
+  function formatRemaining(expiresAt) {
+    var totalMins = Math.round((expiresAt - Date.now() / 1000) / 60);
+    if (totalMins <= 0) return 'expired';
+    var hours = Math.floor(totalMins / 60);
+    var mins = totalMins % 60;
+    if (hours >= 1) return hours + 'h ' + (mins < 10 ? '0' + mins : mins) + 'm';
+    return mins + 'm';
+  }
+
   function formatDuration(seconds) {
     if (seconds < 60) return seconds + 's';
     return Math.round(seconds / 60) + ' min';
@@ -1584,9 +1784,11 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
   function paintSuccess(sealed) {
     var url = sealed.url, meta = sealed.meta;
+    byId('successCode').textContent = sealed.code || '------';
     linkOutput.value = url;
     byId('linkLength').textContent = url.length.toLocaleString('en-IN') + ' characters · payload in the #fragment';
     successMeta.textContent = '';
+    addChip('Expires in 12 hours', 'solar:clock-circle-linear');
     if (meta.burn) addChip('Burns after opening', 'solar:flame-linear');
     if (meta.timed) addChip('Closes in ' + formatDuration(meta.duration), 'solar:clock-circle-linear');
     if (meta.opens) addChip(meta.opens + ' opens only', 'solar:eye-closed-linear');
@@ -1595,8 +1797,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     byId('copyLabel2').textContent = 'Copy encrypted link';
   }
 
-  function showSuccess(url, meta) {
-    lastSealed = { url: url, meta: meta };
+  function showSuccess(url, meta, code) {
+    lastSealed = { url: url, meta: meta, code: code };
     paintSuccess(lastSealed);
     go('#/sealed');
   }
@@ -1641,6 +1843,11 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       }
     });
   }
+  byId('copyCodeBtn').addEventListener('click', function () {
+    var code = byId('successCode').textContent;
+    if (!code || code === '------') return;
+    copyText(code).then(function (ok) { toast(ok ? 'Room code copied.' : 'Copy blocked — select the code manually.'); });
+  });
   copyBtn.addEventListener('click', handleCopy);
   copyBtn2.addEventListener('click', handleCopy);
 
@@ -1685,10 +1892,12 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var bits = [];
     if (meta.burn) bits.push('burns after opening');
     if (meta.timed) bits.push('closes after ' + formatDuration(meta.duration));
-    if (parsed.payload.opens) bits.push('burns after ' + parsed.payload.opens + ' opens');
     if (meta.hide) bits.push('preview hidden');
-    if (bits.length) {
-      readerMetaText.textContent = 'The sender set this message to ' + bits.join(', ') + '.';
+    if (parsed.payload.opens) bits.push('burns after ' + parsed.payload.opens + ' opens');
+    var expiryLine = '';
+    if (parsed.payload.expiresAt) expiryLine = 'It expires in ' + formatRemaining(parsed.payload.expiresAt) + '.';
+    if (bits.length || expiryLine) {
+      readerMetaText.textContent = (bits.length ? 'The sender set this message to ' + bits.join(', ') + '. ' : '') + expiryLine;
       show(readerMeta);
     } else hide(readerMeta);
     if (parsed.payload.version === 1) {
@@ -1698,6 +1907,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   }
 
   var pendingFingerprint = '';
+  var lastUsedCode = '';
 
   function paintReader(parsed) {
     pendingPayload = parsed.payload;
@@ -1723,7 +1933,6 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     }
     setFieldError(byId('linkInputField'), false);
     pendingPayload = parsed.payload;
-    pendingFingerprint = parsed.fingerprint || '';
     applyPayloadMeta(parsed);
     return pendingPayload;
   }
@@ -1775,36 +1984,56 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       unlockPass.focus();
       return;
     }
-    setFieldError(unlockField, false);
     if (resolved.opens && opensUsed(pendingFingerprint) >= resolved.opens) {
       byId('burnedText').textContent = 'This message allowed ' + resolved.opens + ' opens and they are used up. It stays sealed.';
       setTab('receive');
       setReceiveState('burned');
       return;
     }
+    if (resolved.expired) {
+      byId('expiredText').textContent = 'Hush messages live for twelve hours. This one expired ' + formatRemainingAgo(resolved.expiresAt) + ' ago, so it stays sealed.';
+      setTab('receive');
+      setReceiveState('expired');
+      return;
+    }
+    setFieldError(unlockField, false);
     unlockBtn.disabled = true;
     unlockLabel.textContent = 'Decrypting…';
 
-    var passphrase = unlockPass.value;
+    var typed = unlockPass.value;
     var payload = pendingPayload;
+    /* a room code is stored uppercase; a legacy passphrase is used exactly as typed,
+       so try the typed value first and fall back to the normalised form once */
+    var normalised = typed.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-    decryptMessage(payload, passphrase).then(function (text) {
+    function succeed(text) {
       failedAttempts = 0;
+      lastUsedCode = typed;
       if (payload.opens) countOpen(pendingFingerprint);
       unlockBtn.disabled = false;
       unlockLabel.textContent = 'Open message';
       unlockPass.value = '';
       showReading(text, payload.meta);
-    }).catch(function (err) {
+    }
+
+    function fail(err) {
       var name = err && err.name ? err.name : '';
       unlockBtn.disabled = false;
       unlockLabel.textContent = 'Open message';
       setFieldError(unlockField, true);
-      if (name === 'OperationError') toast('Wrong passphrase — the message stayed sealed.');
+      if (name === 'OperationError') toast('That code doesn’t open this message — it stayed sealed.');
       else if (name === 'NotSupportedError') toast('This browser can’t run the cipher used here.');
       else toast('Could not decrypt this message.');
       startBackoff();
       if (window.console && console.warn) console.warn('Hush decryption error:', name);
+    }
+
+    decryptMessage(payload, typed).then(succeed).catch(function (err) {
+      if (normalised && normalised !== typed) {
+        decryptMessage(payload, normalised).then(succeed).catch(fail);
+      } else {
+        fail(err);
+      }
     });
   }
 
@@ -1846,7 +2075,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var bits = [];
     if (meta.burn) bits.push('burns after opening');
     if (meta.timed) bits.push('session ' + formatDuration(meta.duration));
-    paperMeta.textContent = 'Read locally · nothing was uploaded' + (bits.length ? ' · ' + bits.join(' · ') : '');
+    paperMeta.textContent = 'Read locally · nothing was uploaded' + (bits.length ? ' · ' + bits.join(' · ') : '')
+      + (pendingPayload && pendingPayload.expiresAt ? ' · expires in ' + formatRemaining(pendingPayload.expiresAt) : '');
     paperNote.textContent = (meta.burn || meta.timed)
       ? 'This view clears itself when the timer runs out. Copy anything you need before then.'
       : 'Clearing this view removes the text from this tab.';
@@ -1920,9 +2150,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   function paintReactions() {
     var mine = getReactions();
     Array.prototype.forEach.call(byId('reactionBar').querySelectorAll('.reaction'), function (btn) {
-      var on = mine.indexOf(btn.getAttribute('data-emoji')) !== -1;
-      btn.classList.toggle('is-on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-on', mine.indexOf(btn.getAttribute('data-emoji')) !== -1);
+      btn.setAttribute('aria-pressed', mine.indexOf(btn.getAttribute('data-emoji')) !== -1 ? 'true' : 'false');
     });
   }
 
@@ -1937,7 +2166,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     });
   });
 
-  /* ---- reply: quote the message into the composer ---- */
+  /* ---- reply: quote the message, reuse the code that opened it ---- */
   function replyToMessage() {
     var text = decryptedText || '';
     var quoted = text.split('\n').map(function (line) { return '> ' + line; }).join('\n');
@@ -1946,6 +2175,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     setTab('send');
     go('#/');
     messageEl.value = lead + quoted + '\n\n';
+    if (lastUsedCode) setRoomCode(lastUsedCode);
     updateCounter();
     autosizeMessage();
     toast('Reply drafted. Seal it and send the new link back.');
@@ -1991,8 +2221,8 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     Array.prototype.forEach.call(byId('opensChips').querySelectorAll('.preset'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-opens') === '50'); });
     durationBlock.classList.remove('show');
     updateCounter();
-    [messageField, passField, confirmField, unlockField].forEach(function (f) { setFieldError(f, false); });
-    strengthLabel.textContent = describePassphrase('');
+    [messageField, codeField, unlockField].forEach(function (f) { setFieldError(f, false); });
+    setRoomCode(newRoomCode());
     pendingPayload = null;
     byId('linkInput').value = '';
     byId('unlockPass').value = '';
@@ -2017,7 +2247,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     messageBody.textContent = '';
     paperBody.classList.remove('is-locked');
     revealOverlay.classList.remove('show');
-    pendingPayload = null;
+    /* the ciphertext stays loaded, so reopening only needs the code again */
     byId('unlockPass').value = '';
     setReceiveState('idle');
     hide(readerMeta);
@@ -2039,6 +2269,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   byId('readingNew').addEventListener('click', closeReading);
   byId('burnedNew').addEventListener('click', openReceive);
   byId('brokenBack').addEventListener('click', openReceive);
+  byId('expiredNew').addEventListener('click', startNewMessage);
   byId('brandLink').addEventListener('click', function (event) {
     event.preventDefault();
     if (receiveState === 'reading') burnMessage('You left the message.');
@@ -2111,13 +2342,255 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     }
     paintReader(parsed);
     setTab('receive');
-    setReceiveState('idle');
-    render('home', { focus: 'unlockPass' });
+    if (parsed.payload.expired) {
+      byId('expiredText').textContent = 'Hush messages live for twelve hours. This one expired ' + formatRemainingAgo(parsed.payload.expiresAt) + ' ago, so it stays sealed.';
+      setReceiveState('expired');
+      render('home', { focus: 'expiredNew' });
+    } else {
+      setReceiveState('idle');
+      render('home', { focus: 'unlockPass' });
+    }
   }
 
   window.addEventListener('popstate', renderRoute);
   window.addEventListener('hashchange', renderRoute);
 
+  /* ---------------- file rooms: serverless WebRTC ---------------- */
+  var FILE_CHUNK = 16 * 1024;
+  var room = { pc: null, dc: null, file: null, key: null, code: '', chunks: [], got: 0, size: 0, name: '', type: '', queue: Promise.resolve() };
+
+  function formatBytes(n) {
+    if (!n && n !== 0) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  async function packSdp(sdp) {
+    var bytes = new TextEncoder().encode(sdp);
+    if (window.CompressionStream) {
+      try {
+        var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+        var buf = await new Response(stream).arrayBuffer();
+        return 'gz.' + bytesToB64u(new Uint8Array(buf));
+      } catch (e) {}
+    }
+    return 'raw.' + bytesToB64u(bytes);
+  }
+
+  async function unpackSdp(packed) {
+    var dot = packed.indexOf('.');
+    if (dot < 0) throw new Error('bad-sdp');
+    var kind = packed.slice(0, dot);
+    var bytes = b64uToBytes(packed.slice(dot + 1));
+    if (kind === 'raw') return new TextDecoder().decode(bytes);
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var buf = await new Response(stream).arrayBuffer();
+    return new TextDecoder().decode(buf);
+  }
+
+  function waitForIce(pc) {
+    return new Promise(function (resolve) {
+      if (pc.iceGatheringState === 'complete') return resolve();
+      var settled = false;
+      function finish() { if (!settled) { settled = true; resolve(); } }
+      pc.addEventListener('icegatheringstatechange', function () {
+        if (pc.iceGatheringState === 'complete') finish();
+      });
+      window.setTimeout(finish, 3500);
+    });
+  }
+
+  function setSendLabel(text) { byId('sendLabel').textContent = text; }
+  function setRecvLabel(text) { byId('recvLabel').textContent = text; }
+  function setSendProgress(done, total) {
+    byId('sendBar').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+    setSendLabel('Sending ' + formatBytes(done) + ' of ' + formatBytes(total));
+  }
+  function setRecvProgress(done, total) {
+    byId('recvBar').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+    setRecvLabel('Receiving ' + formatBytes(done) + (total ? ' of ' + formatBytes(total) : ''));
+  }
+
+  function closeRoom() {
+    try { if (room.dc) room.dc.close(); } catch (e) {}
+    try { if (room.pc) room.pc.close(); } catch (e) {}
+    room.pc = null; room.dc = null; room.key = null; room.chunks = []; room.got = 0;
+  }
+
+  function showQr(text) {
+    var box = byId('qrBox');
+    box.textContent = '';
+    box.hidden = true;
+    if (typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'L');
+      qr.addData(text);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      box.hidden = false;
+    } catch (e) {
+      var note = document.createElement('p');
+      note.className = 'qr-note';
+      note.textContent = 'Too long for a QR code — copy the invitation instead.';
+      box.appendChild(note);
+      box.hidden = false;
+    }
+  }
+
+  async function createRoom() {
+    if (!window.RTCPeerConnection) { toast('This browser has no WebRTC.'); return; }
+    var file = byId('fileInput').files[0];
+    if (!file) { toast('Choose a file first.'); return; }
+    closeRoom();
+    room.file = file;
+    room.code = newRoomCode();
+    room.key = await window.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+    var rawKey = new Uint8Array(await window.crypto.subtle.exportKey('raw', room.key));
+
+    var pc = new RTCPeerConnection({ iceServers: [] });
+    room.pc = pc;
+    var dc = pc.createDataChannel('file', { ordered: true });
+    dc.binaryType = 'arraybuffer';
+    room.dc = dc;
+    dc.onopen = function () { setSendLabel('Connected — sending…'); startSending(); };
+    dc.onerror = function () { setSendLabel('Connection error.'); };
+
+    var offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await waitForIce(pc);
+    var invite = 'NNF1|' + room.code + '|' + bytesToB64u(rawKey) + '|' + await packSdp(pc.localDescription.sdp);
+
+    byId('roomStage').hidden = false;
+    byId('answerStageSend').hidden = false;
+    byId('roomCodeOut').textContent = room.code;
+    byId('offerText').value = invite;
+    byId('fileMeta').textContent = file.name + ' · ' + formatBytes(file.size);
+    showQr(invite);
+    setSendLabel('Waiting for the other device…');
+  }
+
+  async function startSending() {
+    var dc = room.dc, file = room.file, key = room.key;
+    dc.send(JSON.stringify({ t: 'meta', name: file.name, size: file.size, type: file.type }));
+    var offset = 0;
+    while (offset < file.size) {
+      if (dc.bufferedAmount > 2 * 1024 * 1024) {
+        await new Promise(function (r) { window.setTimeout(r, 40); });
+        continue;
+      }
+      var buf = await file.slice(offset, offset + FILE_CHUNK).arrayBuffer();
+      var iv = window.crypto.getRandomValues(new Uint8Array(12));
+      var ct = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, buf);
+      var out = new Uint8Array(12 + ct.byteLength);
+      out.set(iv, 0);
+      out.set(new Uint8Array(ct), 12);
+      dc.send(out.buffer);
+      offset += FILE_CHUNK;
+      setSendProgress(Math.min(offset, file.size), file.size);
+    }
+    dc.send(JSON.stringify({ t: 'done' }));
+    setSendLabel('Sent ' + formatBytes(file.size) + ' · the room closes when you leave.');
+  }
+
+  async function acceptAnswer() {
+    var text = byId('answerInput').value.trim();
+    if (!text) { toast('Paste the reply first.'); return; }
+    var parts = text.split('|');
+    if (parts[0] !== 'NNA1' || !parts[1]) { toast('That doesn’t look like a reply.'); return; }
+    try {
+      await room.pc.setRemoteDescription({ type: 'answer', sdp: await unpackSdp(parts.slice(1).join('|')) });
+      setSendLabel('Connected — starting…');
+    } catch (e) {
+      toast('Could not use that reply.');
+    }
+  }
+
+  async function joinRoom() {
+    if (!window.RTCPeerConnection) { toast('This browser has no WebRTC.'); return; }
+    var text = byId('inviteInput').value.trim();
+    if (!text) { toast('Paste an invitation first.'); return; }
+    var parts = text.split('|');
+    if (parts[0] !== 'NNF1' || parts.length < 4) { toast('That doesn’t look like a Hush invitation.'); return; }
+    closeRoom();
+    try {
+      room.code = parts[1];
+      room.key = await window.crypto.subtle.importKey('raw', b64uToBytes(parts[2]), { name: 'AES-GCM' }, false, ['decrypt']);
+      var sdp = await unpackSdp(parts.slice(3).join('|'));
+      var pc = new RTCPeerConnection({ iceServers: [] });
+      room.pc = pc;
+      pc.ondatachannel = function (ev) { wireReceiver(ev.channel); };
+      await pc.setRemoteDescription({ type: 'offer', sdp: sdp });
+      var answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      await waitForIce(pc);
+      byId('answerText').value = 'NNA1|' + await packSdp(pc.localDescription.sdp);
+      byId('answerStage').hidden = false;
+      setRecvLabel('Room ' + room.code + ' · waiting for the sender…');
+    } catch (e) {
+      toast('That invitation is damaged.');
+    }
+  }
+
+  function wireReceiver(dc) {
+    room.dc = dc;
+    dc.binaryType = 'arraybuffer';
+    dc.onmessage = function (ev) {
+      if (typeof ev.data === 'string') {
+        try {
+          var msg = JSON.parse(ev.data);
+          if (msg.t === 'meta') {
+            room.name = msg.name; room.size = msg.size; room.type = msg.type;
+            setRecvLabel('Receiving ' + msg.name + '…');
+          } else if (msg.t === 'done') {
+            finishReceive();
+          }
+        } catch (e) {}
+        return;
+      }
+      var data = ev.data;
+      room.queue = room.queue.then(async function () {
+        var bytes = new Uint8Array(data);
+        var pt = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, room.key, bytes.slice(12));
+        room.chunks.push(pt);
+        room.got += pt.byteLength;
+        setRecvProgress(room.got, room.size || room.got);
+      }).catch(function () {
+        setRecvLabel('A chunk failed to decrypt — transfer stopped.');
+      });
+    };
+  }
+
+  function finishReceive() {
+    var blob = new Blob(room.chunks, { type: room.type || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = room.name || 'hush-file';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    setRecvLabel('Received ' + formatBytes(blob.size) + ' — saved to your downloads.');
+    byId('recvNote').textContent = 'Nothing was uploaded: the bytes came straight from the other device.';
+  }
+
+  byId('pickFileBtn').addEventListener('click', function () { byId('fileInput').click(); });
+  byId('fileInput').addEventListener('change', function () {
+    var file = byId('fileInput').files[0];
+    byId('fileMeta').textContent = file ? file.name + ' · ' + formatBytes(file.size) : 'No file chosen';
+    byId('roomStage').hidden = true;
+    byId('answerStageSend').hidden = true;
+  });
+  byId('createRoomBtn').addEventListener('click', createRoom);
+  byId('acceptAnswerBtn').addEventListener('click', acceptAnswer);
+  byId('joinRoomBtn').addEventListener('click', joinRoom);
+  byId('copyOfferBtn').addEventListener('click', function () {
+    copyText(byId('offerText').value).then(function (ok) { toast(ok ? 'Invitation copied.' : 'Copy blocked — select the text instead.'); });
+  });
+  byId('copyAnswerBtn').addEventListener('click', function () {
+    copyText(byId('answerText').value).then(function (ok) { toast(ok ? 'Reply copied.' : 'Copy blocked — select the text instead.'); });
+  });
 
   /* ---------------- scanner ---------------- */
   var scanFab = byId('scanFab');
@@ -2273,6 +2746,14 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     var value = (text || '').trim();
     if (!value) return;
     stopScanner();
+    if (value.indexOf('NNF1|') === 0) {
+      setTab('receive');
+      byId('inviteInput').value = value;
+      go('#/receive', { replace: true });
+      joinRoom();
+      return;
+    }
+    if (value.indexOf('NNA1|') === 0) { toast('That is a reply — paste it on the sending device.'); return; }
     var at = value.indexOf('#vp');
     if (at >= 0) {
       var hash = value.slice(at);

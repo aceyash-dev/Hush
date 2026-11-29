@@ -4,7 +4,7 @@ Messages from the void. Send it. Burn it. Forget it.
 
 Formerly Nullnote. Links sealed before the rename still open, because the protocol strings and payload versions were left untouched.
 
-Your message is sealed in the browser (PBKDF2-SHA-256, 600k rounds, then AES-256-GCM), shared as a link, and the passphrase travels separately. Nothing is sent to a server.
+Your message is sealed in the browser (PBKDF2-SHA-256, 600k rounds, then AES-256-GCM), shared as a link, and the room code travels separately. Nothing is sent to a server.
 
 Every message expires 12 hours after sealing. The expiry is bound into the encryption, so a link can't be edited to extend it. Links made by VOIDPOST v1 and v2 still open, but they have no expiry.
 
@@ -14,7 +14,7 @@ Every message expires 12 hours after sealing. The expiry is bound into the encry
 
 **Burn rules.** A message can carry a session length (5 / 15 / 30 / 60 minutes) and an open budget (10 / 50 / 100 opens). Both are authenticated, so a link cannot be edited to relax them. The session length is enforced by the reading view; the open budget is counted in this browser's storage, which means it is shared by every reader who opens the message on the same device — not across devices. A real cross-device counter would need server state, which Hush deliberately does not have.
 
-Payload v3 (`#vp3.…`) carries the open budget in authenticated data. v1 (`#vp1.`) and v2 (`#vp2.`) links still open; the older ones predate the open budget, and have none.
+Payload v4 (`#vp4.…`) carries the expiry and open budget in authenticated data. v3 (`#vp3.…`) links still open — including ones sealed by v2.3/v2.4, which authenticated the open budget instead of the expiry; both forms are tried. v1 (`#vp1.`) and v2 (`#vp2.`) links still open; the older ones predate the open budget, and have none.
 
 ## Run
 
@@ -29,7 +29,8 @@ Open `index.html` in a current browser, or serve the folder over https (GitHub P
 
 ## Features
 
-- 5-word minimum passphrase, with a generator that copies to the clipboard
+- 6-character room codes, generated for you; never added to the link, never leaves the page
+- File rooms: device-to-device file transfer over WebRTC (no server, no ICE servers); invitations travel as `NNF1` text you paste to the recipient
 - 12-hour expiry with a live countdown in the reader
 - Burn after opening, timed sessions, hidden preview
 - Clears the open message if the tab is in the background for a minute
