@@ -10,7 +10,7 @@ Every message expires 12 hours after sealing. The expiry is bound into the encry
 
 **Honest limit:** there is no server, so Nullnote cannot delete a link that someone has already copied. The 12-hour rule and burn are enforced by the app.
 
-**Scanning.** The Receive tab carries a scanner button: point the camera at a Hush QR code and it opens the message link. Decoding uses the browser's `BarcodeDetector` where it exists and falls back to jsQR (loaded on first use, SRI-pinned).
+**Scanning.** The Receive tab carries a scanner button: point the camera at a Hush QR code and it opens the message link. Decoding uses the browser's `BarcodeDetector` where it exists and falls back to jsQR (loaded on first use, SRI-pinned). The camera needs a secure context (https or localhost); where live camera access is unavailable, the scanner sheet offers a photo fallback — a still image needs no camera permission, so it also works on `file://`.
 
 **Burn rules.** A message can carry a session length (5 / 15 / 30 / 60 minutes) and an open budget (10 / 50 / 100 opens). Both are authenticated, so a link cannot be edited to relax them. The session length is enforced by the reading view; the open budget is counted in this browser's storage, which means it is shared by every reader who opens the message on the same device — not across devices. A real cross-device counter would need server state, which Hush deliberately does not have.
 
@@ -35,6 +35,8 @@ Open `index.html` in a current browser, or serve the folder over https (GitHub P
 - Clears the open message if the tab is in the background for a minute
 - Clear draft, copy message, share link, Esc to close, Ctrl/Cmd+Enter to seal
 - Remembers delivery settings and dark/light theme
+- Reply from the reader, with the message quoted and your reactions carried over; reactions are stored per message on this device only
+- Photo scanner fallback, collapsing scan button, clear-draft button, auto-growing composer
 
 ## Icons and components
 

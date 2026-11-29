@@ -160,7 +160,9 @@ h1,h2,h3,h4,p{margin:0}
 img,svg{display:block}
 iconify-icon{display:inline-block;vertical-align:middle;flex:none}
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--md-sys-color-primary);outline-offset:3px;border-radius:12px}
-m3e-form-field :where(input,textarea,select):focus-visible{outline:none}
+m3e-form-field :where(input,textarea,select):focus-visible,
+#message:focus-visible,.share-text:focus-visible{outline:none}
+m3e-form-field:focus-within{--focus-ring:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip-link{position:absolute;left:50%;top:-64px;transform:translateX(-50%);z-index:200;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);padding:10px 18px;border-radius:0 0 14px 14px;font-size:.84rem;font-weight:600;text-decoration:none;transition:top .2s}
 .skip-link:focus{top:0}
@@ -281,9 +283,13 @@ m3e-form-field + m3e-form-field{margin-top:16px}
 .field-gap{margin-top:16px}
 #message{width:100%;max-width:100%;min-height:150px;resize:vertical;font-family:inherit;font-size:1rem;line-height:1.6}
 m3e-form-field input,m3e-form-field textarea,m3e-form-field select{font-size:1rem}
-.counter{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.76rem;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums}
-.counter .left{display:inline-flex;align-items:center;gap:6px}
-.counter .left iconify-icon{color:var(--md-sys-color-primary)}
+.counter{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.76rem;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums;white-space:nowrap}
+.counter .left{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.counter .left iconify-icon{color:var(--md-sys-color-primary);flex:none}
+.counter .right{display:inline-flex;align-items:center;gap:10px;flex:none}
+@media (max-width:560px){.counter .left{display:none}.counter{justify-content:flex-end}}
+.clear-msg{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 2px;font-family:inherit;font-size:.76rem;font-weight:600;color:var(--md-sys-color-on-surface-variant);cursor:pointer;border-radius:8px}
+.clear-msg:hover{color:var(--md-sys-color-on-surface)}
 .counter.is-near #countText{color:var(--md-sys-color-tertiary);font-weight:600}
 .counter.is-max #countText{color:var(--md-sys-color-error);font-weight:700}
 
@@ -358,7 +364,17 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .reveal-overlay.show{display:grid}
 .reveal-overlay .inner{text-align:center;padding:20px;max-width:290px}
 .reveal-overlay p{font-size:.85rem;color:var(--md-sys-color-on-surface-variant);margin-bottom:14px}
-.paper-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.reaction-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.reaction{
+  min-width:44px;height:40px;padding:0 10px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--md-sys-color-outline-variant);background:var(--md-sys-color-surface);
+  font-size:1.05rem;line-height:1;transition:transform .2s cubic-bezier(.2,.9,.2,1), background .2s, border-color .2s;
+}
+.reaction:hover{background:var(--md-sys-color-surface-container)}
+.reaction:active{transform:scale(.92)}
+.reaction.is-on{background:var(--md-sys-color-primary-container);border-color:var(--md-sys-color-primary);transform:scale(1.04)}
+.paper-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.paper-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .paper-note{font-size:.78rem;color:var(--md-sys-color-on-surface-variant);max-width:36ch;line-height:1.5}
 
 /* ---------- burned / broken ---------- */
@@ -398,15 +414,21 @@ m3e-assist-chip iconify-icon{color:var(--md-sys-color-primary)}
 .scan-stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
 #scanVideo{width:100%;height:100%;object-fit:cover;display:block}
 .scan-frame{position:absolute;inset:16%;border-radius:16px;border:2px solid rgba(255,255,255,.75);box-shadow:0 0 0 999px rgba(0,0,0,.28)}
-.scan-status{font-size:.84rem;color:var(--md-sys-color-on-surface-variant);margin-top:12px;text-align:center}
+.scan-status{font-size:.84rem;color:var(--md-sys-color-on-surface-variant);margin:12px 0;text-align:center;line-height:1.5}
+.scan-actions{display:flex;justify-content:center}
 .scan-fab{
   position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:85;
-  width:52px;height:52px;border-radius:18px;display:grid;place-items:center;cursor:pointer;
+  height:52px;padding:0 18px 0 15px;border-radius:18px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+  font-family:inherit;font-size:.92rem;font-weight:650;letter-spacing:-.005em;white-space:nowrap;
+  overflow:hidden;max-width:220px;
   background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
   border:0;box-shadow:0 14px 30px -14px rgba(23,22,20,.55);
   transition:transform .25s cubic-bezier(.2,.9,.2,1), opacity .2s;
 }
 .scan-fab[hidden]{display:none}
+.scan-fab-label{transition:max-width .34s cubic-bezier(.2,.9,.2,1), opacity .24s ease, margin .3s ease;max-width:80px;opacity:1}
+.scan-fab.is-collapsed{max-width:52px;padding:0 15px}
+.scan-fab.is-collapsed .scan-fab-label{max-width:0;opacity:0;margin-left:-9px}
 .scan-fab:active{transform:scale(.94)}
 @media (min-width:1024px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:440px;border-radius:26px;bottom:24px;border-bottom:1px solid var(--md-sys-color-outline-variant)}
 @keyframes sheetUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}}
@@ -477,7 +499,13 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                 <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Write what you can’t say out loud…" spellcheck="true"></textarea>
                 <div slot="hint" class="counter" id="counter">
                   <span class="left"><iconify-icon icon="solar:shield-check-linear" width="14" height="14" aria-hidden="true"></iconify-icon>AES-256-GCM, in this tab</span>
-                  <span id="countText">0 / 4000</span>
+                  <span class="right">
+                    <button class="clear-msg" id="clearMsg" type="button" aria-label="Clear the message" hidden>
+                      <iconify-icon icon="solar:close-circle-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+                      Clear
+                    </button>
+                    <span id="countText">0 / 4000</span>
+                  </span>
                 </div>
                 <span slot="error" id="messageError">Write something before encrypting.</span>
               </m3e-form-field>
@@ -697,12 +725,27 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
                   </div>
                 </div>
 
+                <div class="reaction-bar" id="reactionBar" role="group" aria-label="React to this message">
+                  <button class="reaction" type="button" data-emoji="👍" aria-label="React with thumbs up">👍</button>
+                  <button class="reaction" type="button" data-emoji="❤️" aria-label="React with a heart">❤️</button>
+                  <button class="reaction" type="button" data-emoji="😂" aria-label="React with laughter">😂</button>
+                  <button class="reaction" type="button" data-emoji="😮" aria-label="React with surprise">😮</button>
+                  <button class="reaction" type="button" data-emoji="😢" aria-label="React with sadness">😢</button>
+                  <button class="reaction" type="button" data-emoji="🔥" aria-label="React with fire">🔥</button>
+                </div>
+
                 <div class="paper-foot">
                   <p class="paper-note" id="paperNote">Clearing this view removes the text from this tab.</p>
-                  <m3e-button variant="outlined" id="burnBtn" type="button">
-                    <iconify-icon slot="icon" icon="solar:flame-linear" width="18" height="18"></iconify-icon>
-                    Burn message
-                  </m3e-button>
+                  <div class="paper-actions">
+                    <m3e-button variant="text" id="replyBtn" type="button">
+                      <iconify-icon slot="icon" icon="solar:reply-linear" width="18" height="18"></iconify-icon>
+                      Reply
+                    </m3e-button>
+                    <m3e-button variant="outlined" id="burnBtn" type="button">
+                      <iconify-icon slot="icon" icon="solar:flame-linear" width="18" height="18"></iconify-icon>
+                      Burn
+                    </m3e-button>
+                  </div>
                 </div>
               </div>
             </m3e-card>
@@ -814,7 +857,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
         <div class="footer-inner">
           <p>Hush encrypts in your browser and keeps nothing. There is no server to subpoena, and no way to recover a lost passphrase.</p>
           <div class="footer-actions">
-            <span class="build" id="buildStamp">v2.3.0 · 2026-11-29 IST</span>
+            <span class="build" id="buildStamp">v2.4.0 · 2026-11-29 IST</span>
           </div>
         </div>
       </div>
@@ -865,7 +908,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     </div>
   </div>
 
-  <a class="sheet-link" id="sourceLink" href="https://github.com/aceyash-dev/Hush" target="_blank" rel="noopener noreferrer">
+  <a class="sheet-link" id="sourceLink" href="https://github.com/aceyash-dev/Hush" rel="noopener noreferrer">
     <iconify-icon icon="solar:code-square-linear" width="18" height="18" aria-hidden="true"></iconify-icon>
     View source
     <iconify-icon icon="solar:arrow-right-up-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
@@ -883,15 +926,23 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     </m3e-icon-button>
   </header>
   <div class="scan-stage">
-    <video id="scanVideo" playsinline muted></video>
+    <video id="scanVideo" playsinline muted autoplay></video>
     <div class="scan-frame" aria-hidden="true"></div>
   </div>
   <p class="scan-status" id="scanStatus">Point the camera at a Hush code.</p>
+  <div class="scan-actions">
+    <input type="file" id="scanPhoto" accept="image/*" capture="environment" class="sr-only">
+    <m3e-button variant="outlined" id="scanPhotoBtn" type="button">
+      <iconify-icon slot="icon" icon="solar:gallery-linear" width="18" height="18"></iconify-icon>
+      Use a photo instead
+    </m3e-button>
+  </div>
 </section>
 
 <!-- scanner fab -->
 <button class="scan-fab" id="scanFab" type="button" aria-label="Scan a code" hidden>
-  <iconify-icon icon="solar:qr-code-linear" width="24" height="24" aria-hidden="true"></iconify-icon>
+  <iconify-icon icon="solar:qr-code-linear" width="22" height="22" aria-hidden="true"></iconify-icon>
+  <span class="scan-fab-label" id="scanFabLabel">Scan</span>
 </button>
 
 <m3e-snackbar id="snackbar" dismissible duration="3600"></m3e-snackbar>
@@ -1043,13 +1094,19 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   /* ---------------- build info ---------------- */
   var BUILD = {
     sha: '064be16',
-    title: 'Hush v2.3 — settings sheet, QR scanner, burn presets (5/15/30/60 min, 10/50/100 opens), payload v3',
+    title: 'Hush v2.4 — reactions, reply with quoted message, photo scanner fallback, payload v3',
     date: '2026-11-29 IST',
     repo: 'https://github.com/aceyash-dev/Hush'
   };
 
   byId('buildLine').textContent = BUILD.sha + ' · ' + BUILD.date + ' · ' + BUILD.title;
   byId('sourceLink').href = BUILD.repo;
+  byId('sourceLink').addEventListener('click', function (event) {
+    event.preventDefault();
+    var win = null;
+    try { win = window.open(BUILD.repo, '_blank', 'noopener'); } catch (e) {}
+    if (!win) { try { window.location.href = BUILD.repo; } catch (e) { toast('Could not open the source link.'); } }
+  });
 
   /* ---------------- snackbar ---------------- */
   var snackbar = byId('snackbar');
@@ -1318,8 +1375,17 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   var presetOpens = 50;
   var busy = false;
 
+  function autosizeMessage() {
+    if (!messageEl) return;
+    messageEl.style.height = 'auto';
+    var max = Math.round(window.innerHeight * 0.5);
+    messageEl.style.height = Math.min(Math.max(messageEl.scrollHeight, 150), max) + 'px';
+  }
+
   function updateCounter() {
     var len = messageEl.value.length;
+    var clearBtn = byId('clearMsg');
+    if (clearBtn) clearBtn.hidden = len === 0;
     countText.textContent = len + ' / ' + MAX_CHARS;
     counter.classList.toggle('is-near', len > MAX_CHARS * 0.85 && len < MAX_CHARS);
     counter.classList.toggle('is-max', len >= MAX_CHARS);
@@ -1327,7 +1393,16 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
   updateCounter();
   messageEl.addEventListener('input', function () {
     updateCounter();
+    autosizeMessage();
     if (messageEl.value.trim()) setFieldError(messageField, false);
+  });
+
+  byId('clearMsg').addEventListener('click', function () {
+    messageEl.value = '';
+    updateCounter();
+    autosizeMessage();
+    setFieldError(messageField, false);
+    messageEl.focus();
   });
 
   function setFieldError(field, isError) {
@@ -1778,6 +1853,7 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
 
     setTab('receive');
     setReceiveState('reading');
+    paintReactions();
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 
     if (meta.hide) {
@@ -1833,6 +1909,51 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     if (pendingPayload) startTimers(pendingPayload.meta);
     try { messageBody.focus({ preventScroll: true }); } catch (e) {}
   });
+
+  /* ---- reactions: stored per message on this device ---- */
+  function reactionKey() { return 'hush.react.' + pendingFingerprint; }
+
+  function getReactions() {
+    try { return JSON.parse(localStorage.getItem(reactionKey()) || '[]') || []; } catch (e) { return []; }
+  }
+
+  function paintReactions() {
+    var mine = getReactions();
+    Array.prototype.forEach.call(byId('reactionBar').querySelectorAll('.reaction'), function (btn) {
+      var on = mine.indexOf(btn.getAttribute('data-emoji')) !== -1;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(byId('reactionBar').querySelectorAll('.reaction'), function (btn) {
+    btn.addEventListener('click', function () {
+      var emoji = btn.getAttribute('data-emoji');
+      var mine = getReactions();
+      var at = mine.indexOf(emoji);
+      if (at === -1) mine.push(emoji); else mine.splice(at, 1);
+      try { localStorage.setItem(reactionKey(), JSON.stringify(mine)); } catch (e) {}
+      paintReactions();
+    });
+  });
+
+  /* ---- reply: quote the message into the composer ---- */
+  function replyToMessage() {
+    var text = decryptedText || '';
+    var quoted = text.split('\n').map(function (line) { return '> ' + line; }).join('\n');
+    var reactions = getReactions();
+    var lead = reactions.length ? 'Reacted ' + reactions.join('') + '\n\n' : '';
+    setTab('send');
+    go('#/');
+    messageEl.value = lead + quoted + '\n\n';
+    updateCounter();
+    autosizeMessage();
+    toast('Reply drafted. Seal it and send the new link back.');
+    try { messageEl.focus({ preventScroll: false }); } catch (e) {}
+    messageEl.setSelectionRange(messageEl.value.length, messageEl.value.length);
+  }
+
+  byId('replyBtn').addEventListener('click', replyToMessage);
 
   function burnMessage(reason) {
     clearTimers();
@@ -2028,22 +2149,72 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     scanFab.hidden = !show;
   }
 
+  function scanMessage(text) {
+    scanStatus.textContent = text;
+  }
+
   async function openScanner() {
     openSheet(scanSheet, scanScrim);
-    scanStatus.textContent = 'Point the camera at a Hush code.';
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      scanStatus.textContent = 'This browser has no camera access — paste the code instead.';
+    scanMessage('Starting the camera…');
+    if (!window.isSecureContext) {
+      scanMessage('The camera needs https. Open Hush over https, or use a photo below.');
       return;
     }
-    try {
-      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-    } catch (e) {
-      scanStatus.textContent = 'Camera blocked — allow access, or paste the code instead.';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      scanMessage('This browser exposes no camera here. Use a photo below.');
+      return;
+    }
+    var attempts = [{ video: { facingMode: { ideal: 'environment' } }, audio: false }, { video: true, audio: false }];
+    var lastError = null;
+    for (var i = 0; i < attempts.length; i++) {
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia(attempts[i]);
+        break;
+      } catch (err) {
+        lastError = err;
+      }
+    }
+    if (!scanStream) {
+      var name = (lastError && lastError.name) || '';
+      if (name === 'NotAllowedError') scanMessage('Camera permission was refused. Allow it in the browser, or use a photo below.');
+      else if (name === 'NotFoundError' || name === 'OverconstrainedError') scanMessage('No camera found. Use a photo below.');
+      else if (name === 'NotReadableError') scanMessage('The camera is busy in another app. Use a photo below.');
+      else scanMessage('Camera unavailable' + (name ? ' (' + name + ')' : '') + '. Use a photo below.');
       return;
     }
     scanVideo.srcObject = scanStream;
     try { await scanVideo.play(); } catch (e) {}
+    scanMessage('Point the camera at a Hush code.');
     startDecoding();
+  }
+
+  /* A still photo needs no camera permission, so this path works even where
+     getUserMedia is blocked (file://, some embedded browsers). */
+  async function scanFromFile(file) {
+    if (!file) return;
+    scanMessage('Reading the photo…');
+    try {
+      if (!window.jsQR) await loadJsQr();
+    } catch (e) {
+      scanMessage('The decoder could not load. Paste the code instead.');
+      return;
+    }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      var ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      var data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      var found = window.jsQR ? window.jsQR(data.data, canvas.width, canvas.height, { inversionAttempts: 'attemptBoth' }) : null;
+      URL.revokeObjectURL(url);
+      if (found && found.data) handleScan(found.data);
+      else scanMessage('No Hush code in that photo. Try a sharper one.');
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); scanMessage('That image could not be read.'); };
+    img.src = url;
   }
 
   function startDecoding() {
@@ -2113,6 +2284,12 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
     toast('That is not a Hush code.');
   }
 
+  byId('scanPhotoBtn').addEventListener('click', function () { byId('scanPhoto').click(); });
+  byId('scanPhoto').addEventListener('change', function (event) {
+    var file = event.target.files && event.target.files[0];
+    scanFromFile(file);
+    event.target.value = '';
+  });
   scanFab.addEventListener('click', openScanner);
   byId('scanClose').addEventListener('click', stopScanner);
   scanScrim.addEventListener('click', stopScanner);
@@ -2168,7 +2345,10 @@ m3e-snackbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-are
       unlockBtn.disabled = true;
     }
     var topbar = byId('topbar');
-    var onScroll = function () { topbar.classList.toggle('is-condensed', window.scrollY > 28); };
+    var onScroll = function () {
+      topbar.classList.toggle('is-condensed', window.scrollY > 28);
+      if (scanFab) scanFab.classList.toggle('is-collapsed', window.scrollY > 90);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     setTab('send');
